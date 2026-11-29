@@ -1,0 +1,489 @@
+{
+  "source_commit": "9d8e8a7d3d422804a22cd3ef967bfc67900beea0",
+  "scope": "preserved normal release loopbacks",
+  "platforms": {
+    "oci": {
+      "archive": {
+        "name": "Spiral-release-trace-oci-register-vbits.tar.gz",
+        "sha256": "e64442885bb0b5871ebd4c4ed0e451ee4a5a0f6bbaf4681862809feff4cd63de",
+        "manifest_sha256": "4e3b422ff1973aff327a6067974047e0f6c1be33b98e34634eafd05543caf1b1",
+        "manifest_entries_verified": 61
+      },
+      "release_sha256": "1a58a0870534d3fbd08969f9200cfc55c75af041a6a7d34ab24e33ebe0384f1c",
+      "load_bias": "0x108000",
+      "tls_version": "TLSv1.3",
+      "tls_cipher": "TLS_AES_256_GCM_SHA384",
+      "elf_instructions": [
+        {
+          "elf_pc": "0xd9fc8",
+          "bytes": "600c0034",
+          "instruction": "cbz w0"
+        },
+        {
+          "elf_pc": "0xd9450",
+          "bytes": "00013fd6",
+          "instruction": "blr x8"
+        },
+        {
+          "elf_pc": "0x12cf90",
+          "bytes": "08010034",
+          "instruction": "cbz w8"
+        },
+        {
+          "elf_pc": "0x11bcb8",
+          "bytes": "60000036",
+          "instruction": "tbz w0, #0"
+        },
+        {
+          "elf_pc": "0x11bcdc",
+          "bytes": "69050054",
+          "instruction": "b.ls"
+        },
+        {
+          "elf_pc": "0xd7ee0",
+          "bytes": "086b6838",
+          "instruction": "ldrb w8, [x24, x8]"
+        },
+        {
+          "elf_pc": "0xd7ee4",
+          "bytes": "1b6b6938",
+          "instruction": "ldrb w27, [x24, x9]"
+        },
+        {
+          "elf_pc": "0xdd898",
+          "bytes": "66e9ff97",
+          "instruction": "bl hex collection"
+        }
+      ],
+      "runs": {
+        "valid-marked": {
+          "memcheck_exit": 99,
+          "gdb_exit": 0,
+          "server_exit_gdb": "normally",
+          "error_summary_line": 160,
+          "errors": 73,
+          "contexts": 8,
+          "authenticated_messages": 1,
+          "authenticated_close": true,
+          "live_keys": 0,
+          "admission_released": true,
+          "auth_key_closed": true,
+          "checkpoints": {
+            "before-decaps": {
+              "gdb_log_line": 9,
+              "errors": 0
+            },
+            "after-decaps": {
+              "gdb_log_line": 12,
+              "errors": 0
+            },
+            "before-finished-compare": {
+              "gdb_log_line": 20,
+              "errors": 0
+            },
+            "after-compare-before-decision": {
+              "gdb_log_line": 22,
+              "errors": 0
+            },
+            "after-decision": {
+              "gdb_log_line": 24,
+              "errors": 1
+            }
+          },
+          "diagnostics": [
+            {
+              "classification": "finished_authentication_result",
+              "log_lines": [
+                15,
+                26
+              ],
+              "runtime_pc": "0x1e1fc8",
+              "origin_runtime_pc": "0x11ea68",
+              "origin_elf_pc": "0x16a68",
+              "elf_pc": "0xd9fc8"
+            },
+            {
+              "classification": "server_finished_tls_output",
+              "log_lines": [
+                28,
+                56
+              ],
+              "runtime_pc": "0x4f2b750",
+              "origin_runtime_pc": "0x11ea68",
+              "origin_elf_pc": "0x16a68"
+            },
+            {
+              "classification": "record_aead_tag_result",
+              "log_lines": [
+                58,
+                71
+              ],
+              "runtime_pc": "0x234f90",
+              "origin_runtime_pc": "0x11eedc",
+              "origin_elf_pc": "0x16edc",
+              "elf_pc": "0x12cf90"
+            },
+            {
+              "classification": "record_aead_result_forwarding",
+              "log_lines": [
+                73,
+                85
+              ],
+              "runtime_pc": "0x223cb8",
+              "origin_runtime_pc": "0x11eedc",
+              "origin_elf_pc": "0x16edc",
+              "elf_pc": "0x11bcb8"
+            },
+            {
+              "classification": "record_aead_result_forwarding",
+              "log_lines": [
+                88,
+                100
+              ],
+              "runtime_pc": "0x223cb8",
+              "origin_runtime_pc": "0x11eedc",
+              "origin_elf_pc": "0x16edc",
+              "elf_pc": "0x11bcb8"
+            },
+            {
+              "classification": "authenticated_close_reason_range",
+              "log_lines": [
+                102,
+                114
+              ],
+              "runtime_pc": "0x223cdc",
+              "origin_runtime_pc": "0x11eedc",
+              "origin_elf_pc": "0x16edc",
+              "elf_pc": "0x11bcdc"
+            },
+            {
+              "classification": "transcript_hash_low_nibble_lookup",
+              "log_lines": [
+                117,
+                129
+              ],
+              "runtime_pc": "0x1dfee0",
+              "origin_runtime_pc": "0x11ea68",
+              "origin_elf_pc": "0x16a68",
+              "elf_pc": "0xd7ee0"
+            },
+            {
+              "classification": "transcript_hash_high_nibble_lookup",
+              "log_lines": [
+                131,
+                143
+              ],
+              "runtime_pc": "0x1dfee4",
+              "origin_runtime_pc": "0x11ea68",
+              "origin_elf_pc": "0x16a68",
+              "elf_pc": "0xd7ee4"
+            }
+          ],
+          "original_file_sha256": {
+            "memcheck.log": "d9bd994901de2422a1617933c2eca8075474adbad2a6fb2c41f7e07b97d4d281",
+            "gdb.log": "598b173a9d8468ad59840bf64ff098f7d3f1572a7ed64fc254f8dc7db01caa0b",
+            "execution.json": "c10227cfb095eb05f7b5e9990db802b86b1a033e43a6129c42e574b4e14880ed",
+            "server.stdout": "27a9c094bf21e07e7c7cc9acee182576f6c6042315af61f2dd59e603a9337476"
+          }
+        },
+        "valid-public": {
+          "memcheck_exit": 0,
+          "gdb_exit": 0,
+          "server_exit_gdb": "normally",
+          "error_summary_line": 29,
+          "errors": 0,
+          "contexts": 0,
+          "authenticated_messages": 1,
+          "authenticated_close": true,
+          "live_keys": 0,
+          "admission_released": true,
+          "auth_key_closed": true,
+          "checkpoints": {
+            "before-decaps": {
+              "gdb_log_line": 9,
+              "errors": 0
+            },
+            "after-decaps": {
+              "gdb_log_line": 12,
+              "errors": 0
+            },
+            "before-finished-compare": {
+              "gdb_log_line": 20,
+              "errors": 0
+            },
+            "after-compare-before-decision": {
+              "gdb_log_line": 22,
+              "errors": 0
+            },
+            "after-decision": {
+              "gdb_log_line": 24,
+              "errors": 0
+            }
+          },
+          "diagnostics": [],
+          "original_file_sha256": {
+            "memcheck.log": "a0c68809d1c9aa9ea6f8bb8fc51ae73e262e6dcbd296846c0258ff6075abc71a",
+            "gdb.log": "d60e9765bba3acd2af44e3f9ff08c254760db812e60c1b1a3dbae42509c7f499",
+            "execution.json": "07fddbee18149715f592a173dbd9b8924762e99771dca8313c89a4e5d0b1ef5f",
+            "server.stdout": "85cd61fec42c8db3f1ef95ff266984e94893fb76f31a31d5b671f71f692de117"
+          }
+        }
+      }
+    },
+    "wsl": {
+      "archive": {
+        "name": "Spiral-release-trace-wsl.tar.gz",
+        "sha256": "a8373a398ff0a9ded9b18587ddb12ac5e202721eb351955374988e473c49b5fd",
+        "manifest_sha256": "0cfe39257568e6cf3f1c78aa3c8105f3db1e6529c4b254ddbd03145d0b30b082",
+        "manifest_entries_verified": 62
+      },
+      "release_sha256": "9cebb8cb6a3a0779a4ae2b89c050e98d8585ed0ef1047511202b24d5e2545221",
+      "load_bias": "0x108000",
+      "tls_version": "TLSv1.3",
+      "tls_cipher": "TLS_AES_256_GCM_SHA384",
+      "elf_instructions": [
+        {
+          "elf_pc": "0x196a59",
+          "bytes": "0f840a020000",
+          "instruction": "je"
+        },
+        {
+          "elf_pc": "0x195d68",
+          "bytes": "ff5218",
+          "instruction": "call *0x18(%rdx)"
+        },
+        {
+          "elf_pc": "0x1fb551",
+          "bytes": "741b",
+          "instruction": "je"
+        },
+        {
+          "elf_pc": "0x1e6947",
+          "bytes": "751e",
+          "instruction": "jne"
+        },
+        {
+          "elf_pc": "0x1e695e",
+          "bytes": "0f86c9000000",
+          "instruction": "jbe"
+        },
+        {
+          "elf_pc": "0x14a3a9",
+          "bytes": "7428",
+          "instruction": "je"
+        },
+        {
+          "elf_pc": "0x19476b",
+          "bytes": "410fb61c06",
+          "instruction": "movzbl (%r14,%rax,1),%ebx"
+        },
+        {
+          "elf_pc": "0x194770",
+          "bytes": "410fb6040e",
+          "instruction": "movzbl (%r14,%rcx,1),%eax"
+        },
+        {
+          "elf_pc": "0x19b51c",
+          "bytes": "e88f91ffff",
+          "instruction": "call hex collection"
+        }
+      ],
+      "runs": {
+        "valid-marked": {
+          "memcheck_exit": 99,
+          "gdb_exit": 0,
+          "server_exit_gdb": "normally",
+          "error_summary_line": 162,
+          "errors": 76,
+          "contexts": 8,
+          "authenticated_messages": 1,
+          "authenticated_close": true,
+          "live_keys": 0,
+          "admission_released": true,
+          "auth_key_closed": true,
+          "checkpoints": {
+            "before-decaps": {
+              "gdb_log_line": 9,
+              "errors": 0
+            },
+            "after-decaps": {
+              "gdb_log_line": 12,
+              "errors": 0
+            },
+            "before-finished-compare": {
+              "gdb_log_line": 20,
+              "errors": 0
+            },
+            "after-compare-before-decision": {
+              "gdb_log_line": 21,
+              "errors": 0
+            },
+            "after-decision": {
+              "gdb_log_line": 23,
+              "errors": 1
+            }
+          },
+          "diagnostics": [
+            {
+              "classification": "finished_authentication_result",
+              "log_lines": [
+                15,
+                26
+              ],
+              "runtime_pc": "0x29ea59",
+              "origin_runtime_pc": "0x2d2291",
+              "origin_elf_pc": "0x1ca291",
+              "elf_pc": "0x196a59"
+            },
+            {
+              "classification": "server_finished_tls_output",
+              "log_lines": [
+                28,
+                56
+              ],
+              "runtime_pc": "0x4fb4aeb",
+              "origin_runtime_pc": "0x2d2291",
+              "origin_elf_pc": "0x1ca291"
+            },
+            {
+              "classification": "record_aead_tag_result",
+              "log_lines": [
+                59,
+                72
+              ],
+              "runtime_pc": "0x303551",
+              "origin_runtime_pc": "0x2d2828",
+              "origin_elf_pc": "0x1ca828",
+              "elf_pc": "0x1fb551"
+            },
+            {
+              "classification": "record_aead_result_forwarding",
+              "log_lines": [
+                74,
+                86
+              ],
+              "runtime_pc": "0x2ee947",
+              "origin_runtime_pc": "0x2d2828",
+              "origin_elf_pc": "0x1ca828",
+              "elf_pc": "0x1e6947"
+            },
+            {
+              "classification": "tls_receive_tag_result_also_in_unmarked",
+              "log_lines": [
+                89,
+                103
+              ],
+              "runtime_pc": "0x2523a9",
+              "origin_runtime_pc": "0x1f247a",
+              "origin_elf_pc": "0xea47a",
+              "elf_pc": "0x14a3a9"
+            },
+            {
+              "classification": "authenticated_close_reason_range",
+              "log_lines": [
+                105,
+                117
+              ],
+              "runtime_pc": "0x2ee95e",
+              "origin_runtime_pc": "0x2d2828",
+              "origin_elf_pc": "0x1ca828",
+              "elf_pc": "0x1e695e"
+            },
+            {
+              "classification": "transcript_hash_high_nibble_lookup",
+              "log_lines": [
+                119,
+                131
+              ],
+              "runtime_pc": "0x29c76b",
+              "origin_runtime_pc": "0x2d2291",
+              "origin_elf_pc": "0x1ca291",
+              "elf_pc": "0x19476b"
+            },
+            {
+              "classification": "transcript_hash_low_nibble_lookup",
+              "log_lines": [
+                133,
+                145
+              ],
+              "runtime_pc": "0x29c770",
+              "origin_runtime_pc": "0x2d2291",
+              "origin_elf_pc": "0x1ca291",
+              "elf_pc": "0x194770"
+            }
+          ],
+          "original_file_sha256": {
+            "memcheck.log": "53f81fd75777ad1adf047b42d28ec01b2c048324d2d5bbb564c55fc68a0c0259",
+            "gdb.log": "d8130331a341675c02700944b20dc24cc779ae1f1fe53d95ab68f63e382faf23",
+            "execution.json": "e32ab56ec7f0621cabd81f925bbb8959873e75649cd300f17b35a22dcc4eb715",
+            "server.stdout": "c40c763aa751ce06a4a7691951b0522f10bcc928bee2309f49ba8a58773d1283"
+          }
+        },
+        "valid-public": {
+          "memcheck_exit": 99,
+          "gdb_exit": 0,
+          "server_exit_gdb": "normally",
+          "error_summary_line": 77,
+          "errors": 5,
+          "contexts": 2,
+          "authenticated_messages": 1,
+          "authenticated_close": true,
+          "live_keys": 0,
+          "admission_released": true,
+          "auth_key_closed": true,
+          "checkpoints": {
+            "before-decaps": {
+              "gdb_log_line": 9,
+              "errors": 0
+            },
+            "after-decaps": {
+              "gdb_log_line": 12,
+              "errors": 0
+            },
+            "before-finished-compare": {
+              "gdb_log_line": 20,
+              "errors": 0
+            },
+            "after-compare-before-decision": {
+              "gdb_log_line": 21,
+              "errors": 0
+            },
+            "after-decision": {
+              "gdb_log_line": 23,
+              "errors": 0
+            }
+          },
+          "diagnostics": [
+            {
+              "classification": "tls_record_write_unmarked",
+              "log_lines": [
+                15,
+                43
+              ],
+              "runtime_pc": "0x4fb4aeb",
+              "origin_runtime_pc": "0x1f247a",
+              "origin_elf_pc": "0xea47a"
+            },
+            {
+              "classification": "tls_receive_tag_result_also_in_unmarked",
+              "log_lines": [
+                46,
+                60
+              ],
+              "runtime_pc": "0x2523a9",
+              "origin_runtime_pc": "0x1f247a",
+              "origin_elf_pc": "0xea47a",
+              "elf_pc": "0x14a3a9"
+            }
+          ],
+          "original_file_sha256": {
+            "memcheck.log": "ddbf2c3d2f6e15eeeef9fa4600e5e7e66b29d606e75f6bd08c9ae5435e52989c",
+            "gdb.log": "d55dd8a43983cacf9649ff2e9e3d63c33de8d9ecc186ba2405b936809f9c77ac",
+            "execution.json": "9cdb9ec9fadb8345cfabfcf2c178f700e51b7a5836cd8fb15abe848e6729c2da",
+            "server.stdout": "1fe4e58f2d350dd0c08502b024657f340e1b6908ff13124554cf51a4b9de61a5"
+          }
+        }
+      }
+    }
+  }
+}
