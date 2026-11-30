@@ -67,34 +67,46 @@ def check_observations(observed, s, signed_shifts, e0, e1):
     return mismatches, max_abs
 
 
-def dgh_trial(trial, out):
+def dgh_matrix(trial):
     ar = fixture_rng(trial, "A0")
     a0 = tuple(tuple(sample_poly(ar, 0, d.Q - 1) for _ in range(wire.M0)) for _ in range(d.H))
     tr = fixture_rng(trial, "T")
     shifts = tuple(tuple((tr.randint(1, d.N - 1), tr.choice((-1, 1))) for _ in range(WIDTH))
                    for _ in range(wire.M0))
     t = tuple(tuple(d.ZERO[:k] + (sign % d.Q,) + d.ZERO[k + 1:] for k, sign in row) for row in shifts)
-    a, trapdoor = d.public_and_trapdoor(a0, t)
+    return a0, t, shifts
+
+
+def dgh_input(trial):
     zr, wr = fixture_rng(trial, "cycle"), fixture_rng(trial, "representative")
     z = tuple(sample_poly(zr, -d.Q, d.Q - 1) for _ in range(d.H)) + (d.ZERO,)
     w = tuple(sample_poly(wr, -d.Q, d.Q - 1) for _ in range(3))
-    s = d.secret_from_cycle(z, w)
     er0, er1 = fixture_rng(trial, "e0"), fixture_rng(trial, "e1")
     e0 = tuple(sample_poly(er0, -3, 3) for _ in range(wire.M0))
     e1 = tuple(sample_poly(er1, -4, 4) for _ in range(WIDTH))
+    return z, w, e0, e1
+
+
+def dgh_trial(trial, out):
+    a0, t, shifts = dgh_matrix(trial)
+    a, trapdoor = d.public_and_trapdoor(a0, t)
+    z, w, e0, e1 = dgh_input(trial)
+    s = d.secret_from_cycle(z, w)
     public = wire.encode(b"A", a)
     parsed = wire.decode(b"A", public)
     row = {"AS_equals_G": d.matmul(parsed, trapdoor) == d.gadget(), "A_roundtrip": parsed == a}
     record_wire(out, trial, "dgh_A", public, row)
     noise0, noise1 = d.pi(e0), d.pi(e1)
-    ciphertext, row["forward_ns"] = timed(d.forward, parsed, s, noise0, noise1)
+    prepared, row["public_matrix_pack_ns"] = timed(d.prepare_public_matrix, parsed)
+    ciphertext, row["forward_ns"] = timed(d.forward, prepared, s, noise0, noise1)
     encoded = wire.encode(b"C", (ciphertext,))
     (received,) = wire.decode(b"C", encoded)
     row["C_roundtrip"] = received == ciphertext
     record_wire(out, trial, "dgh_C", encoded, row)
+    prepared_trapdoor = d.prepare_trapdoor(trapdoor)
     start = time.perf_counter_ns()
     try:
-        recovered = d.recover(trapdoor, received)
+        recovered = d.recover(prepared_trapdoor, received)
     except ValueError as exc:
         recovered = None
         row["decoder_error"] = str(exc)
@@ -178,7 +190,8 @@ def main():
             elif not (dg["ok"] and op["ok"]):
                 raise RuntimeError("warm-up failed")
     stats = {}
-    for name, fields in (("dgh", ("forward_ns", "recover_ns")), ("opt2", ("encapsulate_ns", "decapsulate_ns"))):
+    for name, fields in (("dgh", ("public_matrix_pack_ns", "forward_ns", "recover_ns")),
+                         ("opt2", ("encapsulate_ns", "decapsulate_ns"))):
         for field in fields:
             stats[field] = statistics.median(row[name][field] for row in rows)
     summary = {"completed": len(rows), "dgh_failures": sum(not r["dgh"]["ok"] for r in rows),

@@ -77,6 +77,36 @@ class PrototypeChecks(unittest.TestCase):
                 want = monomial(0, 2 ** (j % 12)) if 12 * r <= j < 12 * (r + 1) else d.ZERO
                 self.assertEqual(poly, want)
 
+    def test_packed_forward_maximum_coefficients(self):
+        maximum = (d.Q - 1,) * d.N
+        width = M0 + d.H * d.ELL
+        matrix = d.prepare_public_matrix(((maximum,) * width,) * d.H)
+        expected = tuple(d.H * (2 * i + 2 - d.N) % d.Q for i in range(d.N))
+        self.assertEqual(
+            d.forward(matrix, (maximum,) * d.H, (d.ZERO,) * M0, (d.ZERO,) * (d.H * d.ELL)),
+            (expected,) * width,
+        )
+
+    def test_prepared_trapdoor_accepts_constant_and_rejects_dense(self):
+        t = ((d.ONE,) * (d.H * d.ELL),)
+        trapdoor = t + d.gadget_identity()
+        self.assertEqual(d.prepare_trapdoor(trapdoor).rows, (((1, 0),) * (d.H * d.ELL),))
+        dense = ((d.add(d.ONE, monomial(1, 1)),) + t[0][1:],) + trapdoor[1:]
+        with self.assertRaises(ValueError):
+            d.prepare_trapdoor(dense)
+        self.assertEqual(d.recover(dense, (d.ZERO,) * len(dense)).secret, (d.ZERO,) * d.H)
+
+    def test_monomial_wrap_with_both_signs_and_right_addition(self):
+        left = (monomial(d.N - 1, 1), monomial(1, 1))
+        t = (
+            (monomial(1, 1), monomial(1, -1)) + (monomial(1, 1),) * 34,
+            (monomial(d.N - 1, 1),) + (monomial(d.N - 1, -1),) * 35,
+        )
+        right = (monomial(d.N - 1, 1),) + (d.ZERO,) * 35
+        prepared = d.prepare_trapdoor(t + d.gadget_identity())
+        expected = (d.add(monomial(0, -2), right[0]), monomial(0, 2)) + (d.ZERO,) * 34
+        self.assertEqual(d.monomial_trapdoor_product(prepared, left + right), expected)
+
     def test_every_residue_with_boundary_errors(self):
         patterns = {
             "zero": (0,) * d.ELL,
@@ -125,11 +155,17 @@ class PrototypeChecks(unittest.TestCase):
             ("second_representative", (d.ZERO,) * 3, mixed_e0, mixed_e1),
         ]
         rows = []
+        matrix = d.prepare_public_matrix(self.a)
+        trapdoor = d.prepare_trapdoor(self.trapdoor)
         for label, w, e0, e1 in cases:
             with self.subTest(case=label):
                 s = d.secret_from_cycle(self.z, w)
-                ciphertext = d.forward(self.a, s, e0, e1)
+                reference = tuple(d.add(v, e) for v, e in
+                                  zip(d.matvec(d.transpose(self.a), s), e0 + e1, strict=True))
+                ciphertext = d.forward(matrix, s, e0, e1)
+                self.assertEqual(ciphertext, reference)
                 observed = d.matvec(d.transpose(self.trapdoor), ciphertext)
+                self.assertEqual(d.monomial_trapdoor_product(trapdoor, ciphertext), observed)
                 propagated = d.matvec(d.transpose(self.t), e0)
                 combined = [d.add(u, v) for u, v in zip(propagated, e1, strict=True)]
                 residuals = []
@@ -146,7 +182,8 @@ class PrototypeChecks(unittest.TestCase):
                 self.assertLessEqual(max(map(abs, residuals)), 416)
                 if label == "alternating_wrap":
                     self.assertGreater(min(below, above), 0)
-                recovered = d.recover(self.trapdoor, ciphertext)
+                recovered = d.recover(trapdoor, ciphertext)
+                self.assertEqual(recovered, d.recover(self.trapdoor, ciphertext))
                 self.assertEqual(recovered.secret, s)
                 self.assertEqual(recovered.reduced_cycle, (*s, d.ZERO))
                 self.assertEqual(recovered.homology, d.pi(self.z)[1:3])

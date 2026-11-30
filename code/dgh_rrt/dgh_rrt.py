@@ -2,7 +2,11 @@
 
 from dataclasses import dataclass
 
-N, Q, H, ELL = 256, 3329, 3, 12
+from arithmetic import (
+    ELL, H, N, Q, MonomialTrapdoor, PackedPublicMatrix,
+    forward_packed, monomial_trapdoor_product, prepare_public_matrix,
+)
+
 BOUND = 416
 ZERO = (0,) * N
 ONE = (1,) + (0,) * (N - 1)
@@ -103,6 +107,11 @@ def gadget():
                        for j in range(H * ELL)) for i in range(H))
 
 
+def gadget_identity():
+    width = H * ELL
+    return tuple(tuple(ONE if i == j else ZERO for j in range(width)) for i in range(width))
+
+
 def public_and_trapdoor(a0, t):
     """Return A and S in row-major order. Inputs are matrices over R."""
     m0 = len(t)
@@ -113,15 +122,34 @@ def public_and_trapdoor(a0, t):
     product = matmul(a0, t)
     a = tuple(tuple(left) + tuple(sub(g, p) for g, p in zip(g_row, p_row, strict=True))
               for left, g_row, p_row in zip(a0, gadget(), product, strict=True))
-    identity = tuple(tuple(ONE if i == j else ZERO for j in range(width)) for i in range(width))
-    return a, tuple(t) + identity
+    return a, tuple(t) + gadget_identity()
+
+
+def prepare_trapdoor(trapdoor):
+    """Prepare an S=[T; I] whose T entries are canonical signed monomials."""
+    width = H * ELL
+    dense = tuple(tuple(row) for row in trapdoor)
+    left, identity = dense[:-width], dense[-width:]
+    if not left or identity != gadget_identity() or any(len(row) != width for row in left):
+        raise ValueError("expected a trapdoor of the form [T; I]")
+    rows = []
+    for row in left:
+        monomials = []
+        for poly in row:
+            terms = [(i, value) for i, value in enumerate(poly) if value]
+            if len(poly) != N or len(terms) != 1 or terms[0][1] not in (1, Q - 1):
+                raise ValueError("expected a canonical signed monomial in T")
+            exponent, value = terms[0]
+            monomials.append((1 if value == 1 else -1, exponent))
+        rows.append(tuple(monomials))
+    return MonomialTrapdoor(tuple(rows))
 
 
 def forward(a, s, e0, e1):
     if len(e1) != H * ELL:
         raise ValueError("expected 36 gadget errors")
-    noise = tuple(e0) + tuple(e1)
-    return tuple(add(v, e) for v, e in zip(matvec(transpose(a), s), noise, strict=True))
+    matrix = a if isinstance(a, PackedPublicMatrix) else prepare_public_matrix(a)
+    return forward_packed(matrix, s, tuple(e0) + tuple(e1))
 
 
 def ceil_div(value, divisor):
@@ -158,7 +186,10 @@ class Recovered:
 
 
 def recover(trapdoor, ciphertext):
-    measurements = matvec(transpose(trapdoor), ciphertext)
+    if isinstance(trapdoor, MonomialTrapdoor):
+        measurements = monomial_trapdoor_product(trapdoor, ciphertext)
+    else:
+        measurements = matvec(transpose(trapdoor), ciphertext)
     if len(measurements) != H * ELL:
         raise ValueError("expected three blocks of twelve measurements")
     s = tuple(tuple(decode_interval(values) for values in
