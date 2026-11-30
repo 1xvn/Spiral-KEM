@@ -71,3 +71,32 @@ taskset -c "$cpu" python3 -B code/dgh_rrt/experiment.py --trials 32 "$out/benchm
 ```
 
 별도 머신에서 시간은 달라질 수 있다. 같은 환경에서 fixture 재현은 회차별 바이트 SHA-256과 대조한다. [실제 argv 및 환경](evidence/local32/benchmark/environment.json) · [보존 파일 해시](evidence/local32/SHA256SUMS)
+
+## 패킹 곱셈과 단항식 트랩도어 통합
+
+첨부 `Spiral_DGH_RRT_arithmetic.zip`의 SHA-256은 `915b004c9aa1f66596438c8595dc5ad71cc8626fe029e189650ff99f8d4ba0e0`이다. ZIP의 산술 커널을 저장소의 행렬, 암호문 및 트랩도어 표현에 연결했다. 준비된 공개 행렬은 `prepare_public_matrix(A)`로 만들고 `forward()`에 전달해 반복 사용한다. `prepare_trapdoor(S)`는 S의 항등 블록과 T의 부호 있는 단항식을 검증한다. 준비한 값을 `recover()`에 전달하면 부호가 붙은 계수 회전으로 SᵀC를 계산한 뒤 기존 구간 복호를 수행한다. 일반 행렬 S도 기존 방식으로 복호할 수 있다. [산술 커널](arithmetic.py) · [호출 경로](dgh_rrt.py)
+
+32비트 칸 하나의 상계는 256·3328² < 2³²이다. 패킹해 곱한 결과는 행별로 먼저 꺼내고 그 뒤에 더한다. 환원 시 높은 차수 쪽 계수를 빼서 x²⁵⁶=−1을 반영한다. T의 단항식도 같은 규칙으로 경계를 넘는 계수의 부호를 바꾼다. [최대 계수 및 부호 경계 회귀](test_dgh_rrt.py)
+
+기준은 통합 전 `03acd4f48745283245f04bd42a106be7c4a06ff5`의 소스이고 측정한 통합 코드는 `894f201264bb695f6877d10eadcfdb7e6853e523`이다. 두 경로에 같은 A, S, s, 오차를 전달했다. 공개 행렬 4개를 준비해 각각 입력 8개를 처리했다. 별도 fixture 예열은 1회였고 회차마다 실행 순서를 교대했다. 이전 공개 fixture와 같은 생성기를 사용했으며, 준비한 A 네 개의 해시와 첫 C의 해시를 이전 원본과 다시 대조했다. [환경과 소스 해시](evidence/arithmetic32/benchmark/environment.json) · [회차별 원본](evidence/arithmetic32/benchmark/trials.jsonl)
+
+| 구간 | 표본 | 통합 전 중앙값 (ms) | 통합 후 중앙값 (ms) |
+|---|---:|---:|---:|
+| A와 S 구성, 양쪽 공통 | 4 | 42.955 | 42.955 |
+| 공개 행렬 A의 1회 패킹 | 4 | 해당 없음 | 2.411 |
+| 단항식 트랩도어 1회 준비 | 4 | 해당 없음 | 0.898 |
+| 준비한 A를 재사용한 순방향 | 32 | 647.228 | 10.391 |
+| SᵀC·768계수 구간 복호·클래스 복원을 포함한 전체 복호 | 32 | 20.277 | 9.471 |
+
+Debian 13 x86-64, AMD EPYC 9V74, CPython 3.12.14의 한 프로세스를 논리 CPU 0에 고정했다. 준비 비용은 호출 시간과 분리했으며 fixture 생성, DGR1 직렬화 및 파싱, 독립 검산과 파일 기록은 표의 연산 시간에서 제외했다. 통합 전에는 A를 재사용하고 통합 후에는 같은 A를 패킹해 재사용했다. 두 복호 호출에는 같은 DGR1 암호문을 파싱한 값을 넣었다. [준비 원본](evidence/arithmetic32/benchmark/preparation.jsonl) · [요약 JSON](evidence/arithmetic32/benchmark/summary.json)
+
+32회 모두 순방향 암호문 327,680개 계수와 가젯 변환 294,912개 계수가 일치했다. 비밀 벡터 24,576개 계수, 축소된 순환, 호몰로지 클래스 16,384개 계수가 두 경로 및 원래 fixture와 일치했다. 최대 유효 오차는 16이었다. 단위·형식 회귀 11개와 기존 OPT2 비교기 1회 확인은 모두 종료 코드 0이었다. OPT2 확인에 사용한 회차 0의 공개 파일 네 개는 이전 원본과 바이트 단위로 동일했다. [회귀 로그](evidence/arithmetic32/unit.stderr) · [기존 엔트리포인트 확인](evidence/arithmetic32/opt2-smoke-summary.json) · [증거 해시](evidence/arithmetic32/SHA256SUMS)
+
+검증 소스 커밋 또는 이를 포함한 브랜치의 저장소 루트에서 다시 실행할 수 있다.
+
+```bash
+out=$(mktemp -d)
+cpu=$(python3 -B -c 'import os; print(min(os.sched_getaffinity(0)))')
+taskset -c "$cpu" python3 -B code/dgh_rrt/compare_arithmetic.py "$out/benchmark"
+python3 -B -m unittest discover -s code/dgh_rrt -v
+```

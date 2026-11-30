@@ -1,0 +1,20 @@
+{
+  "passed": 32,
+  "mismatches": 0,
+  "max_abs_E": 16,
+  "compared_coefficients": {
+    "forward_coefficients": 327680,
+    "gadget_coefficients": 294912,
+    "secret_coefficients": 24576,
+    "homology_coefficients": 16384
+  },
+  "median_ns": {
+    "common_construct_ns": 42954798.0,
+    "public_pack_ns": 2411357.0,
+    "trapdoor_prepare_ns": 897805.5,
+    "forward_old_ns": 647228490.5,
+    "forward_cached_ns": 10391033.5,
+    "recover_old_ns": 20276901.5,
+    "recover_monomial_ns": 9471426.0
+  }
+}

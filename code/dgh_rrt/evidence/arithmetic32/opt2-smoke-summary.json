@@ -1,0 +1,14 @@
+{
+  "completed": 1,
+  "dgh_failures": 0,
+  "opt2_failures": 0,
+  "max_abs_E": 16,
+  "identity_coefficients": 9216,
+  "median_ns": {
+    "public_matrix_pack_ns": 2206610,
+    "forward_ns": 10484368,
+    "recover_ns": 9540755,
+    "encapsulate_ns": 2019023,
+    "decapsulate_ns": 3119088
+  }
+}
