@@ -111,7 +111,7 @@ $src = Join-Path $run "src"
 $out = Join-Path $run "results"
 New-Item -ItemType Directory -Path $run, $out | Out-Null
 
-git clone -c core.autocrlf=false --branch research/dgh-rrt-local --single-branch https://github.com/1xvn/Spiral-KEM.git $src
+git clone -c core.autocrlf=false --branch research/dgh-rrt-windows --single-branch https://github.com/1xvn/Spiral-KEM.git $src
 if ($LASTEXITCODE -ne 0) { throw "git clone failed" }
 Set-Location -LiteralPath $src
 git rev-parse HEAD | Set-Content (Join-Path $out "commit.txt")
@@ -123,6 +123,7 @@ $benchCode = $LASTEXITCODE
 "unittest=$unitCode", "benchmark=$benchCode" | Tee-Object -FilePath (Join-Path $out "exit-codes.txt")
 if ($unitCode -ne 0 -or $benchCode -ne 0) { throw "실행 실패. 결과 폴더: $out" }
 Get-Content -LiteralPath (Join-Path $out "benchmark\summary.json")
+"결과 폴더: $out"
 ```
 
 정상 결과는 회귀와 벤치마크 종료 코드가 모두 0이고, 요약 JSON에서 `passed=32`, `mismatches=0`이다. Windows에서는 이 실행 명령이 CPU 고정을 적용하지 않으므로 `cpu_affinity`는 JSON에 `null`로 기록된다. 통합 전후 비교는 같은 프로세스에서 실행 순서를 교대한다. 비교에 사용한 커밋과 원본 ns 표본은 결과 폴더의 `benchmark/environment.json`과 `benchmark/trials.jsonl`에 남는다.
