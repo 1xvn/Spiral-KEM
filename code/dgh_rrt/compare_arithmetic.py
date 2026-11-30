@@ -3,16 +3,16 @@
 import argparse
 import gc
 import json
-import os
 from pathlib import Path
-import platform
 import statistics
 import subprocess
 import sys
 from types import ModuleType
 
 import dgh_rrt as d
-from experiment import HERE, ROOT, SEED, check_observations, dgh_input, dgh_matrix, digest, timed
+from experiment import (
+    HERE, ROOT, SEED, check_observations, dgh_input, dgh_matrix, digest, host_environment, timed,
+)
 import wire
 
 BASELINE = "03acd4f48745283245f04bd42a106be7c4a06ff5"
@@ -109,7 +109,7 @@ def main():
     out = parser.parse_args().output
     out.mkdir(parents=True)
     sources = sorted(HERE.glob("*.py"))
-    paths = [str(path.relative_to(ROOT)) for path in sources]
+    paths = [path.relative_to(ROOT).as_posix() for path in sources]
     git("diff", "--exit-code", "HEAD", "--", *paths)
     git("ls-files", "--error-unmatch", "--", *paths)
     reference, reference_hash = load_reference()
@@ -117,11 +117,7 @@ def main():
         "before_commit": BASELINE, "before_dgh_rrt_sha256": reference_hash,
         "after_commit": git("rev-parse", "HEAD").decode().strip(),
         "source_sha256": {name: digest(path.read_bytes()) for name, path in zip(paths, sources, strict=True)},
-        "python": sys.version, "os": platform.freedesktop_os_release()["PRETTY_NAME"],
-        "platform": platform.platform(), "clock": "perf_counter_ns", "gc_enabled": gc.isenabled(),
-        "cpu_affinity": sorted(os.sched_getaffinity(0)),
-        "cpu": next(line.partition(":")[2].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
-                    if line.startswith(("model name", "Hardware"))),
+        **host_environment(), "python": sys.version, "clock": "perf_counter_ns", "gc_enabled": gc.isenabled(),
         "argv": sys.argv, "matrix_count": MATRIX_COUNT, "inputs_per_matrix": INPUTS_PER_MATRIX,
         "fixture_seed": SEED, "warmup_trial": -1,
     })

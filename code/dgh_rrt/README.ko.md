@@ -100,3 +100,29 @@ cpu=$(python3 -B -c 'import os; print(min(os.sched_getaffinity(0)))')
 taskset -c "$cpu" python3 -B code/dgh_rrt/compare_arithmetic.py "$out/benchmark"
 python3 -B -m unittest discover -s code/dgh_rrt -v
 ```
+
+### Windows 물리 PC에서 재현
+
+Windows PowerShell에 Git for Windows와 CPython 3.10 이상이 필요하다. 아래 명령의 `py -3`은 Windows Python 런처를 사용한다. 런처 대신 PATH에 Python을 등록했다면 같은 위치에서 `python`을 실행한다. Git의 LF 체크아웃 설정은 OPT2 기준 소스의 바이트 해시도 비교할 때 필요하다.
+
+```powershell
+$run = Join-Path $env:USERPROFILE ("Spiral-DGH-RRT-" + (Get-Date -Format "yyyyMMdd-HHmmssfff"))
+$src = Join-Path $run "src"
+$out = Join-Path $run "results"
+New-Item -ItemType Directory -Path $run, $out | Out-Null
+
+git clone -c core.autocrlf=false --branch research/dgh-rrt-local --single-branch https://github.com/1xvn/Spiral-KEM.git $src
+if ($LASTEXITCODE -ne 0) { throw "git clone failed" }
+Set-Location -LiteralPath $src
+git rev-parse HEAD | Set-Content (Join-Path $out "commit.txt")
+
+py -3 -B -m unittest discover -s code/dgh_rrt -v 2>&1 | Out-File (Join-Path $out "unit.log") -Encoding utf8
+$unitCode = $LASTEXITCODE
+py -3 -B code/dgh_rrt/compare_arithmetic.py (Join-Path $out "benchmark") 2>&1 | Out-File (Join-Path $out "benchmark.log") -Encoding utf8
+$benchCode = $LASTEXITCODE
+"unittest=$unitCode", "benchmark=$benchCode" | Tee-Object -FilePath (Join-Path $out "exit-codes.txt")
+if ($unitCode -ne 0 -or $benchCode -ne 0) { throw "실행 실패. 결과 폴더: $out" }
+Get-Content -LiteralPath (Join-Path $out "benchmark\summary.json")
+```
+
+정상 결과는 회귀와 벤치마크 종료 코드가 모두 0이고, 요약 JSON에서 `passed=32`, `mismatches=0`이다. Windows에서는 이 실행 명령이 CPU 고정을 적용하지 않으므로 `cpu_affinity`는 JSON에 `null`로 기록된다. 통합 전후 비교는 같은 프로세스에서 실행 순서를 교대한다. 비교에 사용한 커밋과 원본 ns 표본은 결과 폴더의 `benchmark/environment.json`과 `benchmark/trials.jsonl`에 남는다.
