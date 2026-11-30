@@ -29,6 +29,28 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def host_environment():
+    system = platform.system()
+    platform_name = platform.platform()
+    os_name = platform_name
+    cpu = platform.processor() or platform.machine()
+    if system == "Linux":
+        try:
+            os_name = platform.freedesktop_os_release().get("PRETTY_NAME", os_name)
+        except OSError:
+            pass
+        try:
+            lines = Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines()
+            cpu = next((line.partition(":")[2].strip() for line in lines
+                        if line.partition(":")[0].strip() in ("model name", "Hardware")), cpu)
+        except OSError:
+            pass
+    get_affinity = getattr(os, "sched_getaffinity", None)
+    return {"os": os_name, "platform": platform_name, "architecture": platform.machine(),
+            "cpu": cpu, "logical_cpu_count": os.cpu_count(),
+            "cpu_affinity": sorted(get_affinity(0)) if get_affinity else None}
+
+
 def fixture_rng(trial, role):
     seed = hashlib.sha256(f"{SEED}/{trial}/{role}".encode("ascii")).digest()
     return random.Random(int.from_bytes(seed, "big"))
@@ -151,24 +173,23 @@ def main():
     out = args.output
     out.mkdir(parents=True, exist_ok=False)
     sources = [OPT2, *sorted(HERE.glob("*.py"))]
-    files = [str(p.relative_to(ROOT)) for p in sources]
+    files = [p.relative_to(ROOT).as_posix() for p in sources]
     subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", *files], cwd=ROOT, check=True)
     subprocess.run(["git", "ls-files", "--error-unmatch", "--", *files], cwd=ROOT,
                    stdout=subprocess.DEVNULL, check=True)
     hashes = {name: digest(path.read_bytes()) for name, path in zip(files, sources, strict=True)}
-    if hashes[str(OPT2.relative_to(ROOT))] != OPT2_HASH:
+    if hashes[OPT2.relative_to(ROOT).as_posix()] != OPT2_HASH:
         raise RuntimeError("OPT2 baseline digest mismatch")
     sys.path.insert(0, str(OPT2.parent))
     import spiral_kem_toy_v031_opt2 as opt2
 
-    report = {"source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+    host = host_environment()
+    host["affinity"] = host.pop("cpu_affinity")
+    report = {**host, "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                                        text=True).strip(),
               "baseline_commit": BASELINE, "source_sha256": hashes, "seed_namespace": SEED,
               "requested": args.trials, "warmup_trial": -1, "python": sys.version,
-              "os": platform.freedesktop_os_release()["PRETTY_NAME"], "platform": platform.platform(),
-              "affinity": sorted(os.sched_getaffinity(0)), "gc_enabled": gc.isenabled(),
-              "cpu": next(line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text()
-                          .splitlines() if line.startswith(("model name", "Hardware"))),
+              "gc_enabled": gc.isenabled(),
               "clock": str(time.get_clock_info("perf_counter")), "argv": sys.argv,
               "m0": wire.M0, "n": d.N, "q": d.Q, "h": d.H, "ell": d.ELL, "radius": d.BOUND}
     (out / "environment.json").write_text(json.dumps(report, indent=2) + "\n")
