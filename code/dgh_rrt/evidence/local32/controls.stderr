@@ -1,0 +1,11 @@
+test_chain_reduction_and_representatives (__main__.PrototypeChecks.test_chain_reduction_and_representatives) ... ok
+test_every_residue_with_boundary_errors (__main__.PrototypeChecks.test_every_residue_with_boundary_errors) ... ok
+test_oracle_and_invalid_intervals (__main__.PrototypeChecks.test_oracle_and_invalid_intervals) ... ok
+test_raw_error_bounds_do_not_imply_effective_bound (__main__.PrototypeChecks.test_raw_error_bounds_do_not_imply_effective_bound) ... ok
+test_ring_and_public_trapdoor_identity (__main__.PrototypeChecks.test_ring_and_public_trapdoor_identity) ... ok
+test_trapdoor_roundtrips (__main__.PrototypeChecks.test_trapdoor_roundtrips) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.137s
+
+OK

@@ -1,0 +1,15 @@
+{
+  "trial": -1,
+  "matrix": -1,
+  "order": "new,old",
+  "ciphertext_sha256": "5052c063a8c369c4328c55d02ceff55d65be4d71585f297e2c5e5437bb0b4614",
+  "forward_coefficients": 10240,
+  "gadget_coefficients": 9216,
+  "secret_coefficients": 768,
+  "homology_coefficients": 512,
+  "max_abs_E": 16,
+  "forward_old_ns": 632259025,
+  "forward_cached_ns": 10523185,
+  "recover_old_ns": 19967977,
+  "recover_monomial_ns": 9199690
+}

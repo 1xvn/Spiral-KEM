@@ -1,0 +1,16 @@
+test_chain_reduction_and_representatives (test_dgh_rrt.PrototypeChecks.test_chain_reduction_and_representatives) ... ok
+test_every_residue_with_boundary_errors (test_dgh_rrt.PrototypeChecks.test_every_residue_with_boundary_errors) ... ok
+test_monomial_wrap_with_both_signs_and_right_addition (test_dgh_rrt.PrototypeChecks.test_monomial_wrap_with_both_signs_and_right_addition) ... ok
+test_oracle_and_invalid_intervals (test_dgh_rrt.PrototypeChecks.test_oracle_and_invalid_intervals) ... ok
+test_packed_forward_maximum_coefficients (test_dgh_rrt.PrototypeChecks.test_packed_forward_maximum_coefficients) ... ok
+test_prepared_trapdoor_accepts_constant_and_rejects_dense (test_dgh_rrt.PrototypeChecks.test_prepared_trapdoor_accepts_constant_and_rejects_dense) ... ok
+test_raw_error_bounds_do_not_imply_effective_bound (test_dgh_rrt.PrototypeChecks.test_raw_error_bounds_do_not_imply_effective_bound) ... ok
+test_ring_and_public_trapdoor_identity (test_dgh_rrt.PrototypeChecks.test_ring_and_public_trapdoor_identity) ... ok
+test_trapdoor_roundtrips (test_dgh_rrt.PrototypeChecks.test_trapdoor_roundtrips) ... ok
+test_invalid_header_length_and_coefficient (test_wire.WireChecks.test_invalid_header_length_and_coefficient) ... ok
+test_profile_bytes_and_order (test_wire.WireChecks.test_profile_bytes_and_order) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.786s
+
+OK

@@ -1,0 +1,40 @@
+{
+  "source_commit": "894f201264bb695f6877d10eadcfdb7e6853e523",
+  "baseline_commit": "2605059a9545741d0f1764966408c30dfa3a1048",
+  "source_sha256": {
+    "code/opt2/spiral_kem_toy_v031_opt2.py": "74c1ff02669d5b6eea87ccf650bc6930bc1822ffe8568fa68ce79fb29958a118",
+    "code/dgh_rrt/arithmetic.py": "5ddab7199df777426baffaeefdc74c3c34a387deb00f76b10961ee433a60d1ec",
+    "code/dgh_rrt/compare_arithmetic.py": "ab2c498890aaa689011403a1c485166eca97e55b952f8d431cf7a898cf647904",
+    "code/dgh_rrt/dgh_rrt.py": "375dc868079e80dfba87b2c87e586d0c769eb5ab340243681a907cc42f655a99",
+    "code/dgh_rrt/experiment.py": "c5459e4be132f6e312add5cb7dd7b1046761064c20bb74f833a1aa5e06c92a66",
+    "code/dgh_rrt/test_dgh_rrt.py": "a3382e1805da32ea3486b2b3cf7ecda6ce931ea5d125b1c433e8aee87a9be128",
+    "code/dgh_rrt/test_wire.py": "84c986241dfd0d92ffaac78083c3231486c4aad674797923a879d00a42129fad",
+    "code/dgh_rrt/wire.py": "e6c921a3e2b05d3d0d43a8b99f3b18cf6b6241570c28a2b1b21e226922b7ef82"
+  },
+  "seed_namespace": "DGH-RRT-local-v1",
+  "requested": 1,
+  "warmup_trial": -1,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "affinity": [
+    0,
+    1,
+    2
+  ],
+  "gc_enabled": true,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "clock": "namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)",
+  "argv": [
+    "code/dgh_rrt/experiment.py",
+    "--trials",
+    "1",
+    "/workspace/scratch/dgh-arithmetic-smoke.YyIbx05z/results"
+  ],
+  "m0": 4,
+  "n": 256,
+  "q": 3329,
+  "h": 3,
+  "ell": 12,
+  "radius": 416
+}

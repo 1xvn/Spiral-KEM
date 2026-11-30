@@ -1,0 +1,7 @@
+test_invalid_header_length_and_coefficient (test_wire.WireChecks.test_invalid_header_length_and_coefficient) ... ok
+test_profile_bytes_and_order (test_wire.WireChecks.test_profile_bytes_and_order) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.036s
+
+OK
