@@ -1,0 +1,6 @@
+toy ambient, accepted, rejected: 1419857 53125 1366732
+toy exact scalar tail: 2255288551/4831838208
+toy correct, silent error, rejection: 0.0019228930788577267 0.0010361276039228442 0.9970409793172195
+full single integer tail: 1.1835683249007227e-49
+full modular single, one scalar (12), class (6144) upper bounds: 1.1835683249007227e-49 1.4202819898808672e-48 7.27184378819004e-46
+exact comparison: 6144 * modular tail < 2^-149
