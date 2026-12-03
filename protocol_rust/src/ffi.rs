@@ -1,4 +1,7 @@
 //! Only direct native KEM boundary. Keys cannot cross threads.
+#[cfg(feature = "frodo1344-research")]
+pub mod frodo;
+
 use crate::{secret::Secret, Error, Result};
 use std::{
     ffi::{c_int, c_void},

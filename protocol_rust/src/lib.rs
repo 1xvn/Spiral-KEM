@@ -29,6 +29,8 @@ mod buffer;
 pub mod channel;
 pub mod error;
 mod ffi;
+#[cfg(feature = "frodo1344-research")]
+pub use ffi::frodo as frodo_provider;
 pub mod handshake;
 pub mod identity;
 pub mod key_backup;

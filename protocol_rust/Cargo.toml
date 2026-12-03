@@ -8,6 +8,7 @@ build = "build.rs"
 
 [features]
 default = []
+frodo1344-research = []
 parser-fuzz = []
 record-fuzz = []
 flow-diagnostics = []
@@ -42,6 +43,7 @@ cc = "1.2"
 sha2 = "0.10"
 
 [dev-dependencies]
+aes = { version = "=0.8.4", features = ["zeroize"] }
 static_assertions = "1.1"
 ring = { version = "=0.17.14", default-features = false, features = ["alloc"] }
 
