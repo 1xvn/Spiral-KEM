@@ -80,6 +80,10 @@ impl KatDrbg {
     }
 }
 
+pub(super) fn call_count() -> usize {
+    CALLS.get()
+}
+
 pub(super) fn record_call() {
     CALLS.set(CALLS.get() + 1);
 }

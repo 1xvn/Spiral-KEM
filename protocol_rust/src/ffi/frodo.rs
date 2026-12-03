@@ -137,4 +137,9 @@ impl FrodoKey {
 }
 
 #[cfg(test)]
+pub(crate) fn test_call_count() -> usize {
+    tests::call_count()
+}
+
+#[cfg(test)]
 mod tests;

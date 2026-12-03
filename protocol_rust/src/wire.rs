@@ -1,5 +1,8 @@
 #![forbid(unsafe_code)]
 use crate::{Error, Result};
+
+#[cfg(feature = "frodo1344-research")]
+pub mod frodo;
 pub const HEADER: usize = 40;
 pub const MAX_DATA: usize = 16_384;
 pub const MAX_RECORDS: u64 = 1 << 20;
@@ -17,20 +20,7 @@ pub struct Header {
 }
 impl Header {
     pub fn parse(raw: &[u8]) -> Result<Self> {
-        if raw.len() != HEADER
-            || &raw[..4] != b"SPK1"
-            || raw[4..6] != [0, 1]
-            || raw[10..12] != [0, 0]
-        {
-            return Err(Error::Input);
-        }
-        let h = Self {
-            kind: raw[6],
-            role: raw[7],
-            sid: raw[12..28].try_into().unwrap(),
-            sequence: u64::from_be_bytes(raw[28..36].try_into().unwrap()),
-            length: u32::from_be_bytes(raw[36..40].try_into().unwrap()) as usize,
-        };
+        let h = Self::parse_fields(raw, b"SPK1", 1)?;
         let (min, max) = match h.kind {
             1 => (75, 418),
             2 => (940, 940),
@@ -64,12 +54,33 @@ impl Header {
         Ok(h)
     }
     pub fn encode(self) -> Result<[u8; HEADER]> {
+        let raw = self.encode_fields(b"SPK1", 1, if self.kind == 1 { 0 } else { SUITE })?;
+        Self::parse(&raw)?;
+        Ok(raw)
+    }
+    fn parse_fields(raw: &[u8], magic: &[u8; 4], version: u16) -> Result<Self> {
+        if raw.len() != HEADER
+            || &raw[..4] != magic
+            || raw[4..6] != version.to_be_bytes()
+            || raw[10..12] != [0, 0]
+        {
+            return Err(Error::Input);
+        }
+        Ok(Self {
+            kind: raw[6],
+            role: raw[7],
+            sid: raw[12..28].try_into().unwrap(),
+            sequence: u64::from_be_bytes(raw[28..36].try_into().unwrap()),
+            length: u32::from_be_bytes(raw[36..40].try_into().unwrap()) as usize,
+        })
+    }
+    fn encode_fields(self, magic: &[u8; 4], version: u16, suite: u16) -> Result<[u8; HEADER]> {
         let mut raw = [0; HEADER];
-        raw[..4].copy_from_slice(b"SPK1");
-        raw[4..6].copy_from_slice(&1u16.to_be_bytes());
+        raw[..4].copy_from_slice(magic);
+        raw[4..6].copy_from_slice(&version.to_be_bytes());
         raw[6] = self.kind;
         raw[7] = self.role;
-        raw[8..10].copy_from_slice(&(if self.kind == 1 { 0 } else { SUITE }).to_be_bytes());
+        raw[8..10].copy_from_slice(&suite.to_be_bytes());
         raw[12..28].copy_from_slice(&self.sid);
         raw[28..36].copy_from_slice(&self.sequence.to_be_bytes());
         raw[36..40].copy_from_slice(
@@ -77,7 +88,6 @@ impl Header {
                 .map_err(|_| Error::Input)?
                 .to_be_bytes(),
         );
-        Self::parse(&raw)?;
         Ok(raw)
     }
     pub fn expect(
