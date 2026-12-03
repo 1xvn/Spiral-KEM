@@ -1,0 +1,52 @@
+{
+  "seed": 20261203,
+  "dense_keys": 1,
+  "AS_equals_G": true,
+  "gadget_coefficients_checked_per_case": 9216,
+  "cases": [
+    {
+      "case": "noiseless",
+      "max_abs_last_24": 0,
+      "outcome": "exact"
+    },
+    {
+      "case": "sampled-1",
+      "max_abs_last_24": 92,
+      "outcome": "exact"
+    },
+    {
+      "case": "sampled-2",
+      "max_abs_last_24": 100,
+      "outcome": "exact"
+    },
+    {
+      "case": "sampled-3",
+      "max_abs_last_24": 116,
+      "outcome": "exact"
+    },
+    {
+      "case": "constructed--416",
+      "max_abs_last_24": 416,
+      "outcome": "exact",
+      "target": -416,
+      "base": 0,
+      "residue": 2913
+    },
+    {
+      "case": "constructed-+416",
+      "max_abs_last_24": 416,
+      "outcome": "exact",
+      "target": 416,
+      "base": 3328,
+      "residue": 415
+    },
+    {
+      "case": "constructed-+417",
+      "max_abs_last_24": 417,
+      "outcome": "rejected: no unique compatible interval lift",
+      "target": 417,
+      "base": 3328,
+      "residue": 416
+    }
+  ]
+}
