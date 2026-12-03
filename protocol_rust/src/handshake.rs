@@ -1,4 +1,6 @@
 #![forbid(unsafe_code)]
+#[cfg(feature = "frodo1344-research")]
+pub mod frodo;
 use crate::{
     identity::ServerIdentity,
     schedule::{self, SessionKeys},
@@ -23,6 +25,23 @@ pub struct Pin {
     pub not_after: u64,
     pub revoked: bool,
 }
+pub fn load_pin(path: &std::path::Path, name: &str, service: &str) -> Result<Pin> {
+    let v: serde_json::Value = serde_json::from_reader(std::fs::File::open(path)?).map_err(|_| Error::Input)?;
+    if v["server_name"].as_str() != Some(name) || v["service"].as_str() != Some(service) {
+        return Err(Error::Input);
+    }
+    let public_key = hex::decode(v["public_key_hex"].as_str().ok_or(Error::Input)?)
+        .map_err(|_| Error::Input)?
+        .try_into()
+        .map_err(|_| Error::Input)?;
+    Ok(Pin {
+        public_key,
+        not_before: v["not_before"].as_u64().ok_or(Error::Input)?,
+        not_after: v["not_after"].as_u64().ok_or(Error::Input)?,
+        revoked: v["revoked"].as_bool().ok_or(Error::Input)?,
+    })
+}
+
 pub fn validate_identity(name: &str, service: &str) -> Result<()> {
     let label = |s: &str| {
         !s.is_empty()

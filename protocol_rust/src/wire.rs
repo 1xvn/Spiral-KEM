@@ -108,6 +108,61 @@ impl Header {
     }
 }
 
+/// Record parser and authenticated header format selected by the TLS profile.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum RecordProfile {
+    Opt2,
+    #[cfg(feature = "frodo1344-research")]
+    Frodo,
+}
+
+impl RecordProfile {
+    pub(crate) fn parameters(self) -> (&'static [u8; 4], u16, u16) {
+        match self {
+            Self::Opt2 => (b"SPK1", 1, SUITE),
+            #[cfg(feature = "frodo1344-research")]
+            Self::Frodo => (b"SPK2", frodo::VERSION, frodo::SUITE),
+        }
+    }
+
+    pub(crate) fn parse_header(self, raw: &[u8]) -> Result<Header> {
+        if self == Self::Opt2 {
+            return Header::parse(raw);
+        }
+        let (magic, version, suite) = self.parameters();
+        let h = Header::parse_fields(raw, magic, version)?;
+        let valid = match h.kind {
+            DATA => (17..=MAX_DATA + 16).contains(&h.length) && h.sequence < MAX_RECORDS - 1,
+            CLOSE => h.length == 17 && h.sequence < MAX_RECORDS,
+            _ => false,
+        };
+        if !valid || h.sid == [0; 16] || h.role > 1 || raw[8..10] != suite.to_be_bytes() {
+            return Err(Error::Input);
+        }
+        Ok(h)
+    }
+
+    pub(crate) fn encode(self, h: Header) -> Result<[u8; HEADER]> {
+        let (magic, version, suite) = self.parameters();
+        let raw = h.encode_fields(magic, version, suite)?;
+        self.parse_header(&raw)?;
+        Ok(raw)
+    }
+
+    pub(crate) fn observe(self, direction: &str, kind: u8, bytes: usize) {
+        if self != Self::Opt2 {
+            let message = if kind == DATA { "DATA" } else { "CLOSE" };
+            println!(
+                "{}",
+                serde_json::json!({
+                    "event":"record", "direction":direction, "message":message,
+                    "frame_bytes":bytes, "verified":true, "profile":format!("0x{:04X}", self.parameters().2)
+                })
+            );
+        }
+    }
+}
+
 pub fn frame(kind: u8, role: u8, sid: [u8; 16], sequence: u64, payload: &[u8]) -> Result<Vec<u8>> {
     let h = Header {
         kind,

@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 use crate::{
     buffer::{Buffer, Pool},
-    wire::{self, Header, CLOSE, DATA, HEADER},
+    wire::{self, Header, RecordProfile, CLOSE, DATA, HEADER},
     Error, Result,
 };
 use rustls::{pki_types::ServerName, ClientConfig, RootCertStore, ServerConfig};
@@ -21,6 +21,10 @@ use x509_parser::prelude::*;
 pub const ALPN: &[u8] = b"spiral-opt2/0.1";
 pub const MTLS_ALPN: &[u8] = b"spiral-opt2/0.1-mtls-lab";
 pub const EXPORTER: &[u8] = b"EXPORTER-SpiralOPT2-v0.1";
+#[cfg(feature = "frodo1344-research")]
+pub const FRODO_ALPN: &[u8] = b"spiral-kem/2-lab";
+#[cfg(feature = "frodo1344-research")]
+const FRODO_EXPORTER: &[u8] = b"EXPORTER-SpiralKEM-v2-lab";
 pub(crate) const MAX_TLS_PEM: usize = 64 * 1024;
 
 #[cfg(feature = "flow-diagnostics")]
@@ -299,9 +303,32 @@ pub struct Transport {
     binding: [u8; 32],
     name: String,
     deadline: Instant,
+    records: RecordProfile,
 }
 impl Transport {
     pub async fn connect(stream: TcpStream, config: Arc<ClientConfig>, name: &str) -> Result<Self> {
+        Self::connect_profile(stream, config, name, ALPN).await
+    }
+
+    #[cfg(feature = "frodo1344-research")]
+    pub(crate) async fn connect_frodo(stream: TcpStream, ca: &Path, name: &str) -> Result<Self> {
+        let mut config = client_config(ca)?;
+        Arc::get_mut(&mut config).ok_or(Error::Internal)?.alpn_protocols = vec![FRODO_ALPN.to_vec()];
+        Self::connect_profile(stream, config, name, FRODO_ALPN).await
+    }
+
+    #[cfg(feature = "frodo1344-research")]
+    pub(crate) async fn accept_frodo(
+        stream: TcpStream, cert: &Path, key: &Path, name: &str,
+    ) -> Result<Self> {
+        let mut config = server_config(cert, key)?;
+        Arc::get_mut(&mut config).ok_or(Error::Internal)?.alpn_protocols = vec![FRODO_ALPN.to_vec()];
+        Self::accept_profile(stream, config, name, FRODO_ALPN).await
+    }
+
+    async fn connect_profile(
+        stream: TcpStream, config: Arc<ClientConfig>, name: &str, alpn: &[u8],
+    ) -> Result<Self> {
         stream.set_nodelay(true)?;
         #[cfg(feature = "flow-diagnostics")]
         let stream = ObservedIo::new(stream);
@@ -333,7 +360,7 @@ impl Transport {
         {
             return Err(Error::Authentication);
         }
-        Self::complete(stream.into(), name, ALPN)
+        Self::complete(stream.into(), name, alpn)
     }
     pub async fn accept(stream: TcpStream, config: Arc<ServerConfig>, name: &str) -> Result<Self> {
         Self::accept_profile(stream, config, name, ALPN).await
@@ -378,18 +405,23 @@ impl Transport {
         {
             return Err(Error::Authentication);
         }
+        let (records, label) = match alpn {
+            #[cfg(feature = "frodo1344-research")]
+            FRODO_ALPN => (RecordProfile::Frodo, FRODO_EXPORTER),
+            _ => (RecordProfile::Opt2, EXPORTER),
+        };
         let mut binding = [0; 32];
         match &mut io {
             TlsStream::Client(s) => {
                 let c = s.get_mut().1;
                 c.set_buffer_limit(Some(64 * 1024));
-                c.export_keying_material(&mut binding, EXPORTER, Some(b""))
+                c.export_keying_material(&mut binding, label, Some(b""))
                     .map_err(|_| Error::Crypto)?;
             }
             TlsStream::Server(s) => {
                 let c = s.get_mut().1;
                 c.set_buffer_limit(Some(64 * 1024));
-                c.export_keying_material(&mut binding, EXPORTER, Some(b""))
+                c.export_keying_material(&mut binding, label, Some(b""))
                     .map_err(|_| Error::Crypto)?;
             }
         }
@@ -398,8 +430,36 @@ impl Transport {
             binding,
             name: name.into(),
             deadline: Instant::now() + Duration::from_secs(10),
+            records,
         })
     }
+    pub(crate) fn record_profile(&self) -> RecordProfile {
+        self.records
+    }
+
+    pub(crate) async fn send_frame(&mut self, raw: &[u8], deadline: Instant) -> Result<()> {
+        tokio::time::timeout_at(deadline.into(), async {
+            self.io.write_all(raw).await?;
+            self.io.flush().await
+        }).await??;
+        Ok(())
+    }
+
+    pub(crate) async fn receive_frame(
+        &mut self, deadline: Instant, check: impl FnOnce(&[u8; HEADER]) -> Result<Header>,
+    ) -> Result<Vec<u8>> {
+        tokio::time::timeout_at(deadline.into(), async {
+            let mut header = [0; HEADER];
+            self.io.read_exact(&mut header).await?;
+            let h = check(&header)?;
+            let mut raw = Vec::with_capacity(HEADER + h.length);
+            raw.extend_from_slice(&header);
+            raw.resize(HEADER + h.length, 0);
+            self.io.read_exact(&mut raw[HEADER..]).await?;
+            Ok(raw)
+        }).await?
+    }
+
     pub fn binding_hash(&self) -> [u8; 32] {
         crate::schedule::digest(&self.binding)
     }
@@ -437,12 +497,7 @@ impl FrameIo for Transport {
     }
     async fn send(&mut self, raw: &[u8], deadline: Instant) -> Result<()> {
         wire::parse(raw)?;
-        tokio::time::timeout_at(deadline.into(), async {
-            self.io.write_all(raw).await?;
-            self.io.flush().await
-        })
-        .await??;
-        Ok(())
+        self.send_frame(raw, deadline).await
     }
     async fn recv(
         &mut self,
@@ -452,18 +507,11 @@ impl FrameIo for Transport {
         sequence: u64,
         deadline: Instant,
     ) -> Result<Vec<u8>> {
-        tokio::time::timeout_at(deadline.into(), async {
-            let mut header = [0; HEADER];
-            self.io.read_exact(&mut header).await?;
-            let h = Header::parse(&header)?;
+        self.receive_frame(deadline, |raw| {
+            let h = Header::parse(raw)?;
             h.expect(Some(kind), role, sid, sequence)?;
-            let mut raw = Vec::with_capacity(HEADER + h.length);
-            raw.extend_from_slice(&header);
-            raw.resize(HEADER + h.length, 0);
-            self.io.read_exact(&mut raw[HEADER..]).await?;
-            Ok(raw)
-        })
-        .await?
+            Ok(h)
+        }).await
     }
 }
 pub(crate) async fn read_record<R: AsyncRead + Unpin>(
@@ -472,10 +520,11 @@ pub(crate) async fn read_record<R: AsyncRead + Unpin>(
     role: u8,
     sid: [u8; 16],
     sequence: u64,
+    profile: RecordProfile,
 ) -> Result<Buffer> {
     let mut header = [0; HEADER];
     io.read_exact(&mut header).await?;
-    let h = Header::parse(&header)?;
+    let h = profile.parse_header(&header)?;
     h.expect(None, role, Some(sid), sequence)?;
     if !matches!(h.kind, DATA | CLOSE) {
         return Err(Error::Input);
@@ -739,7 +788,7 @@ mod tests {
             .unwrap();
             header[36..40].copy_from_slice(&length.to_be_bytes());
             let mut input = HeaderOnly { header, calls: 0 };
-            assert!(read_record(&mut input, &pool, 0, [1; 16], 0).await.is_err());
+            assert!(read_record(&mut input, &pool, 0, [1; 16], 0, RecordProfile::Opt2).await.is_err());
             assert_eq!(input.calls, 1);
         }
     }
@@ -753,7 +802,7 @@ mod tests {
         writer.write_all(&raw).await.unwrap();
         let frame = tokio::time::timeout(
             Duration::from_millis(100),
-            read_record(&mut reader, &pool, 0, [1; 16], 0),
+            read_record(&mut reader, &pool, 0, [1; 16], 0, RecordProfile::Opt2),
         )
         .await
         .unwrap()

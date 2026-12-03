@@ -10,7 +10,7 @@ mod client_registry;
 use serde_json::{json, Value};
 use spiral_protocol::{
     admission::Admission,
-    handshake::{self, Pin},
+    handshake,
     identity::ServerIdentity,
     key_backup::{self, KeyKind},
     transport::{self, Transport},
@@ -252,22 +252,6 @@ fn administration(a: &Args) -> Result<Value> {
         _ => Err(Error::Input),
     }
 }
-fn pin(path: &Path, name: &str, service: &str) -> Result<Pin> {
-    let v: Value = serde_json::from_reader(std::fs::File::open(path)?).map_err(|_| Error::Input)?;
-    if v["server_name"].as_str() != Some(name) || v["service"].as_str() != Some(service) {
-        return Err(Error::Input);
-    }
-    let public_key = hex::decode(v["public_key_hex"].as_str().ok_or(Error::Input)?)
-        .map_err(|_| Error::Input)?
-        .try_into()
-        .map_err(|_| Error::Input)?;
-    Ok(Pin {
-        public_key,
-        not_before: v["not_before"].as_u64().ok_or(Error::Input)?,
-        not_after: v["not_after"].as_u64().ok_or(Error::Input)?,
-        revoked: v["revoked"].as_bool().ok_or(Error::Input)?,
-    })
-}
 fn payload(id: usize, size: usize) -> Vec<u8> {
     let mut v = vec![b'x'; size];
     for (i, b) in (id as u64)
@@ -296,7 +280,7 @@ async fn one_client(
         return Err(Error::Input);
     }
     let cfg = transport::client_config(Path::new(a.get("--ca")?))?;
-    let pin = pin(Path::new(a.get("--pin")?), name, service)?;
+    let pin = handshake::load_pin(Path::new(a.get("--pin")?), name, service)?;
     let start = Instant::now();
     let sock = tokio::time::timeout(
         Duration::from_secs(5),

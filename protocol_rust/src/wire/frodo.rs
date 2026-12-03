@@ -187,3 +187,39 @@ pub fn parse_client_key(raw: &[u8], expected_sid: [u8; 16]) -> Result<ClientKey<
 
 #[cfg(test)]
 mod tests;
+
+/// ClientHello has a single six-byte proposal. ServerFinished has one MAC.
+pub(crate) fn control_header(raw: &[u8], kind: u8, sid: [u8; 16]) -> Result<Header> {
+    let h = Header::parse_fields(raw, MAGIC, VERSION)?;
+    let (role, sequence, suite, lengths) = match kind {
+        1 => (0, 0, 0u16, 76..=391),
+        4 => (1, 1, SUITE, FINISHED_BYTES..=FINISHED_BYTES),
+        _ => return Err(Error::Input),
+    };
+    h.expect(Some(kind), role, Some(sid), sequence)?;
+    if (kind == 1) != (sid == [0; 16])
+        || raw[8..10] != suite.to_be_bytes()
+        || !lengths.contains(&h.length)
+    {
+        return Err(Error::Input);
+    }
+    Ok(h)
+}
+
+pub(crate) fn encode_control_header(
+    kind: u8,
+    sid: [u8; 16],
+    length: usize,
+) -> Result<[u8; HEADER]> {
+    let (role, sequence, suite) = if kind == 1 { (0, 0, 0) } else { (1, 1, SUITE) };
+    let raw = Header {
+        kind,
+        role,
+        sid,
+        sequence,
+        length,
+    }
+    .encode_fields(MAGIC, VERSION, suite)?;
+    control_header(&raw, kind, sid)?;
+    Ok(raw)
+}

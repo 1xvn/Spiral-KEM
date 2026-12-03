@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-use crate::{secret::Secret, Error, Result};
+use crate::{secret::Secret, wire::RecordProfile, Error, Result};
 use hmac::{Hmac, KeyInit, Mac};
 use sha2::{Digest, Sha256};
 use zeroize::Zeroize;
@@ -30,8 +30,20 @@ pub fn hash_parts(parts: &[&[u8]]) -> [u8; 32] {
     }
     h.finalize().into()
 }
+fn profile_pid(profile: RecordProfile) -> &'static [u8] {
+    match profile {
+        RecordProfile::Opt2 => PID,
+        #[cfg(feature = "frodo1344-research")]
+        RecordProfile::Frodo => b"SpiralKEM-Proto-v2-lab",
+    }
+}
+
 pub fn domain(label: &[u8]) -> Vec<u8> {
-    let mut v = PID.to_vec();
+    domain_for(RecordProfile::Opt2, label)
+}
+
+pub(crate) fn domain_for(profile: RecordProfile, label: &[u8]) -> Vec<u8> {
+    let mut v = profile_pid(profile).to_vec();
     v.push(0);
     v.extend_from_slice(&(label.len() as u16).to_be_bytes());
     v.extend_from_slice(label);
@@ -44,15 +56,27 @@ pub fn mac(key: &[u8], parts: &[&[u8]]) -> [u8; 32] {
     }
     m.finalize().into_bytes().into()
 }
+#[cfg(test)]
 pub fn expand<const N: usize>(root: &[u8], label: &[u8], h: &[u8; 32]) -> Result<Secret<N>> {
+    expand_for(RecordProfile::Opt2, root, label, h)
+}
+
+fn expand_for<const N: usize>(
+    profile: RecordProfile,
+    root: &[u8],
+    label: &[u8],
+    h: &[u8; 32],
+) -> Result<Secret<N>> {
     if N == 0 || N > 32 || label.len() > u16::MAX as usize {
         return Err(Error::Input);
     }
     let mut info = Vec::new();
-    info.extend_from_slice(&(PID.len() as u16).to_be_bytes());
-    info.extend_from_slice(PID);
-    info.extend_from_slice(&1u16.to_be_bytes());
-    info.extend_from_slice(&0xf001u16.to_be_bytes());
+    let pid = profile_pid(profile);
+    let (_, version, suite) = profile.parameters();
+    info.extend_from_slice(&(pid.len() as u16).to_be_bytes());
+    info.extend_from_slice(pid);
+    info.extend_from_slice(&version.to_be_bytes());
+    info.extend_from_slice(&suite.to_be_bytes());
     info.extend_from_slice(&(label.len() as u16).to_be_bytes());
     info.extend_from_slice(label);
     info.extend_from_slice(&(N as u16).to_be_bytes());
@@ -65,11 +89,23 @@ pub fn expand<const N: usize>(root: &[u8], label: &[u8], h: &[u8; 32]) -> Result
     Ok(out)
 }
 pub struct Schedule {
+    profile: RecordProfile,
     pub(crate) prk: Secret<32>,
     pub(crate) sf: Secret<32>,
     pub cf: [u8; 32],
 }
 pub fn schedule(
+    ch: &[u8],
+    sh: &[u8],
+    ck_header: &[u8],
+    ct: &[u8],
+    ss: Secret<32>,
+) -> Result<Schedule> {
+    schedule_for(RecordProfile::Opt2, ch, sh, ck_header, ct, ss)
+}
+
+pub(crate) fn schedule_for(
+    profile: RecordProfile,
     ch: &[u8],
     sh: &[u8],
     ck_header: &[u8],
@@ -85,10 +121,18 @@ pub fn schedule(
     prk.bytes_mut().copy_from_slice(raw.0);
     drop(raw);
     drop(ss);
-    let cf_key = expand::<32>(prk.bytes(), b"client-finished", &h)?;
-    let sf = expand::<32>(prk.bytes(), b"server-finished", &h)?;
-    let cf = mac(cf_key.bytes(), &[&domain(b"client-finished"), &h]);
-    Ok(Schedule { prk, sf, cf })
+    let cf_key = expand_for::<32>(profile, prk.bytes(), b"client-finished", &h)?;
+    let sf = expand_for::<32>(profile, prk.bytes(), b"server-finished", &h)?;
+    let cf = mac(
+        cf_key.bytes(),
+        &[&domain_for(profile, b"client-finished"), &h],
+    );
+    Ok(Schedule {
+        profile,
+        prk,
+        sf,
+        cf,
+    })
 }
 pub struct SessionKeys {
     pub sid: [u8; 16],
@@ -107,11 +151,11 @@ pub fn finish(
     sf: &[u8],
 ) -> Result<SessionKeys> {
     let h = hash_parts(&[ch, sh, ck, sf]);
-    let master = expand::<32>(s.prk.bytes(), b"application-master", &h)?;
-    let c = expand::<32>(master.bytes(), b"client-data-key", &h)?;
-    let sk = expand::<32>(master.bytes(), b"server-data-key", &h)?;
-    let cp = expand::<4>(master.bytes(), b"client-nonce-prefix", &h)?;
-    let sp = expand::<4>(master.bytes(), b"server-nonce-prefix", &h)?;
+    let master = expand_for::<32>(s.profile, s.prk.bytes(), b"application-master", &h)?;
+    let c = expand_for::<32>(s.profile, master.bytes(), b"client-data-key", &h)?;
+    let sk = expand_for::<32>(s.profile, master.bytes(), b"server-data-key", &h)?;
+    let cp = expand_for::<4>(s.profile, master.bytes(), b"client-nonce-prefix", &h)?;
+    let sp = expand_for::<4>(s.profile, master.bytes(), b"server-nonce-prefix", &h)?;
     Ok(SessionKeys {
         sid,
         c,
@@ -183,7 +227,7 @@ mod tests {
         let h0 = hash_parts(&[&ch, &sh, &ck[..1200]]);
         assert_eq!(h0.as_slice(), e("h0"));
         assert_eq!(
-            expand::<32>(s.prk.bytes(), b"client-finished", &h0)
+            expand_for::<32>(s.profile, s.prk.bytes(), b"client-finished", &h0)
                 .unwrap()
                 .bytes()
                 .as_slice(),
