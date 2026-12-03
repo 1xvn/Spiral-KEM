@@ -8,6 +8,7 @@ build = "build.rs"
 
 [features]
 default = []
+frodo1344-research = []
 parser-fuzz = []
 record-fuzz = []
 flow-diagnostics = []
@@ -42,6 +43,7 @@ cc = "1.2"
 sha2 = "0.10"
 
 [dev-dependencies]
+aes = { version = "=0.8.4", features = ["zeroize"] }
 static_assertions = "1.1"
 ring = { version = "=0.17.14", default-features = false, features = ["alloc"] }
 
@@ -70,3 +72,7 @@ hmac = { path = "../third_party/rustcrypto/hmac" }
 hkdf = { path = "../third_party/rustcrypto/hkdf" }
 ed25519-dalek = { path = "../third_party/rustcrypto/ed25519-dalek" }
 curve25519-dalek = { path = "../third_party/rustcrypto/curve25519-dalek" }
+
+[[example]]
+name = "frodo_loopback"
+required-features = ["frodo1344-research"]

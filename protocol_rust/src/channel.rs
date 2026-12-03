@@ -270,8 +270,8 @@ impl Session {
         } else {
             return Err(Error::Input);
         };
-        let tx = Tx::new(tx_key, tp, sid, role)?;
-        let rx = Rx::new(rx_key, rp, sid, role)?;
+        let tx = Tx::new_profile(tx_key, tp, sid, role, io.record_profile())?;
+        let rx = Rx::new_profile(rx_key, rp, sid, role, io.record_profile())?;
         let now = Instant::now();
         let (change, _) = watch::channel(0);
         let life = Arc::new(Life {
@@ -438,7 +438,12 @@ async fn write_loop<W: AsyncWrite + Unpin>(
                 let Some(cmd)=cmd else{life.close(0);continue;};
                 if life.state()!=OPEN{let _=cmd.ack.send(Err(Error::Closed));continue;}
                 let result=if Instant::now()>=cmd.deadline{Err(Error::Deadline)}else{match tx.data(cmd.plaintext){
-                    Ok(raw)=>write_one(&mut io,raw,&life,cmd.deadline).await,
+                    Ok(raw)=>{
+                        let len=raw.data.len();
+                        let result=write_one(&mut io,raw,&life,cmd.deadline).await;
+                        if result.is_ok(){tx.profile().observe("tx",DATA,len);}
+                        result
+                    },
                     Err(Error::Limit(reason))=>{life.close(reason);Err(Error::Limit(reason))},
                     Err(e)=>Err(e)
                 }};
@@ -454,6 +459,7 @@ async fn write_loop<W: AsyncWrite + Unpin>(
     let reason = life.reason.load(Ordering::Acquire);
     let raw = tx.close(reason)?;
     write_one(&mut io, raw, &life, life.deadline()?).await?;
+    tx.profile().observe("tx", CLOSE, raw.len());
     // Spiral CLOSE is already authenticated and flushed before TLS close_notify.
     let mut change = life.change.subscribe();
     let future = io.shutdown();
@@ -486,7 +492,7 @@ async fn read_loop<R: AsyncRead + Unpin>(
         let raw = {
             let mut operation_deadline = life.deadline()?;
             let future =
-                transport::read_record(&mut io, &pool, 1 - role, sid, rx.expected_sequence());
+                transport::read_record(&mut io, &pool, 1 - role, sid, rx.expected_sequence(), rx.profile());
             tokio::pin!(future);
             loop {
                 if life.state() == FAILED {
@@ -501,7 +507,9 @@ async fn read_loop<R: AsyncRead + Unpin>(
                 }
             }
         };
+        let len = raw.data.len();
         let (kind, p) = rx.decode(raw)?;
+        rx.profile().observe("rx", kind, len);
         life.active();
         if kind == CLOSE {
             drop(p);

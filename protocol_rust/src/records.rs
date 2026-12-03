@@ -2,7 +2,7 @@
 use crate::{
     buffer::Buffer,
     secret::{Plaintext, Secret},
-    wire::{self, Header, CLOSE, DATA, HEADER, MAX_DATA, MAX_RECORDS},
+    wire::{self, Header, RecordProfile, CLOSE, DATA, HEADER, MAX_DATA, MAX_RECORDS},
     Error, Result,
 };
 use chacha20poly1305::{aead::AeadInPlace, ChaCha20Poly1305, KeyInit, Nonce, Tag};
@@ -17,6 +17,7 @@ struct RecordKey {
 
 pub(crate) struct Tx {
     key: Option<RecordKey>,
+    profile: RecordProfile,
     sid: [u8; 16],
     role: u8,
     seq: u64,
@@ -25,6 +26,7 @@ pub(crate) struct Tx {
 }
 pub(crate) struct Rx {
     key: Option<RecordKey>,
+    profile: RecordProfile,
     sid: [u8; 16],
     role: u8,
     seq: u64,
@@ -43,12 +45,24 @@ impl RecordKey {
     }
 }
 impl Tx {
+    #[cfg(any(test, feature = "record-fuzz"))]
     pub fn new(key: Secret<32>, prefix: Secret<4>, sid: [u8; 16], role: u8) -> Result<Self> {
+        Self::new_profile(key, prefix, sid, role, RecordProfile::Opt2)
+    }
+
+    pub(crate) fn new_profile(
+        key: Secret<32>,
+        prefix: Secret<4>,
+        sid: [u8; 16],
+        role: u8,
+        profile: RecordProfile,
+    ) -> Result<Self> {
         if role > 1 || sid == [0; 16] {
             return Err(Error::Input);
         }
         Ok(Self {
             key: Some(RecordKey::new(key, prefix)?),
+            profile,
             sid,
             role,
             seq: 0,
@@ -56,6 +70,10 @@ impl Tx {
             closed: false,
         })
     }
+    pub(crate) fn profile(&self) -> RecordProfile {
+        self.profile
+    }
+
     #[cfg_attr(feature = "record-fuzz", inline(never))]
     pub fn data(&mut self, p: Plaintext) -> Result<Buffer> {
         if self.closed || self.key.is_none() {
@@ -85,14 +103,13 @@ impl Tx {
         let seq = self.seq;
         self.seq += 1;
         let result = (|| {
-            let head = Header {
+            let head = self.profile.encode(Header {
                 kind: CLOSE,
                 role: self.role,
                 sid: self.sid,
                 sequence: seq,
                 length: 17,
-            }
-            .encode()?;
+            })?;
             let mut out = [0; 57];
             out[..HEADER].copy_from_slice(&head);
             out[HEADER] = reason;
@@ -131,14 +148,13 @@ impl Tx {
                 start,
                 length,
             } = p;
-            let h = Header {
+            let h = self.profile.encode(Header {
                 kind,
                 role: self.role,
                 sid: self.sid,
                 sequence,
                 length: length + 16,
-            }
-            .encode()?;
+            })?;
             if buffer.data.capacity() < HEADER + length + 16 {
                 return Err(Error::Internal);
             }
@@ -173,12 +189,24 @@ impl Tx {
     }
 }
 impl Rx {
+    #[cfg(any(test, feature = "record-fuzz"))]
     pub fn new(key: Secret<32>, prefix: Secret<4>, sid: [u8; 16], role: u8) -> Result<Self> {
+        Self::new_profile(key, prefix, sid, role, RecordProfile::Opt2)
+    }
+
+    pub(crate) fn new_profile(
+        key: Secret<32>,
+        prefix: Secret<4>,
+        sid: [u8; 16],
+        role: u8,
+        profile: RecordProfile,
+    ) -> Result<Self> {
         if role > 1 || sid == [0; 16] {
             return Err(Error::Input);
         }
         Ok(Self {
             key: Some(RecordKey::new(key, prefix)?),
+            profile,
             sid,
             role,
             seq: 0,
@@ -186,6 +214,10 @@ impl Rx {
             closed: false,
         })
     }
+    pub(crate) fn profile(&self) -> RecordProfile {
+        self.profile
+    }
+
     pub fn expected_sequence(&self) -> u64 {
         self.seq
     }
@@ -195,7 +227,19 @@ impl Rx {
             if self.closed || self.key.is_none() {
                 return Err(Error::Closed);
             }
-            let (h, _) = wire::parse(&buf.data)?;
+            let h = match self.profile {
+                RecordProfile::Opt2 => wire::parse(&buf.data)?.0,
+                #[cfg(feature = "frodo1344-research")]
+                RecordProfile::Frodo => {
+                    let h = self
+                        .profile
+                        .parse_header(buf.data.get(..HEADER).ok_or(Error::Input)?)?;
+                    if buf.data.len() != HEADER + h.length {
+                        return Err(Error::Input);
+                    }
+                    h
+                }
+            };
             h.expect(None, 1 - self.role, Some(self.sid), self.seq)?;
             if !matches!(h.kind, DATA | CLOSE) {
                 return Err(Error::Input);
@@ -299,8 +343,18 @@ mod tests {
         let mut frame = tx.close(0).unwrap();
         rx.decode(buf(&pool, &frame)).unwrap();
         frame[56] ^= 1;
-        assert!(matches!(other.decode(buf(&pool, &frame)), Err(Error::Authentication)));
-        assert_eq!((sent.load(SeqCst), received.load(SeqCst), rejected.load(SeqCst)), (1, 1, 1));
+        assert!(matches!(
+            other.decode(buf(&pool, &frame)),
+            Err(Error::Authentication)
+        ));
+        assert_eq!(
+            (
+                sent.load(SeqCst),
+                received.load(SeqCst),
+                rejected.load(SeqCst)
+            ),
+            (1, 1, 1)
+        );
         let (p, invalid) = watched_prefix();
         assert!(Tx::new(Secret::zeros(), p, [0; 16], 0).is_err());
         assert_eq!(invalid.load(SeqCst), 1);
@@ -463,9 +517,15 @@ mod tests {
                 .unwrap()
                 .try_into()
                 .unwrap();
-            let mut tx = Tx::new(key(&v, &format!("{name}_data_key")), prefix(), sid, role).unwrap();
-            let mut rx =
-                Rx::new(key(&v, &format!("{name}_data_key")), prefix(), sid, 1 - role).unwrap();
+            let mut tx =
+                Tx::new(key(&v, &format!("{name}_data_key")), prefix(), sid, role).unwrap();
+            let mut rx = Rx::new(
+                key(&v, &format!("{name}_data_key")),
+                prefix(),
+                sid,
+                1 - role,
+            )
+            .unwrap();
             let message =
                 hex::decode(v["plaintexts"][format!("{name}_data")].as_str().unwrap()).unwrap();
             let wire = tx
