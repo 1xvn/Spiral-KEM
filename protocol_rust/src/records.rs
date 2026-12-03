@@ -1,10 +1,8 @@
 #![forbid(unsafe_code)]
-#[cfg(test)]
-use crate::wire;
 use crate::{
     buffer::Buffer,
     secret::{Plaintext, Secret},
-    wire::{Header, RecordProfile, CLOSE, DATA, HEADER, MAX_DATA, MAX_RECORDS},
+    wire::{self, Header, RecordProfile, CLOSE, DATA, HEADER, MAX_DATA, MAX_RECORDS},
     Error, Result,
 };
 use chacha20poly1305::{aead::AeadInPlace, ChaCha20Poly1305, KeyInit, Nonce, Tag};
@@ -229,12 +227,19 @@ impl Rx {
             if self.closed || self.key.is_none() {
                 return Err(Error::Closed);
             }
-            let h = self
-                .profile
-                .parse_header(buf.data.get(..HEADER).ok_or(Error::Input)?)?;
-            if buf.data.len() != HEADER + h.length {
-                return Err(Error::Input);
-            }
+            let h = match self.profile {
+                RecordProfile::Opt2 => wire::parse(&buf.data)?.0,
+                #[cfg(feature = "frodo1344-research")]
+                RecordProfile::Frodo => {
+                    let h = self
+                        .profile
+                        .parse_header(buf.data.get(..HEADER).ok_or(Error::Input)?)?;
+                    if buf.data.len() != HEADER + h.length {
+                        return Err(Error::Input);
+                    }
+                    h
+                }
+            };
             h.expect(None, 1 - self.role, Some(self.sid), self.seq)?;
             if !matches!(h.kind, DATA | CLOSE) {
                 return Err(Error::Input);
