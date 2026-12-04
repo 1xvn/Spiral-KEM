@@ -4,6 +4,8 @@
 
 기준과 실제 실험 브랜치의 시작 HEAD는 모두 PR #41 병합 커밋 `7fc0728ecb19e4480866272f82289a51a8201b3f`다. 연구 프로필 이름은 `quotient-m6-shake256-v1`이다. 기존 Spiral 전송 프로필에 연결하지 않았다. [#41 §1–4](https://github.com/1xvn/Spiral-KEM/blob/7fc0728ecb19e4480866272f82289a51a8201b3f/code/dgh_rrt/QUOTIENT_QROM_IND_CCA.ko.md) · [기초 복호기](quotient_secret_experiment.py)
 
+이 문서는 기본값인 무계 표본기의 규약이다. 뒤쪽 최대 판독 길이를 선택하는 연구 옵션과 그 이점 상계는 [유계 표본화 검토](QUOTIENT_BOUNDED_XOF.ko.md)에 있다.
+
 ## 1. 정규 인코딩과 오라클 입력
 
 $q=3329$, $n=256$, $R=\mathbb F_q[x]/(x^{256}+1)$이다. $B_d$는 $R^d$의 다항식을 벡터 순서로, 계수를 상수항부터 차례로 기록한다. 각 계수는 표준 대표 $0,\dots,3328$만 허용한다. 연속한 두 계수 $a,b$의 세 바이트는 아래와 같다.

@@ -1,0 +1,70 @@
+{
+  "probability": {
+    "candidate_tails": [
+      {
+        "tail_bytes": 9600,
+        "p_approx": "4.96274499982144E-59",
+        "log2_p_approx": "-193.682619272",
+        "at_most_2^-256_exact": false
+      },
+      {
+        "tail_bytes": 9643,
+        "p_approx": "1.20469461715042E-77",
+        "log2_p_approx": "-255.519795828",
+        "at_most_2^-256_exact": false
+      },
+      {
+        "tail_bytes": 9644,
+        "p_approx": "4.22646512150239E-78",
+        "log2_p_approx": "-257.030939857",
+        "at_most_2^-256_exact": true
+      },
+      {
+        "tail_bytes": 9728,
+        "p_approx": "1.53342570883974E-119",
+        "log2_p_approx": "-394.692685019",
+        "at_most_2^-256_exact": true
+      }
+    ],
+    "strict_interval": "2^-258 < p < 2^-257",
+    "query_budget_example": {
+      "q_F": 4294967296,
+      "q_D": 1048576,
+      "T": 4297064450,
+      "win_gap_at_most_approx": "1.76681268187248E-29",
+      "A2_addend_at_most_approx": "3.53362536374495E-29",
+      "A2_addend_lt_2^-94_exact": true
+    }
+  },
+  "kem": {
+    "ciphertext_bytes": 15744,
+    "ciphertext_sha256": "fc68241409a634b1c99eeebf569629522efe9a94b0f1f8eefa6ec49ee1d04342",
+    "shared_key_hex": "8972d426301b85fb838f9a68a58d32f031d75e44662fb7d5a50473da009ca2e8",
+    "frozen_encaps_and_decaps_match": true,
+    "boundary_fixtures": {
+      "last_byte_success": {
+        "tail_accepts": 9216,
+        "F_digest_request_bytes": [
+          10028,
+          10028,
+          10028
+        ],
+        "encaps": "ciphertext_and_key",
+        "decaps": "normal",
+        "H_calls": 2
+      },
+      "one_short": {
+        "tail_accepts": 9215,
+        "F_digest_request_bytes": [
+          10028,
+          10028,
+          10028,
+          10028
+        ],
+        "encaps": "explicit_failure",
+        "decaps": "fallback_twice",
+        "H_calls": 2
+      }
+    }
+  }
+}

@@ -13,6 +13,9 @@ H_TAG = b"Spiral-KEM/DGH-RRT-m6/v1/H\x00"
 X_POLYS = LEFT + WIDTH - 1
 POLY_BYTES = 12 * d.N // 8
 KEY_BYTES = 32
+CBD_BYTES = LEFT * d.N // 4
+TAIL_LIMIT = 9644
+F_MAX_BYTES = CBD_BYTES + TAIL_LIMIT
 
 
 def encode(polys, count):
@@ -59,7 +62,7 @@ def _polys(flat):
 
 def sample_errors(stream):
     left = []
-    for _ in range(LEFT * d.N // 4):
+    for _ in range(CBD_BYTES):
         byte = next(stream)
         for shift in (0, 2, 4, 6):
             left.append(((byte >> shift) & 1) - ((byte >> (shift + 1)) & 1))
@@ -109,9 +112,24 @@ def keygen(*, read=token_bytes):
     return public, SecretKey(public, trapdoor, fallback)
 
 
-def _encrypt(public, class_wire):
+def _encryption_errors(class_wire, bounded):
+    message = F_TAG + class_wire
+    if not bounded:
+        return sample_errors(xof_bytes(message))
+    # A single fixed prefix also bounds physical XOF output, including prefetch.
+    prefix = shake_256(message).digest(F_MAX_BYTES)
+    try:
+        return sample_errors(iter(prefix))
+    except StopIteration:
+        return None  # F exhausted its budget before the 9,216th accepted byte.
+
+
+def _encrypt(public, class_wire, bounded):
     h = decode(class_wire, 2)
-    left, right = sample_errors(xof_bytes(F_TAG + class_wire))
+    errors = _encryption_errors(class_wire, bounded)
+    if errors is None:
+        return None
+    left, right = errors
     raw = d.forward(public, (d.ZERO,) + h, left, right)
     return encode(project(raw, public[0]), X_POLYS)
 
@@ -120,14 +138,18 @@ def _shared_key(class_wire, wire):
     return shake_256(H_TAG + class_wire + wire).digest(KEY_BYTES)
 
 
-def encaps(public, *, read=token_bytes):
+def encaps(public, *, read=token_bytes, bounded=False):
+    """Return (ciphertext, key), or None if the selected bounded F fails."""
     h = (_uniform_poly(read), _uniform_poly(read))
     class_wire = encode(h, 2)
-    wire = _encrypt(public, class_wire)
+    wire = _encrypt(public, class_wire, bounded)
+    if wire is None:
+        return None
     return wire, _shared_key(class_wire, wire)
 
 
-def decaps(sk, wire):
+def decaps(sk, wire, *, bounded=False):
+    """Bounded reencryption exhaustion selects the usual implicit rejection key."""
     x = decode(wire, X_POLYS)
     observations = measure(sk.trapdoor, lift(x))
     selected = sk.fallback
@@ -137,6 +159,7 @@ def decaps(sk, wire):
         pass  # Canonical input but no compatible class. Use H(z, wire).
     else:
         class_wire = encode(guess, 2)
-        if compare_digest(_encrypt(sk.public, class_wire), wire):
+        expected = _encrypt(sk.public, class_wire, bounded)
+        if expected is not None and compare_digest(expected, wire):
             selected = class_wire
     return _shared_key(selected, wire)
