@@ -1,0 +1,59 @@
+{
+  "uses_of_one_key": 1048576,
+  "mean_class_upper": "7.2718438e-46",
+  "random_key_repeat_upper": "7.6250809e-40",
+  "thresholds": [
+    {
+      "threshold_bits": 80,
+      "markov": "8.7911198e-22",
+      "direct_upper": "7.5788681e-117",
+      "two_level_or_direct_upper": "1.7021309e-138",
+      "best_certified_bits": 457,
+      "split_r_s_k": [
+        4,
+        2,
+        2
+      ],
+      "good_key_repeat_upper": "8.6736174e-19"
+    },
+    {
+      "threshold_bits": 100,
+      "markov": "9.2181572e-16",
+      "direct_upper": "1.3280700e-46",
+      "two_level_or_direct_upper": "1.0312404e-56",
+      "best_certified_bits": 185,
+      "split_r_s_k": [
+        4,
+        2,
+        2
+      ],
+      "good_key_repeat_upper": "8.2718062e-25"
+    },
+    {
+      "threshold_bits": 120,
+      "markov": "9.6659384e-10",
+      "direct_upper": "8.8699159e-16",
+      "two_level_or_direct_upper": "3.8836709e-20",
+      "best_certified_bits": 64,
+      "split_r_s_k": [
+        4,
+        2,
+        2
+      ],
+      "good_key_repeat_upper": "7.8886091e-31"
+    },
+    {
+      "threshold_bits": 140,
+      "markov": "1.0135471e-3",
+      "direct_upper": "4.4816351e-3",
+      "two_level_or_direct_upper": "2.9932450e-4",
+      "best_certified_bits": 11,
+      "split_r_s_k": [
+        3,
+        2,
+        3
+      ],
+      "good_key_repeat_upper": "7.5231639e-37"
+    }
+  ]
+}
