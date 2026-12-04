@@ -1,0 +1,45 @@
+{
+  "toy": {
+    "alphabet": 8,
+    "accepted_symbols": 6,
+    "value_alphabet": 3,
+    "L": 3,
+    "K": 2,
+    "raw_prefixes_including_beta": 1024,
+    "successful_tails": 432,
+    "failed_tails": 80,
+    "tail_fiber_size": 48,
+    "real_mass_per_prefix": "1/1024",
+    "good_mass_per_success_prefix": "1/864",
+    "stop_positions_given_success": {
+      "2": "2/3",
+      "3": "1/3"
+    },
+    "TV_real_vs_good": "5/32",
+    "double_aux_failure": "25/1024",
+    "TV_two_aux_vs_good": "1175/49152",
+    "repeat_same_row_agreement": "1",
+    "repeat_independent_aux_agreement_given_beta_v_success": "1/48",
+    "repeat_joint_laws_checked": 18,
+    "aux_pairs_enumerated_per_v": 262144
+  },
+  "full_size": {
+    "F_prefix_bytes": 10028,
+    "K": 9216,
+    "L": 9644,
+    "fiber_size_bit_length": 47938,
+    "fiber_partition_exact": true,
+    "p_L_approx": "4.22646512150239E-78",
+    "two_aux_failure_approx": "1.78630074232762E-155",
+    "example": {
+      "q_raw": 4294967296,
+      "q_D": 1048576,
+      "T_raw": 4297064450,
+      "processed_F_direct_budget": 8589934592,
+      "A2_raw_addend_approx": "3.53362536374495E-29",
+      "A2_finite_aux_addend_approx": "7.26101178981497E-68",
+      "finite_addend_lt_2^-223_exact": true,
+      "sum_lt_2^-94_exact": true
+    }
+  }
+}
