@@ -1,0 +1,46 @@
+{
+  "q": 3,
+  "n": 1,
+  "ell": 2,
+  "B": 0,
+  "m0": 4,
+  "class_count": 9,
+  "canonical_per_table": 19683,
+  "malformed_rejected_before_H": 4,
+  "coset_lifts": 3,
+  "full_widths_bytes": [
+    768,
+    15744
+  ],
+  "collision_lt_2_to_minus": 17233,
+  "uniform_support_lt_2_to_minus": 85578,
+  "delta_lt_2_to_minus": 149,
+  "conditional_collision_matches": 1,
+  "conditional_tail_choices": 729,
+  "tables": {
+    "clean": {
+      "class_outcomes": {
+        "exact": 9
+      },
+      "distinct_images": 9,
+      "canonical_paths": {
+        "agree": 9,
+        "base_reject": 17496,
+        "fo_mismatch": 2178
+      }
+    },
+    "faulty": {
+      "class_outcomes": {
+        "exact": 7,
+        "reject": 1,
+        "wrong": 1
+      },
+      "distinct_images": 9,
+      "canonical_paths": {
+        "agree": 7,
+        "base_reject": 17496,
+        "fo_mismatch": 2180
+      }
+    }
+  }
+}
