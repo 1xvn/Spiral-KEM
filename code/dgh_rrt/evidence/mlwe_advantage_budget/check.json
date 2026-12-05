@@ -1,0 +1,92 @@
+{
+  "distribution_checks": {
+    "normal_form_toy": {
+      "field": 5,
+      "conditional_real_outcomes_with_multiplicity": 24000,
+      "conditional_fake_outcomes_with_multiplicity": 12500
+    },
+    "CRT_factors_degree_2": 128,
+    "pivot_success_ppm_strict": [
+      999988,
+      999989
+    ],
+    "CBD1_plus_U9_TV_from_U9_one_coordinate": "1/18",
+    "outside_U9_one_coordinate": "1/18",
+    "theorem_3_2_support_vs_minimum": [
+      9,
+      11082241
+    ]
+  },
+  "budget_examples": [
+    {
+      "model": "41-processed",
+      "qF_processed": 2,
+      "qR_raw": null,
+      "qH": 1,
+      "qD": 1,
+      "Q1_Q2_Q3": [
+        6,
+        5,
+        3
+      ],
+      "multiplier": 26,
+      "tau": "2^-128",
+      "additive_floor_log2": -143,
+      "status": "conditional_room",
+      "Sigma_sufficient": "2^-266",
+      "Sigma_threshold_floor_log2": -266
+    },
+    {
+      "model": "44-raw",
+      "qF_processed": 2,
+      "qR_raw": 1,
+      "qH": 1,
+      "qD": 1,
+      "Q1_Q2_Q3": [
+        6,
+        5,
+        3
+      ],
+      "multiplier": 26,
+      "tau": "2^-96",
+      "additive_floor_log2": -125,
+      "status": "conditional_room",
+      "Sigma_sufficient": "2^-202",
+      "Sigma_threshold_floor_log2": -202
+    },
+    {
+      "model": "44-raw",
+      "qF_processed": 2,
+      "qR_raw": 1,
+      "qH": 1,
+      "qD": 1,
+      "Q1_Q2_Q3": [
+        6,
+        5,
+        3
+      ],
+      "multiplier": 26,
+      "tau": "2^-128",
+      "additive_floor_log2": -125,
+      "status": "no_room_in_this_bound"
+    },
+    {
+      "model": "44-raw",
+      "qF_processed": 8589934592,
+      "qR_raw": 4294967296,
+      "qH": 1048576,
+      "qD": 1048576,
+      "Q1_Q2_Q3": [
+        8594128896,
+        8592031745,
+        2097153
+      ],
+      "multiplier": 34376515586,
+      "tau": "2^-64",
+      "additive_floor_log2": -82,
+      "status": "conditional_room",
+      "Sigma_sufficient": "2^-199",
+      "Sigma_threshold_floor_log2": -199
+    }
+  ]
+}
