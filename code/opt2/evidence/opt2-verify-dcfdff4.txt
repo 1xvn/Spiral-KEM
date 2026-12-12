@@ -1,0 +1,70 @@
+OPT2 공개 자료 검증 | dcfdff4e26611ec98cc642427a44fe0c492c6993
+Debian GNU/Linux 13 x86-64 | CPython 3.12.14 | GCC 14.2.0 | GNU Make 4.4.1 | OpenSSL 3.5.7
+CORRECTNESS.ko.md의 명령을 새 복제본에서 실행했다. 전체 종료 코드 0.
+아래 실행 출력에서 임시 경로는 $out으로 바꾸고 pip 갱신 안내를 생략했다.
+rc 앞에 단계 이름을 붙였다. 마지막 바이너리 해시는 이 빌드의 식별값이다.
+-g 옵션을 쓰므로 체크아웃 경로가 달라지면 바이너리 해시가 달라질 수 있다.
+
+HEAD is now at dcfdff4 Merge pull request #51 from 1xvn/research/mlwe42-crt
+[checkout] rc=0
+
+test_default_decoder_every_residue_and_encoding_bit_order (test_recheck_failure.FailureRecheck.test_default_decoder_every_residue_and_encoding_bit_order) ... ok
+test_default_source_cancellation (test_recheck_failure.FailureRecheck.test_default_source_cancellation) ... ok
+test_exhaustive_toy_exchange (test_recheck_failure.FailureRecheck.test_exhaustive_toy_exchange) ... ok
+test_published_default_distribution (test_recheck_failure.FailureRecheck.test_published_default_distribution) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.654s
+
+OK
+[test_recheck_failure] rc=0
+[recheck_failure] rc=0
+[cmp dfr.json] rc=0
+[key_weight review] rc=0
+[cmp weight.json] rc=0
+make: Entering directory '$out/src/native_research'
+mkdir -p build
+cc -O2 -g -std=c11 -Wall -Wextra -Werror -fPIC -fvisibility=hidden -DSPIRAL_TESTING -shared spiral_native.c -lcrypto -o build/libspiral_testing.so
+make: Leaving directory '$out/src/native_research'
+[make] rc=0
+test_32_seeded_cross_implementation_roundtrips (native_research.test_native.NativeTests.test_32_seeded_cross_implementation_roundtrips) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.274s
+
+OK
+[NativeTests] rc=0
+bc2f409cf93486b5cfbab4239936e95cf23a13026a4c0a90f3cfd6f95d2ed4d4  $out/dfr.json
+1381e5168b97a47710b2d98e67e13160d995ce749702c10f17d40f2bb3ad8fc5  $out/weight.json
+dcfdff4e26611ec98cc642427a44fe0c492c6993
+74c1ff02669d5b6eea87ccf650bc6930bc1822ffe8568fa68ce79fb29958a118  code/opt2/spiral_kem_toy_v031_opt2.py
+ccb29fe8b1f428c25a93c8cb967f1090eea619ad36dcba7d53dc9bfaedc1cd0f  native_research/spiral_native.c
+156093bccf3c108793eedd6c8def2648cc4d3155f71af0599eb8ff3b169a3dc6  native_research/build/libspiral_testing.so
+
+08번 관련 GitHub Actions 기존 로그 발췌 | dcfdff4e26611ec98cc642427a44fe0c492c6993
+아래는 해당 push 작업의 출력에서 시각을 제외한 결과 행이다.
+executed는 엔진이 보고한 실행 수다. 저장 파일 재생 건수를 합산하지 않는다.
+GitHub에서 전체 로그를 열려면 로그인이 필요할 수 있다.
+
+https://github.com/1xvn/Spiral-KEM/actions/runs/48960257514/job/150587580170
+frame passed {"executed": 2000, "initialization_executed": 43, "initial_cov": 57, "final_cov": 63, "final_features": 91, "new_corpus_events": 6}
+hello passed {"executed": 2000, "initialization_executed": 12, "initial_cov": 37, "final_cov": 47, "final_features": 62, "new_corpus_events": 10}
+kem_pk passed {"executed": 2000, "initialization_executed": 10, "initial_cov": 35, "final_cov": 35, "final_features": 50, "new_corpus_events": 5}
+kem_ct passed {"executed": 2000, "initialization_executed": 10, "initial_cov": 36, "final_cov": 36, "final_features": 55, "new_corpus_events": 5}
+records passed {"executed": 2000, "initialization_executed": 29, "initial_cov": 155, "final_cov": 164, "final_features": 688, "new_corpus_events": 44}
+{"status": "passed", "output": "/home/runner/work/Spiral-KEM/Spiral-KEM/fuzz-results/run"}
+
+https://github.com/1xvn/Spiral-KEM/actions/runs/48960257488/job/150587580028
+{"status": "passed", "output": "/home/runner/work/Spiral-KEM/Spiral-KEM/fuzz-results/native-ct", "archive": "/home/runner/work/Spiral-KEM/Spiral-KEM/fuzz-results/native-ct.tar.gz", "feedback": {"initialization_executed": 53, "executed": 2000, "final_cov": 98, "final_features": 131}, "differential": {"status": "passed", "expected_files": 52, "checked_files": 52, "canonical_checked": 25, "malformed_checked": 27, "golden_checked": 1, "canonical_other_checked": 24, "mismatches": []}, "error": null, "archive_error": null}
+
+https://github.com/1xvn/Spiral-KEM/actions/runs/48960257437/job/150587579823
+Rust parsers coverage verified; harness/oracles excluded.
+frame {"feedback": {"initialization_executed": 42, "executed": 2000, "initial_cov": 70, "final_cov": 70, "final_features": 100, "new_corpus_events": 5}, "differential": {"status": "passed", "expected_files": 87, "checked_files": 87, "accepted_checked": 13, "rejected_checked": 74, "mismatches": []}}
+hello {"feedback": {"initialization_executed": 54, "executed": 2000, "initial_cov": 139, "final_cov": 146, "final_features": 237, "new_corpus_events": 11}, "differential": {"status": "passed", "expected_files": 72, "checked_files": 72, "accepted_checked": 8, "rejected_checked": 64, "mismatches": []}}
+
+https://github.com/1xvn/Spiral-KEM/actions/runs/48960257441/job/150587580109
+Rust records coverage verified; harness/oracles excluded.
+record {"feedback": {"initialization_executed": 578, "executed": 2407, "initial_cov": 485, "final_cov": 487, "final_features": 2330, "new_corpus_events": 50}, "differential": {"status": "passed", "expected_files": 635, "checked_files": 635, "accepted_checked": 96, "rejected_checked": 539, "mismatches": []}}
+
+https://github.com/1xvn/Spiral-KEM/actions/runs/48960257549/job/150587580226
+{"status": "passed", "memory_checked": false, "output": "/home/runner/work/Spiral-KEM/Spiral-KEM/ci-results/functional"}
