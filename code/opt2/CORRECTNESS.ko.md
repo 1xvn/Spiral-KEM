@@ -41,6 +41,8 @@ sha256sum "$out"/*.json
 
 ## 18번 인계 · 08번 입력 검증 미완료
 
+[#54 병합 후 08번 근거표와 다음 한 건](INPUT_08_HANDOFF.ko.md)에서 기존 CI의 입력 거부·인증·상태 전이와 저장 입력 재생 수를 구분했다. 다음 확인 대상은 정상 암호문의 `u[1][255]` 하나만 3329로 바꿨을 때의 거부다.
+
 기존 `dcfdff4`의 CI에서 [Python](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257514/job/150587580170)은 프레임·ClientHello·SKW1 공개키·암호문·레코드를 각각 2,000회 검사했다. [C](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257488/job/150587580028)는 암호문·일회성 키 2,000회와 저장 입력 52건 대조를 통과했다. Rust의 [프레임·ClientHello](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257437/job/150587579823)와 [DATA/CLOSE 상태](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257441/job/150587580109)는 Python과 각각 87·72·635건을 대조해 불일치가 없었다. 파싱 수용은 인증 성공을 뜻하지 않는다.
 
 **03번 과거 로컬 검증** · 인계받은 로컬 커밋 `fa3ce5a3f76aa3e6212c8ddfa16881f789c14bd1`과 원본 아카이브를 이번 작업공간에서 확보하지 못했다. 당시 입력 해시·관측값·종료 코드는 미확인이다. 위 CI에도 두 파서의 계수를 직접 비교한 기록은 없었다.
