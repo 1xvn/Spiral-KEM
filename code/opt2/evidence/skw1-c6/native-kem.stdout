@@ -1,0 +1,8 @@
+make: Entering directory '/workspace/Spiral-CT-boundary/native_research'
+mkdir -p build
+cc -O2 -g -std=c11 -Wall -Wextra -Werror -fPIC -fvisibility=hidden -shared spiral_native.c -lcrypto -o build/libspiral_native.so
+cc -O2 -g -std=c11 -Wall -Wextra -Werror -fPIC -fvisibility=hidden -DSPIRAL_TESTING -shared testing.c -lcrypto -o build/libspiral_testing.so
+cd .. && /workspace/scratch/skw1-ct.Lu0ibo69/venv/bin/python -m unittest native_research.test_native -v
+{"fixture": "SKW1-C6", "sha256": "ac55b7fd890fc2b7e1c46ff6bc922ed10f41fa23f289e0830e7c85719e3c5812", "bytes": 1160, "positions_matched": 768, "boundary": {"expected": [1786, 1789, 3328, 3325], "python": [1786, 1789, 3328, 3325], "c": [1786, 1789, 3328, 3325]}}
+{"fixture": "SKW1-P6", "sha256": "62e595d7669102867f7e73e8d5cfeb857a82061341d36282b62cb7cb7a57a6f4", "bytes": 808, "seed_bytes_matched": 32, "positions_matched": 512, "boundary": {"expected": [762, 765, 3328, 3325], "python": [762, 765, 3328, 3325], "c": [762, 765, 3328, 3325]}}
+make: Leaving directory '/workspace/Spiral-CT-boundary/native_research'
