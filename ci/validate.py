@@ -144,7 +144,7 @@ def main():
         run('cc-version', ['cc', '--version'], 30)
         run('openssl-version', ['openssl', 'version'], 30)
         run('python-dependencies', [python, '-m', 'pip', 'check'], 60)
-        run('native-kem', ['make', '-C', 'native_research', 'check', 'PYTHON=' + python], 300, minimum=9)
+        run('native-kem', ['make', '-C', 'native_research', 'check', 'PYTHON=' + python], 300, minimum=10)
         if not cargo:
             raise RuntimeError('cargo executable not found')
         rustc = env.get('RUSTC') or shutil.which('rustc')

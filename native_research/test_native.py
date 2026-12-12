@@ -276,6 +276,50 @@ class NativeTests(unittest.TestCase):
                 bytes(ss_native),
             )
 
+    def test_skw1_profile6_public_key_coefficient_order(self):
+        # COMPACT_WIRE_SPEC.md: one little-endian 3072-bit integer per polynomial.
+        # The two disjoint sequences identify every position without a serializer.
+        seed = bytes(range(32))
+        expected = (
+            tuple(3 * i for i in range(256)),
+            tuple(3328 - 3 * i for i in range(256)),
+        )
+
+        def pack(poly):
+            return sum(v << (12 * i) for i, v in enumerate(poly)).to_bytes(384, "little")
+
+        wire = b"SKW1P\x06\x00\x00" + seed + pack(expected[0]) + pack(expected[1])
+        self.assertEqual(len(wire), 808)
+        digest = hashlib.sha256(wire).hexdigest()
+        self.assertEqual(digest, "62e595d7669102867f7e73e8d5cfeb857a82061341d36282b62cb7cb7a57a6f4")
+
+        py = self.module.SpiralKEM().deserialize_public_key_compact(wire)
+        parse = self.lib.sp_test_parse_pk
+        parse.argtypes = [c.c_char_p, c.c_size_t, Byte32, Poly * 2]
+        parse.restype = c.c_int
+        c_seed, c_t = Byte32(), (Poly * 2)()
+        self.assertEqual(parse(wire, len(wire), c_seed, c_t), 0)
+        self.assertEqual(py.matrix_seed, seed)
+        self.assertEqual(bytes(c_seed), seed)
+        self.assertEqual(tuple(map(len, py.t)), (256, 256))
+        checked = 0
+        for row, poly in enumerate(expected):
+            for i, value in enumerate(poly):
+                self.assertEqual(
+                    (py.t[row][i], c_t[row][i]), (value, value),
+                    f"t[{row}][{i}] (Python, C)",
+                )
+                checked += 1
+        self.assertEqual(checked, 512)
+        print(json.dumps({
+            "fixture": "SKW1-P6", "sha256": digest, "bytes": len(wire),
+            "seed_bytes_matched": len(seed), "positions_matched": checked,
+            "boundary": {
+                name: [t[0][254], t[0][255], t[1][0], t[1][1]]
+                for name, t in (("expected", expected), ("python", py.t), ("c", c_t))
+            },
+        }))
+
     def test_production_has_no_diagnostic_exports(self):
         exported = subprocess.check_output(
             ["nm", "-D", "--defined-only", str(HERE / "build/libspiral_native.so")],

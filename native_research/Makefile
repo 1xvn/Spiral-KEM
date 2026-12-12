@@ -15,7 +15,7 @@ build:
 build/libspiral_native.so: spiral_native.c spiral_native.h | build
 	$(CC) $(CFLAGS) -fPIC -fvisibility=hidden -shared $< $(LDLIBS) -o $@
 
-build/libspiral_testing.so: spiral_native.c spiral_native.h | build
+build/libspiral_testing.so: testing.c spiral_native.c spiral_native.h | build
 	$(CC) $(CFLAGS) -fPIC -fvisibility=hidden -DSPIRAL_TESTING -shared $< $(LDLIBS) -o $@
 
 build/check_sanitize: check_native.c spiral_native.c spiral_native.h | build
