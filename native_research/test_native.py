@@ -324,7 +324,7 @@ class NativeTests(unittest.TestCase):
             },
         }))
 
-    def test_skw1_profile6_ciphertext_coefficient_order(self):
+    def profile6_ciphertext_fixture(self):
         # Disjoint ranges make any permutation visible, including u[1] -> v.
         expected = (
             tuple(range(256)),
@@ -336,14 +336,21 @@ class NativeTests(unittest.TestCase):
         digest = hashlib.sha256(wire).hexdigest()
         self.assertEqual(digest, "ac55b7fd890fc2b7e1c46ff6bc922ed10f41fa23f289e0830e7c85719e3c5812")
 
-        py = self.module.SpiralKEM().deserialize_ciphertext_compact(wire)
+        return wire, expected
+
+    def parse_native_ciphertext(self, wire):
         parse = self.lib.sp_test_parse_ct
         parse.argtypes = [c.c_char_p, c.c_size_t, Poly * 2, Poly]
         parse.restype = c.c_int
         c_u, c_v = (Poly * 2)(), Poly()
-        self.assertEqual(parse(wire, len(wire), c_u, c_v), 0)
+        status = parse(wire, len(wire), c_u, c_v)
+        return status, (*c_u, c_v)
+
+    def check_ciphertext_coefficients(self, wire, expected):
+        py = self.module.SpiralKEM().deserialize_ciphertext_compact(wire)
         python_rows = (*py.u, py.v)
-        c_rows = (*c_u, c_v)
+        status, c_rows = self.parse_native_ciphertext(wire)
+        self.assertEqual(status, 0)
         self.assertEqual(tuple(map(len, python_rows)), (256, 256, 256))
         checked = 0
         for row, label in enumerate(("u[0]", "u[1]", "v")):
@@ -354,13 +361,65 @@ class NativeTests(unittest.TestCase):
                 )
                 checked += 1
         self.assertEqual(checked, 768)
-        print(json.dumps({
-            "fixture": "SKW1-C6", "sha256": digest, "bytes": len(wire),
+        return {
+            "fixture": "SKW1-C6", "sha256": hashlib.sha256(wire).hexdigest(), "bytes": len(wire),
             "positions_matched": checked,
             "boundary": {
                 name: [rows[1][254], rows[1][255], rows[2][0], rows[2][1]]
                 for name, rows in (("expected", expected), ("python", python_rows), ("c", c_rows))
             },
+        }
+
+    def test_skw1_profile6_ciphertext_coefficient_order(self):
+        wire, expected = self.profile6_ciphertext_fixture()
+        print(json.dumps(self.check_ciphertext_coefficients(wire, expected)))
+
+    def test_skw1_profile6_ciphertext_u1_canonicality(self):
+        base, (u0, u1, v) = self.profile6_ciphertext_fixture()
+        # Last pair of u[1]. Read back pairs independently of pack_skw1_polys.
+        control = base[:773] + bytes.fromhex("fa 06 d0") + base[776:]
+        rejected = base[:773] + bytes.fromhex("fa 16 d0") + base[776:]
+        for wire, value, digest in (
+            (control, 3328, "661f63b8fba6348ebc2b1bc9d36ec0c30848e4cc999eabe557f2dd452add534b"),
+            (rejected, 3329, "2e5d98c9a5109721a5c10df664f6de50b07cf678f239cc1732f9e99691e8e295"),
+        ):
+            self.assertEqual(len(wire), 1160)
+            self.assertEqual(wire[:8], base[:8])
+            self.assertEqual(hashlib.sha256(wire).hexdigest(), digest)
+            decoded = []
+            for i in range(8, len(wire), 3):
+                lo, mid, hi = wire[i:i + 3]
+                decoded.extend((lo | ((mid & 15) << 8), (mid >> 4) | (hi << 4)))
+            self.assertEqual(tuple(decoded), u0 + u1[:-1] + (value,) + v)
+
+        accepted = self.check_ciphertext_coefficients(control, (u0, u1[:-1] + (3328,), v))
+        kem = self.module.SpiralKEM()
+        with self.assertRaises(self.module.InputValidationError) as error:
+            kem.deserialize_ciphertext_compact(rejected)
+        status, _ = self.parse_native_ciphertext(rejected)
+        self.assertEqual(status, 1)  # SP_INPUT
+
+        _, key = self.new_key(fixture("skw1-c6-u1-canonicality"))
+        try:
+            self.assertEqual(self.lib.sp_test_cleared(key), 0)
+            calls = []
+            for wire, expected_status in ((rejected, 1), (control, 3)):  # SP_INPUT, SP_USED
+                out = Byte32(*([0xFF] * 32))
+                rc = self.lib.sp_decaps_once(key, wire, len(wire), out)
+                self.assertEqual(rc, expected_status)
+                self.assertEqual(bytes(out), bytes(32))
+                cleared = self.lib.sp_test_cleared(key)
+                self.assertEqual(cleared, 1)
+                calls.append({"status": rc, "zero_bytes": bytes(out).count(0), "cleared": cleared})
+        finally:
+            self.destroy(key)
+        print(json.dumps({
+            "fixture": "SKW1-C6-u1-canonicality", "unchanged_positions": len(decoded) - 1,
+            "control": accepted,
+            "rejected": {"sha256": hashlib.sha256(rejected).hexdigest(), "bytes": len(rejected),
+                         "u1_255": decoded[511], "v0": decoded[512],
+                         "python": type(error.exception).__name__, "c": status},
+            "sp_decaps_once": {"rejected": calls[0], "reuse_control": calls[1]},
         }))
 
     def test_production_has_no_diagnostic_exports(self):
