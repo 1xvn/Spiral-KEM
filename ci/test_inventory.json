@@ -150,6 +150,7 @@
     "native_research.test_native.NativeTests.test_polynomial_boundary_and_random_inputs",
     "native_research.test_native.NativeTests.test_production_has_no_diagnostic_exports",
     "native_research.test_native.NativeTests.test_production_rng_and_cross_decapsulation",
+    "native_research.test_native.NativeTests.test_skw1_profile6_ciphertext_coefficient_order",
     "native_research.test_native.NativeTests.test_skw1_profile6_public_key_coefficient_order",
     "native_research.test_native.NativeTests.test_valid_format_tampering_matches_python_fallback"
   ],

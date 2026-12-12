@@ -31,6 +31,14 @@ def fixture(index):
     ]
 
 
+def pack_skw1_polys(polys):
+    # COMPACT_WIRE_SPEC.md: one little-endian 3072-bit integer per polynomial.
+    return b"".join(
+        sum(v << (12 * i) for i, v in enumerate(poly)).to_bytes(384, "little")
+        for poly in polys
+    )
+
+
 def library(testing=True):
     path = (
         HERE / "build" / ("libspiral_testing.so" if testing else "libspiral_native.so")
@@ -277,7 +285,6 @@ class NativeTests(unittest.TestCase):
             )
 
     def test_skw1_profile6_public_key_coefficient_order(self):
-        # COMPACT_WIRE_SPEC.md: one little-endian 3072-bit integer per polynomial.
         # The two disjoint sequences identify every position without a serializer.
         seed = bytes(range(32))
         expected = (
@@ -285,10 +292,7 @@ class NativeTests(unittest.TestCase):
             tuple(3328 - 3 * i for i in range(256)),
         )
 
-        def pack(poly):
-            return sum(v << (12 * i) for i, v in enumerate(poly)).to_bytes(384, "little")
-
-        wire = b"SKW1P\x06\x00\x00" + seed + pack(expected[0]) + pack(expected[1])
+        wire = b"SKW1P\x06\x00\x00" + seed + pack_skw1_polys(expected)
         self.assertEqual(len(wire), 808)
         digest = hashlib.sha256(wire).hexdigest()
         self.assertEqual(digest, "62e595d7669102867f7e73e8d5cfeb857a82061341d36282b62cb7cb7a57a6f4")
@@ -317,6 +321,45 @@ class NativeTests(unittest.TestCase):
             "boundary": {
                 name: [t[0][254], t[0][255], t[1][0], t[1][1]]
                 for name, t in (("expected", expected), ("python", py.t), ("c", c_t))
+            },
+        }))
+
+    def test_skw1_profile6_ciphertext_coefficient_order(self):
+        # Disjoint ranges make any permutation visible, including u[1] -> v.
+        expected = (
+            tuple(range(256)),
+            tuple(1024 + 3 * i for i in range(256)),
+            tuple(3328 - 3 * i for i in range(256)),
+        )
+        wire = b"SKW1C\x06\x00\x00" + pack_skw1_polys(expected)
+        self.assertEqual(len(wire), 1160)
+        digest = hashlib.sha256(wire).hexdigest()
+        self.assertEqual(digest, "ac55b7fd890fc2b7e1c46ff6bc922ed10f41fa23f289e0830e7c85719e3c5812")
+
+        py = self.module.SpiralKEM().deserialize_ciphertext_compact(wire)
+        parse = self.lib.sp_test_parse_ct
+        parse.argtypes = [c.c_char_p, c.c_size_t, Poly * 2, Poly]
+        parse.restype = c.c_int
+        c_u, c_v = (Poly * 2)(), Poly()
+        self.assertEqual(parse(wire, len(wire), c_u, c_v), 0)
+        python_rows = (*py.u, py.v)
+        c_rows = (*c_u, c_v)
+        self.assertEqual(tuple(map(len, python_rows)), (256, 256, 256))
+        checked = 0
+        for row, label in enumerate(("u[0]", "u[1]", "v")):
+            for i, value in enumerate(expected[row]):
+                self.assertEqual(
+                    (python_rows[row][i], c_rows[row][i]), (value, value),
+                    f"{label}[{i}] (Python, C)",
+                )
+                checked += 1
+        self.assertEqual(checked, 768)
+        print(json.dumps({
+            "fixture": "SKW1-C6", "sha256": digest, "bytes": len(wire),
+            "positions_matched": checked,
+            "boundary": {
+                name: [rows[1][254], rows[1][255], rows[2][0], rows[2][1]]
+                for name, rows in (("expected", expected), ("python", python_rows), ("c", c_rows))
             },
         }))
 
