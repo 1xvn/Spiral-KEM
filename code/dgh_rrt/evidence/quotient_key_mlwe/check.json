@@ -1,0 +1,47 @@
+{
+  "rank_three": {
+    "field": 3,
+    "invertible": 11232,
+    "singular": 8451
+  },
+  "toy": {
+    "ring": "F5[x]/(x^2+1)",
+    "rank": 1,
+    "units": 16,
+    "nonzero_nonunits": 8,
+    "zero_pivot": 1,
+    "joint_bins_per_unit": 625,
+    "abort_probability": "9/25",
+    "real_weight_with_abort": 1024000000,
+    "uniform_weight_with_abort": 390625,
+    "target_gap_event_M_y_zero": "161/40000",
+    "source_gap_same_test": "161/62500",
+    "hybrid": {
+      "adjacent_transitions": 36,
+      "telescopes": true,
+      "shared_vs_fresh_M_distinct": true,
+      "conditional_hit_probabilities": [
+        "1225/16384",
+        "169/4096",
+        "21/512",
+        "433/8192",
+        "9/64"
+      ]
+    }
+  },
+  "full": {
+    "n": 256,
+    "q": 3329,
+    "q_mod_512": 257,
+    "CRT_fields": 128,
+    "field_size": 11082241,
+    "floor_1e18_gamma": 999988450054630016,
+    "floor_1e18_inverse_gamma": 1000011550078772762,
+    "floor_1e18_abort": 11549945369983,
+    "epsilon2_share": "2^-329",
+    "single_column_max": "1/39370513046094214638705040088117184576357049756077823855663870915379153985588766618023237186414968832",
+    "six_row_max_over_column_max": "gamma",
+    "sufficient_power_of_two_for_either": "2^-335",
+    "2^-334_exceeds_column_share": true
+  }
+}
