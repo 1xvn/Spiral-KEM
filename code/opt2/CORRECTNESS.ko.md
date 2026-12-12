@@ -41,7 +41,7 @@ sha256sum "$out"/*.json
 
 ## 18번 인계 · 08번 입력 검증 미완료
 
-[#54 병합 후 08번 근거표와 다음 한 건](INPUT_08_HANDOFF.ko.md)에서 기존 CI의 입력 거부·인증·상태 전이와 저장 입력 재생 수를 구분했다. 다음 확인 대상은 정상 암호문의 `u[1][255]` 하나만 3329로 바꿨을 때의 거부다.
+[08번 근거표와 고정 회귀](INPUT_08_HANDOFF.ko.md)에서 기존 CI의 입력 거부·인증·상태 전이와 저장 입력 재생 수를 구분했다. #55 이후 `u[1][255]`의 3328 수용과 3329 거부, C API의 키 소거·재사용 거부를 [별도 시험](evidence/skw1-u1/native-kem.stdout)으로 확인했다.
 
 기존 `dcfdff4`의 CI에서 [Python](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257514/job/150587580170)은 프레임·ClientHello·SKW1 공개키·암호문·레코드를 각각 2,000회 검사했다. [C](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257488/job/150587580028)는 암호문·일회성 키 2,000회와 저장 입력 52건 대조를 통과했다. Rust의 [프레임·ClientHello](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257437/job/150587579823)와 [DATA/CLOSE 상태](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257441/job/150587580109)는 Python과 각각 87·72·635건을 대조해 불일치가 없었다. 파싱 수용은 인증 성공을 뜻하지 않는다.
 
@@ -54,7 +54,7 @@ sha256sum "$out"/*.json
 
 **정상 SKW1 암호문 구조 검증** · 착수 HEAD는 [#53 병합 커밋 24dd6a4](https://github.com/1xvn/Spiral-KEM/commit/24dd6a41bb05fb5eb26ca0ccb306563cbfd1bcc4)이다. 당시 [암호문 CI](https://github.com/1xvn/Spiral-KEM/actions/runs/48971968003/job/150624605355)는 2,000회 실행과 저장 입력 52건 대조를 통과했다. [위치 511·512의 변형](../../native_research/ct_oracle.py#L86-L93)도 있었지만 [비교 항목](../../native_research/fuzz_ct.py#L33-L38)은 입력 해시·상태·정규성·공유키였다. 두 파서가 읽은 계수 배열의 순서는 직접 대조하지 않았다.
 
-- [필수 회귀 `test_skw1_profile6_ciphertext_coefficient_order`](../../native_research/test_native.py#L327-L364)는 프로필 6에서 `i=0…255`에 대해 `u[0][i]=i`, `u[1][i]=1024+3i`, `v[i]=3328−3i`를 기대값으로 고정한다. [명세](COMPACT_WIRE_SPEC.md#two-coefficients-per-three-bytes)에 따라 [시험 전용 패킹](../../native_research/test_native.py#L34-L39)으로 만든 동일한 1,160바이트를 [Python](spiral_kem_toy_v031_opt2.py#L305-L311)과 [C](../../native_research/spiral_native.c#L131-L137)에 전달했다. [시험 빌드](../../native_research/testing.c#L21-L33)에서만 C 배열을 읽었다.
+- [필수 회귀 `test_skw1_profile6_ciphertext_coefficient_order`](../../native_research/test_native.py#L327-L375)는 프로필 6에서 `i=0…255`에 대해 `u[0][i]=i`, `u[1][i]=1024+3i`, `v[i]=3328−3i`를 기대값으로 고정한다. [명세](COMPACT_WIRE_SPEC.md#two-coefficients-per-three-bytes)에 따라 [시험 전용 패킹](../../native_research/test_native.py#L34-L39)으로 만든 동일한 1,160바이트를 [Python](spiral_kem_toy_v031_opt2.py#L305-L311)과 [C](../../native_research/spiral_native.c#L131-L137)에 전달했다. [시험 빌드](../../native_research/testing.c#L21-L33)에서만 C 배열을 읽었다.
 - [입력 SHA-256과 출력 원본](evidence/skw1-c6/native-kem.stdout)에서 두 파서 모두 768개 위치가 일치했다. `u[1][254], u[1][255] → v[0], v[1]`은 기대값·Python·C 모두 `1786, 1789 → 3328, 3325`다.
 - [시험 커밋 c27e5a9](https://github.com/1xvn/Spiral-KEM/commit/c27e5a9be5db75aed6ffe0d941661705203f82b1)에서 위와 같은 `ci/validate.py` 명령을 실행했다. [native-kem 원본](evidence/skw1-c6/native-kem.stderr)에서 새 회귀 1회와 기존 10개가 모두 통과했다. [기능 검사 32단계와 native-kem](evidence/skw1-c6/verification.json)의 종료 코드는 각각 0이다.
 

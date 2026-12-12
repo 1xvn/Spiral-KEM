@@ -1,0 +1,60 @@
+{
+  "commit": "a388836764b0cbb2e8f0b7f723a362ecc988e669",
+  "environment": {
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "python": "3.12.14"
+  },
+  "validation_exit": 0,
+  "status": "passed",
+  "checks_passed": 32,
+  "functional_result_sha256": "701f61ef047a9bfac3d85ab02135019efd2dc0e5d541f1b6db49799a371d3149",
+  "source_before_sha256": "d15b76d2ce26700ef818b3c63c46d5b88f9701cfe8252ddc2b084b397d7a1bbd",
+  "source_after_sha256": "d15b76d2ce26700ef818b3c63c46d5b88f9701cfe8252ddc2b084b397d7a1bbd",
+  "native_check": {
+    "name": "native-kem",
+    "command": [
+      "make",
+      "-C",
+      "native_research",
+      "check",
+      "PYTHON=/workspace/scratch/skw1-u1.fpZEjNCM/venv/bin/python"
+    ],
+    "timeout_seconds": 300,
+    "passed": true,
+    "exit": 0,
+    "classification": "functional_pass",
+    "stdout": {
+      "file": "native-kem.stdout",
+      "sha256": "f8264cacac0c989ae0ff76fe540bdf1154c5f84057050a5664d74a754642e795"
+    },
+    "stderr": {
+      "file": "native-kem.stderr",
+      "sha256": "90ce32e2ad42684166ff32d729dfb15eb47dd1ed51cf862e512cc4fd1c223652"
+    },
+    "test_identities": [
+      "native_research.test_native.NativeTests.test_32_seeded_cross_implementation_roundtrips",
+      "native_research.test_native.NativeTests.test_malformed_ciphertexts_consume_and_clear_key",
+      "native_research.test_native.NativeTests.test_malformed_public_key_never_outputs_material",
+      "native_research.test_native.NativeTests.test_parallel_calls_claim_key_once",
+      "native_research.test_native.NativeTests.test_pinned_protocol_vector",
+      "native_research.test_native.NativeTests.test_polynomial_boundary_and_random_inputs",
+      "native_research.test_native.NativeTests.test_production_has_no_diagnostic_exports",
+      "native_research.test_native.NativeTests.test_production_rng_and_cross_decapsulation",
+      "native_research.test_native.NativeTests.test_skw1_profile6_ciphertext_coefficient_order",
+      "native_research.test_native.NativeTests.test_skw1_profile6_ciphertext_u1_canonicality",
+      "native_research.test_native.NativeTests.test_skw1_profile6_public_key_coefficient_order",
+      "native_research.test_native.NativeTests.test_valid_format_tampering_matches_python_fallback"
+    ]
+  },
+  "production_exports": [
+    "sp_decaps_once",
+    "sp_encaps",
+    "sp_key_destroy",
+    "sp_keygen"
+  ],
+  "libraries_sha256": {
+    "libspiral_native.so": "f6b42facb6495193332d1ccf19606706bec8b7b3c1fb96deaaa305ec2711c8d7",
+    "libspiral_testing.so": "5cde742f1a59fc9316423c4bcd51a764c782bb0985e5bb4ccfe291c6c09e6931"
+  }
+}
