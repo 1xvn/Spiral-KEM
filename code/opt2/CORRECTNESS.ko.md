@@ -41,6 +41,13 @@ sha256sum "$out"/*.json
 
 ## 18번 인계 · 08번 입력 검증 미완료
 
-같은 HEAD의 기존 CI에서 [Python](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257514/job/150587580170)은 프레임·ClientHello·SKW1 공개키·암호문·레코드를 각각 2,000회 검사했다. [C](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257488/job/150587580028)는 암호문·일회성 키 2,000회와 저장 입력 52건 대조를 통과했다. Rust의 [프레임·ClientHello](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257437/job/150587579823)와 [DATA/CLOSE 상태](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257441/job/150587580109)는 Python과 각각 87·72·635건을 대조해 불일치가 없었다. 파싱 수용은 인증 성공을 뜻하지 않는다.
+기존 `dcfdff4`의 CI에서 [Python](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257514/job/150587580170)은 프레임·ClientHello·SKW1 공개키·암호문·레코드를 각각 2,000회 검사했다. [C](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257488/job/150587580028)는 암호문·일회성 키 2,000회와 저장 입력 52건 대조를 통과했다. Rust의 [프레임·ClientHello](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257437/job/150587579823)와 [DATA/CLOSE 상태](https://github.com/1xvn/Spiral-KEM/actions/runs/48960257441/job/150587580109)는 Python과 각각 87·72·635건을 대조해 불일치가 없었다. 파싱 수용은 인증 성공을 뜻하지 않는다.
 
-**남은 한 경계** · 같은 정상 SKW1 공개키의 [두 다항식 경계](COMPACT_WIRE_SPEC.md#two-coefficients-per-three-bytes)에서 [Python](spiral_kem_toy_v031_opt2.py#L297-L303)과 [C](../../native_research/spiral_native.c#L123-L129)가 읽은 `t[0][255] → t[1][0]`의 값·순서를 독립 기대값에 직접 대조한 원본이 이 CI에 없다. 다음 검토에서는 동일 입력 해시와 두 배열의 인덱스별 결과를 확보한다.
+**03번 과거 로컬 검증** · 인계받은 로컬 커밋 `fa3ce5a3f76aa3e6212c8ddfa16881f789c14bd1`과 원본 아카이브를 이번 작업공간에서 확보하지 못했다. 당시 입력 해시·관측값·종료 코드는 미확인이다. 위 CI에도 두 파서의 계수를 직접 비교한 기록은 없었다.
+
+**이번 자동 회귀** · [#52 병합 직후 de52f4a](https://github.com/1xvn/Spiral-KEM/commit/de52f4a55dcf0041aabd4344a97f575498179530)에서 시작해 [시험 커밋 6920acd](https://github.com/1xvn/Spiral-KEM/commit/6920acd01ac6d06519c7804e9488e85f5de739e8)에서 실행했다. [명세](COMPACT_WIRE_SPEC.md#two-coefficients-per-three-bytes)로 새 프로필 6 공개키를 만들었다. seed는 0부터 31까지의 바이트, 계수는 `t[0][i]=3i`, `t[1][i]=3328−3i`다. 다항식별로 계수당 12비트를 독립적으로 패킹한 동일한 808바이트를 [Python](spiral_kem_toy_v031_opt2.py#L297-L303)과 [C의 실제 parse_pk](../../native_research/spiral_native.c#L123-L129)에 전달했다. [C 관측 함수](../../native_research/testing.c)는 시험 빌드에만 있다.
+
+- [`test_skw1_profile6_public_key_coefficient_order`](../../native_research/test_native.py#L279-L321)가 [필수 목록](../../ci/test_inventory.json#L144-L155)에 들어갔다. 위 의존성과 Rust 1.99.1을 갖춘 뒤 `git switch --detach 6920acd01ac6d06519c7804e9488e85f5de739e8`로 시험 커밋을 선택하고 저장소 루트에서 `python ci/validate.py --cargo cargo --output "$(mktemp -d)/functional"`을 실행하면 [native-kem](../../ci/validate.py#L147)이 `make -C native_research check`를 호출한다.
+- [로컬 기능 검사 기록](evidence/skw1-p6/verification.json) · 첫 회차에서 `ci/validate.py`는 0, 상위 실행 도구는 1을 반환했다. 차이의 원인은 미확인이다. 같은 소스의 재실행은 기능 32단계가 통과했고 두 종료 코드 모두 0이었다. [기존 9개와 새 시험 1개](evidence/skw1-p6/native-kem.stderr)가 회차마다 한 번씩 통과했다. 생산 라이브러리는 진단 심볼을 내보내지 않았다. [입력 SHA-256과 관측값](evidence/skw1-p6/native-kem.stdout)에서 두 파서 모두 seed 32바이트와 계수 512개가 기대값과 순서대로 일치했다. `t[0][254..255] → t[1][0..1]`은 세 배열 모두 `762, 765 → 3328, 3325`였다.
+
+**완료 범위는 정상 SKW1 공개키의 이 경계 한 곳이다.** 인증이나 08번 전체의 완료 판정으로 확대하지 않는다.

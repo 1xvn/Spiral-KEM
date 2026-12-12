@@ -1,0 +1,69 @@
+{
+  "commit": "6920acd01ac6d06519c7804e9488e85f5de739e8",
+  "environment": {
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "python": "3.12.14"
+  },
+  "validation_exit": 0,
+  "status": "passed",
+  "checks_passed": 32,
+  "functional_result_sha256": "806a63c29ed8dd9bc05bfacb3c6a8101d200dc378e0988773f4a2cb94db7c250",
+  "source_before_sha256": "a4d04e5fc81719b7c09283bb8a3fc954a981e1cb7cc3eb06e9bb1591364cae38",
+  "source_after_sha256": "a4d04e5fc81719b7c09283bb8a3fc954a981e1cb7cc3eb06e9bb1591364cae38",
+  "native_check": {
+    "name": "native-kem",
+    "command": [
+      "make",
+      "-C",
+      "native_research",
+      "check",
+      "PYTHON=/workspace/scratch/skw1-check.BdRV1y7R/venv/bin/python"
+    ],
+    "timeout_seconds": 300,
+    "passed": true,
+    "exit": 0,
+    "classification": "functional_pass",
+    "stdout": {
+      "file": "native-kem.stdout",
+      "sha256": "8e26344dae8e4fdc0e28ff1bf0f8a02be002850eb36ad934f7b79a6e5d727d9d"
+    },
+    "stderr": {
+      "file": "native-kem.stderr",
+      "sha256": "2d81ebeab34d2f607cb6e913c6fa6e8ab5e8a4769a1d1d3c9ab3cdb7fe63f0ad"
+    },
+    "test_identities": [
+      "native_research.test_native.NativeTests.test_32_seeded_cross_implementation_roundtrips",
+      "native_research.test_native.NativeTests.test_malformed_ciphertexts_consume_and_clear_key",
+      "native_research.test_native.NativeTests.test_malformed_public_key_never_outputs_material",
+      "native_research.test_native.NativeTests.test_parallel_calls_claim_key_once",
+      "native_research.test_native.NativeTests.test_pinned_protocol_vector",
+      "native_research.test_native.NativeTests.test_polynomial_boundary_and_random_inputs",
+      "native_research.test_native.NativeTests.test_production_has_no_diagnostic_exports",
+      "native_research.test_native.NativeTests.test_production_rng_and_cross_decapsulation",
+      "native_research.test_native.NativeTests.test_skw1_profile6_public_key_coefficient_order",
+      "native_research.test_native.NativeTests.test_valid_format_tampering_matches_python_fallback"
+    ]
+  },
+  "production_exports": [
+    "sp_decaps_once",
+    "sp_encaps",
+    "sp_key_destroy",
+    "sp_keygen"
+  ],
+  "libraries_sha256": {
+    "libspiral_native.so": "12436e35b0e2aed068e80a3925a6f47644992b17bab5fed628a4a7475518ef80",
+    "libspiral_testing.so": "551e27f167a181d824f72e13746bf9c63d9d5e5b3ecb383ecaf6d2c780735f51"
+  },
+  "outer_exit": 0,
+  "prior_run": {
+    "validation_exit": 0,
+    "outer_exit": 1,
+    "status": "passed",
+    "checks_passed": 32,
+    "functional_result_sha256": "a6ad8838963f3ff195c24698378479e55626c1e4e7397bcb518a12ecb45095cd",
+    "native_exit": 0,
+    "native_stdout_sha256": "8e26344dae8e4fdc0e28ff1bf0f8a02be002850eb36ad934f7b79a6e5d727d9d",
+    "native_stderr_sha256": "afad3cf80410e886af078956efd7786246b581ad7ca8e45d30292006e4e28c08"
+  }
+}
