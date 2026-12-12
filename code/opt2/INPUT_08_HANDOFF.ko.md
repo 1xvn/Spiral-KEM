@@ -1,8 +1,8 @@
 # 18번 인계 · 08번 입력 검증 근거 점검
 
-**08번 전체는 미완료다.** [#54 병합 후 main](https://github.com/1xvn/Spiral-KEM/commit/04ef492c3d065a22f16f86dca5f2e0c4b7703dee)의 실제 점검 HEAD는 `04ef492c3d065a22f16f86dca5f2e0c4b7703dee`이다. 아래 **M**은 이 SHA의 push 실행을 뜻한다. 6개 작업의 결론은 모두 `success`다. 기존 자료만 판독했고 새 퍼징이나 기능 시험은 실행하지 않았다.
+**08번 전체는 미완료다.** [#54 병합 후 main](https://github.com/1xvn/Spiral-KEM/commit/04ef492c3d065a22f16f86dca5f2e0c4b7703dee)의 실제 점검 HEAD는 `04ef492c3d065a22f16f86dca5f2e0c4b7703dee`이다. 아래 **M**은 이 SHA의 push 실행을 뜻한다. 6개 작업의 결론은 모두 `success`다. M은 기존 자료만 판독했다. 아래 #55 이후의 로컬 고정 회귀는 M의 집계와 분리했다.
 
-저장소에서 [기존 인계](CORRECTNESS.ko.md), [과거 릴리스 판정](../../docs/RELEASE_NOTES.ko.md#L20), [시험 대응표](../../protocol_rust/REGRESSION_MAP.md), [v0.1 필수 음성 시험](../../protocol_v01/SPEC_v0.1.md#L379-L396)을 확인했다. **번호가 붙은 08번 요구사항·완료 기준의 독립 원본은 저장소에서 찾지 못했다.** 각 행의 동작 근거는 아래 명세다. 정상 계수 순서는 보강됐지만, 아래 단독 비정규 계수의 실제 파서 대조와 실시간 변이·명령 총수를 입증할 자료가 남아 있다. 이번 판독에서 예상 밖의 실패를 발견하지 않아 새 최소 실패 입력을 제시하지 않는다. 대화에 남은 08번의 유한 예산, 독립 대조, 실행·계측 근거, 실패 시 최소 회귀와 범위별 판정을 기준으로 보수적으로 인계한다. 대응표의 부분 대응 5건은 과거 분류다. API 차이도 있어 이를 현재 실패 건수로 세지 않았다.
+저장소에서 [기존 인계](CORRECTNESS.ko.md), [과거 릴리스 판정](../../docs/RELEASE_NOTES.ko.md#L20), [시험 대응표](../../protocol_rust/REGRESSION_MAP.md), [v0.1 필수 음성 시험](../../protocol_v01/SPEC_v0.1.md#L379-L396)을 확인했다. **번호가 붙은 08번 요구사항·완료 기준의 독립 원본은 저장소에서 찾지 못했다.** 각 행의 동작 근거는 아래 명세다. 단독 비정규 계수 한 위치는 아래의 고정 회귀로 확인했다. M의 실시간 변이·명령 총수는 여전히 확인 불가다. 이번 판독에서 예상 밖의 실패를 발견하지 않아 새 최소 실패 입력을 제시하지 않는다. 대화에 남은 08번의 유한 예산, 독립 대조, 실행·계측 근거, 실패 시 최소 회귀와 범위별 판정을 기준으로 보수적으로 인계한다. 대응표의 부분 대응 5건은 과거 분류다. API 차이도 있어 이를 현재 실패 건수로 세지 않았다.
 
 ## 요구사항별 판정
 
@@ -12,6 +12,7 @@ M의 [기능 로그][func]에서 `python-protocol`, `native-kem`, `rust-unit`, `
 |---|---|---|
 | [정상 SKW1 공개키](COMPACT_WIRE_SPEC.md) 808바이트, seed 뒤 두 다항식 | 독립 수열과 Python·C 실제 파서의 seed 32바이트 및 512개 위치 비교. `t[0][255] → t[1][0]`은 765 → 3328 | [6920acd01ac6d06519c7804e9488e85f5de739e8](evidence/skw1-p6/verification.json) [재실행 출력](evidence/skw1-p6/native-kem.stdout) · 순서 일치. 첫 상위 도구 종료 1은 [기존 인계](CORRECTNESS.ko.md)에 보존 |
 | [정상 SKW1 암호문](COMPACT_WIRE_SPEC.md) 1,160바이트, u 두 개 뒤 v | 독립 수열과 양쪽 파서의 768개 위치 비교. `u[1][255] → v[0]`은 1789 → 3328. 같은 실행에서 공개키도 재확인 | [c27e5a9be5db75aed6ffe0d941661705203f82b1](evidence/skw1-c6/verification.json) [출력](evidence/skw1-c6/native-kem.stdout) · 순서 일치. M의 두 회귀는 [묶음 통과][func] |
+| [프로필 6 암호문 계수 범위](../../protocol_v01/SPEC_v0.1.md#L86-L93) · `u[1][255]` | 3328은 Python·C 각각 768/768 일치. 3329는 Python `InputValidationError`, C `SP_INPUT`. 새 키의 C API 거부·출력 초기화·소거·재사용 거부도 확인 | [a388836764b0cbb2e8f0b7f723a362ecc988e669](evidence/skw1-u1/verification.json) [관측값](evidence/skw1-u1/native-kem.stdout) [시험별 결과](evidence/skw1-u1/native-kem.stderr) · 로컬 통과 |
 | [SKW1 종류·프로필·예약 바이트와 계수 범위](../../protocol_v01/SPEC_v0.1.md#L78-L93) 위반 시 거부 | [Python](../../fuzzing/targets.py#L75-L95)은 독립 형식 판정 및 수용 시 바이트 왕복. [C 공개키](../../native_research/test_native.py#L198-L212)는 잘못된 prefix·계수에 오류와 출력 0 확인. [C 암호문](../../native_research/fuzz_ct.c#L74-L104)은 독립 정규성, 반환값, 출력, 키 소거·재사용 거부 검사 | M [Python][py] [C][c] [기능][func] · 검사 입력에서 통과. C 저장분은 정규 25건, 거부 27건. 모든 위치·종류 혼동 조합의 직접 대조는 확인 불가 |
 | [프레임 헤더](../../protocol_v01/SPEC_v0.1.md#L95-L122) magic·버전 1·형식·방향·suite·flags 검사. [제안 목록](../../protocol_v01/SPEC_v0.1.md#L126-L145)은 0·중복·역순 거부, 필수 ID 없으면 종료 | [Rust와 독립 Python](../../protocol_rust/fuzzing/inputs.py#L55-L153)의 프레임 수용 및 필드, ClientHello 수용 및 이름·서비스 대조. [중복 제안](../../protocol_rust/fuzzing/inputs.py#L227-L233) 포함 | M [파서][parse] · frame 수용 13/거부 74, hello 8/64, 불일치 없음. 인증·협상 완료 판정은 별도 |
 | [길이·절단·후행·과대](../../protocol_v01/SPEC_v0.1.md#L109-L122) 정확한 크기 강제, 잘못된 길이는 본문 읽기 전 거부 | [Python 절단·길이 폭탄](../../protocol_v01/tests/test_adversarial.py#L35-L130), [Rust 절단](../../protocol_rust/src/wire.rs#L207-L230) 및 [읽기 차단](../../protocol_rust/src/transport.rs#L777), [C 키·암호문](../../native_research/test_native.py#L178-L212)의 짧은 입력·추가 바이트·1 MiB 추가 등 | M [기능][func] · 묶음 통과. [C 재생][c]은 정확한 바이트 길이·정규성 대조. 메모리 할당 상한 전반은 미판정 |
@@ -77,11 +78,29 @@ print(ops, after)
 
 재생 명령 2,649개는 data 949, craft 617, deliver 488, close 300, mutate 254, raw 41개다. 이때의 mutate는 레코드 문법의 한 명령이다. [수명 주기][life]의 `channel-lifecycle/independent-tls.log`에서 `independent_trailing_after_close`는 서버 종료 1, `live_keys=0`, 사례 판정 `passed`다. 예상한 거부에 해당한다.
 
-## 다음 한 건 · u[1][255] 단독 비정규 계수 거부
+## #55 이후 고정 회귀 · u[1][255] 단독 비정규 계수 거부
 
 [명세 §2.1](../../protocol_v01/SPEC_v0.1.md#L86-L93)과 [§8.1](../../protocol_v01/SPEC_v0.1.md#L385-L389)은 3329를 거부하도록 요구한다. [기존 단위 시험](../../native_research/test_ct_oracle.py#L102-L107)은 위치 511의 3329를 **독립 형식 검사기**에 넣는다. [C 초기 corpus](../../native_research/ct_oracle.py#L82-L93)는 이 위치를 정규 범위에서 바꾸며, [Python 단일 다항식 시험](verify_opt2.py#L90-L101)은 전체 암호문의 양쪽 파서를 대조하지 않는다. M에서 공개 헤더와 길이가 맞는 C 저장 입력 37개와 Python kem_ct 저장 입력 11개를 확인했다. `int.from_bytes(wire[774:776], "little") >> 4 == 3329`인 입력은 양쪽 모두 0건이었다. 실시간 생성 여부는 확인 불가다.
 
-**완료 기준** · #54 공개 입력에서 위치 511만 바꾼다. `wire[773:776]`을 대조군 `fa 06 d0`(3328), 시험군 `fa 16 d0`(3329)로 만들고 나머지 767개 계수와 `v[0]=3328` 보존을 독립적으로 확인한다. 입력별 SHA-256을 고정하고 각 입력을 Python과 C에 똑같이 준다. 대조군은 전 위치 일치, 시험군은 Python `InputValidationError`와 C `parse_ct`의 `SP_INPUT`을 요구한다. 같은 시험군으로 새 키의 `sp_decaps_once`가 `SP_INPUT`, 출력 0, 키 소거와 재사용 `SP_USED`를 보이는지 확인한다. 필수 시험명·입력·관측값·종료 코드와 로그를 보존한다. 이 점검에서는 해당 시험을 실행하지 않았다.
+**실행 근거** · 착수 HEAD는 [#55 병합 커밋 64c1a11](https://github.com/1xvn/Spiral-KEM/commit/64c1a11c905253d035dbd662a7a800280c0c4970)이다. [#54 공개 입력과 비교 함수](../../native_research/test_native.py#L327-L375)를 재사용했다. [새 시험](../../native_research/test_native.py#L377-L423)은 `wire[773:776]`을 아래처럼 바꾸고, 생산 직렬화기와 독립적으로 세 바이트씩 두 계수로 풀어 위치 511을 제외한 767개를 원래 수열과 대조한다. 두 입력은 헤더 8바이트와 길이 1,160바이트가 같고, `wire[774]`의 0x10 비트만 다르다. 각 입력을 그대로 Python과 [시험 빌드에서 노출한 C parse_ct](../../native_research/testing.c#L21-L33)에 전달했다.
+
+| 위치 511 · 512 | 세 바이트 | 입력 SHA-256 | Python / C 파서 |
+|---|---|---|---|
+| 3328 · 3328 | `fa 06 d0` | `661f63b8fba6348ebc2b1bc9d36ec0c30848e4cc999eabe557f2dd452add534b` | 양쪽 모두 768개 일치 |
+| 3329 · 3328 | `fa 16 d0` | `2e5d98c9a5109721a5c10df664f6de50b07cf678f239cc1732f9e99691e8e295` | `InputValidationError` / `SP_INPUT` (1) |
+
+**C 공개 API** · 새 시험 키로 [sp_decaps_once](../../native_research/spiral_native.c#L336-L378)에 거부군을 주면 `SP_INPUT` (1), 같은 핸들에 대조군을 주면 `SP_USED` (3)였다. 매번 0xff로 채운 출력 32바이트가 모두 0이 됐다. [sp_test_cleared](../../native_research/spiral_native.c#L397-L403)는 최초 호출 전 0, 각 호출 후 1이었다. 소비 상태와 키 구조체의 data 영역만 확인했다.
+
+**로컬 재현** · 저장소 루트에서 [기능 검사 환경](../../.github/workflows/validation.yml#L16-L44)을 준비한 뒤 실행한다. 출력 디렉터리는 새 경로를 쓴다.
+
+```bash
+out=$(mktemp -d)
+RUSTUP_TOOLCHAIN=1.99.1 python ci/validate.py --cargo cargo --output "$out/functional"
+```
+
+[시험 커밋 a388836](https://github.com/1xvn/Spiral-KEM/commit/a388836764b0cbb2e8f0b7f723a362ecc988e669)에서 기능 검사 32단계와 [native-kem](../../ci/validate.py#L147)은 각각 종료 0이었다. [필수 목록](../../ci/test_inventory.json#L144-L157)의 기존 11건과 `native_research.test_native.NativeTests.test_skw1_profile6_ciphertext_u1_canonicality` 1건이 모두 통과했다. 위 표의 원본은 `$out/functional/native-kem.stdout`과 `native-kem.stderr`이며, 검증 JSON은 해당 단계와 해시를 발췌한 기록이다.
+
+**남은 범위** · 다른 위치와 비정규 값의 모든 조합은 미확인이다. 형식 대조군 수용으로 역캡슐화나 인증 성공을 판정하지 않는다. 이번 고정 회귀에서 새 퍼징은 실행하지 않았고 M의 집계 공백도 남아 있어 08번은 미완료다.
 
 ## M의 원본 색인
 
