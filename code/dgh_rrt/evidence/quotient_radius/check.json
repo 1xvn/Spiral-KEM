@@ -1,0 +1,149 @@
+{
+  "sweep": {
+    "bounds_checked": 139,
+    "selected_B": 475,
+    "tail_denominator": "9*32^1536",
+    "class_union_multiplier": 6144,
+    "qR_qH_qD": [
+      4294967296,
+      1048576,
+      1048576
+    ],
+    "T_R": 4297064450,
+    "Q1_Q2_Q3": [
+      8594128896,
+      8592031745,
+      2097153
+    ],
+    "K": 34376515586,
+    "radii": {
+      "416": {
+        "class_upper_approx": "7.2718437882e-46",
+        "class_upper_floor_log2": -150,
+        "non_MLWE_floor_log2": -82,
+        "floor_1e9_times_non_MLWE_over_cutoff": 146156696082548517016289,
+        "target_2^-128": {
+          "status": "no_room"
+        }
+      },
+      "474": {
+        "class_upper_approx": "8.9168611573e-60",
+        "class_upper_floor_log2": -197,
+        "non_MLWE_floor_log2": -129,
+        "floor_1e9_times_non_MLWE_over_cutoff": 1792198793,
+        "target_2^-128": {
+          "status": "conditional_room",
+          "sufficient_Sigma": "2^-333",
+          "floor_2^24_times_remaining_over_target": 1743162
+        }
+      },
+      "475": {
+        "class_upper_approx": "4.9648107576e-60",
+        "class_upper_floor_log2": -198,
+        "non_MLWE_floor_log2": -130,
+        "floor_1e9_times_non_MLWE_over_cutoff": 997876684,
+        "target_2^-128": {
+          "status": "conditional_room",
+          "sufficient_Sigma": "2^-328",
+          "floor_2^24_times_remaining_over_target": 8406419
+        }
+      },
+      "554": {
+        "class_upper_approx": "1.2262427999e-81",
+        "class_upper_floor_log2": -269,
+        "non_MLWE_floor_log2": -191,
+        "floor_1e9_times_non_MLWE_over_cutoff": 0,
+        "target_2^-128": {
+          "status": "conditional_room",
+          "sufficient_Sigma": "2^-327",
+          "floor_2^24_times_remaining_over_target": 16777215
+        }
+      }
+    }
+  },
+  "toy_F13_ell4": [
+    {
+      "B": 1,
+      "observations": 28561,
+      "accepted": 1053,
+      "rejected": 27508,
+      "mismatches": 0
+    },
+    {
+      "B": 2,
+      "observations": 28561,
+      "accepted": 8125,
+      "rejected": 20436,
+      "mismatches": 0
+    }
+  ],
+  "full_size": {
+    "B": 475,
+    "bounded_F_bytes": 10028,
+    "ciphertext_bytes": 15744,
+    "decaps": {
+      "normal": {
+        "wire_SHA256": "fc68241409a634b1c99eeebf569629522efe9a94b0f1f8eefa6ec49ee1d04342",
+        "F_calls": 1,
+        "H_calls": 1,
+        "H_input_SHA256": "20f160ed520ae812181eb09f35dc1f800689d9337266d9c45b6c6121592da80d",
+        "public_fixture_key_hex": "8972d426301b85fb838f9a68a58d32f031d75e44662fb7d5a50473da009ca2e8"
+      },
+      "previous_417": {
+        "wire_SHA256": "8873ab09bc7faabdc7d2d493a56821d2a6a7dae01a893864287622f4dc9cbb42",
+        "F_calls": 1,
+        "H_calls": 1,
+        "H_input_SHA256": "a8bae3016a79f1162bb739cfa266f02e082293edc0157f8ace5f975b8963b330",
+        "public_fixture_key_hex": "64f5a86b00fc1edfd063cd031400e3c5342c01aad992c5365c87bdcb34c6f0ee"
+      },
+      "outside": {
+        "wire_SHA256": "c286e925f2a5701a5b5de3238a89cf5ec199134d49518d115dcac78be9433979",
+        "F_calls": 0,
+        "H_calls": 1,
+        "H_input_SHA256": "530620ba8b437fc0768d1ac364831933b4f7c33a18da9ddca8453d5c012f06f6",
+        "public_fixture_key_hex": "c0ba11fdab3cf0ad283bd451cbf355072f968dc3847668ac2ce5a59de8fbee4b"
+      },
+      "mismatch": {
+        "wire_SHA256": "db4dfbbbe48e6b2478bc788e8275aa9298c064c01fb246104c08c4e2ef413528",
+        "F_calls": 1,
+        "H_calls": 1,
+        "H_input_SHA256": "fe49dfbf0bf7331bfdaf0067156e3fd7619c1c826099bd9682fffd8e89900fcd",
+        "public_fixture_key_hex": "80c20199bab46499eff1c34b2c6d60589dbc893c2c0ffe765672f20cde7fe437"
+      }
+    },
+    "in_support_boundaries": [
+      {
+        "case": "forced_-476",
+        "max_abs_last_24": 476,
+        "outcome": "rejected: no unique compatible interval lift",
+        "target": -476,
+        "base": 0,
+        "residue": 2853
+      },
+      {
+        "case": "forced_-475",
+        "max_abs_last_24": 475,
+        "outcome": "exact",
+        "target": -475,
+        "base": 0,
+        "residue": 2854
+      },
+      {
+        "case": "forced_+475",
+        "max_abs_last_24": 475,
+        "outcome": "exact",
+        "target": 475,
+        "base": 3328,
+        "residue": 474
+      },
+      {
+        "case": "forced_+476",
+        "max_abs_last_24": 476,
+        "outcome": "rejected: no unique compatible interval lift",
+        "target": 476,
+        "base": 3328,
+        "residue": 475
+      }
+    ]
+  }
+}
