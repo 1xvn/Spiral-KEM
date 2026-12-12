@@ -1,0 +1,74 @@
+{
+  "toy": [
+    {
+      "field": 5,
+      "path": "key",
+      "pivot_rank": 2,
+      "invertible": 480,
+      "singular": 145,
+      "abort_real": "29/125",
+      "abort_uniform": "29/125",
+      "joint_bins_per_good_pivot_per_world": 125,
+      "real_and_uniform_mismatches": 0,
+      "target_zero_event_gap": "7/1000",
+      "source_zero_event_gap": "84/15625"
+    },
+    {
+      "field": 5,
+      "path": "class",
+      "pivot_rank": 1,
+      "invertible": 4,
+      "singular": 1,
+      "abort_real": "1/5",
+      "abort_uniform": "1/5",
+      "joint_bins_per_good_pivot_per_world": 625,
+      "real_and_uniform_mismatches": 0,
+      "target_zero_event_gap": "7/11250",
+      "source_zero_event_gap": "14/28125"
+    },
+    {
+      "field": 11,
+      "path": "class",
+      "pivot_rank": 1,
+      "invertible": 10,
+      "singular": 1,
+      "abort_real": "1/11",
+      "abort_uniform": "1/11",
+      "joint_bins_per_good_pivot_per_world": 14641,
+      "real_and_uniform_mismatches": 0,
+      "target_zero_event_gap": "103/263538",
+      "source_zero_event_gap": "515/1449459"
+    }
+  ],
+  "budget": {
+    "q": 3329,
+    "n": 256,
+    "CRT_fields": 128,
+    "field_size": 11082241,
+    "floor_24_places": {
+      "gamma2": "0.999988450054630016670479",
+      "gamma3": "0.999988450054630016576437",
+      "loss_36_over_gamma3_plus_1_over_gamma2": "37.000427352914592203820921",
+      "limit_times_2^334": "1.729709751445846515163639",
+      "limit_times_10^101": "4.942591091201500938702934"
+    },
+    "model": "raw ideal XOF",
+    "qR_qH_qD": [
+      4294967296,
+      1048576,
+      1048576
+    ],
+    "B": 475,
+    "K": 34376515586,
+    "sufficient_Sigma": "2^-328",
+    "limit": "2^-328 / (36/gamma3 + 1/gamma2)",
+    "2^-334_suffices": true,
+    "2^-333_exceeds_Sigma_budget": true,
+    "optional_key_uniform_sampler": {
+      "trials_per_coefficient": 160,
+      "abort_below": "2^-370",
+      "2^-334_suffices": true
+    },
+    "a42_hardness": "unestablished"
+  }
+}
