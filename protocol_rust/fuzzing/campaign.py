@@ -358,6 +358,10 @@ def main():
             differential['status'] = 'passed'; entry['status'] = 'passed'
             print(name,json.dumps({'feedback':metrics, 'run_budget':entry['run_budget'],
                                    'differential':differential}),flush=True)
+            # Finish replay and preserve its own verdict even on a budget failure.
+            if args.suite == 'records' and entry['run_budget']['status'] != 'within_request':
+                entry['status'] = 'failed'
+                raise RuntimeError('record engine exceeded the requested run budget')
         report['status'] = 'passed'
     except Exception as error:
         report.update(status='failed',error=repr(error))

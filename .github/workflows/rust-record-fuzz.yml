@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: rust-record-fuzz-${{ github.workflow }}-${{ github.ref }}
@@ -19,6 +20,7 @@ jobs:
     timeout-minutes: 25
     env:
       PYTHONDONTWRITEBYTECODE: '1'
+      RECORD_RUNS: '2000'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -35,7 +37,7 @@ jobs:
       - name: Install isolated pinned official nightly
         run: python -S protocol_rust/fuzzing/install_toolchain.py --prefix "$RUNNER_TEMP/spiral-parser-nightly-20261107"
       - name: Build, attribute record coverage, fuzz and replay
-        run: python -S protocol_rust/fuzzing/campaign.py --suite records --label local --toolchain-dir "$RUNNER_TEMP/spiral-parser-nightly-20261107" --runs 2000 --seconds 10 --output fuzz-results/rust-records
+        run: python -S protocol_rust/fuzzing/campaign.py --suite records --label local --toolchain-dir "$RUNNER_TEMP/spiral-parser-nightly-20261107" --runs "$RECORD_RUNS" --seconds 10 --output fuzz-results/rust-records
       - name: Preserve public-data result bundle
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -44,6 +46,26 @@ jobs:
           path: fuzz-results/rust-records.tar.gz
           if-no-files-found: warn
           retention-days: 14
+      - name: Check the record verdict and write its public receipt
+        if: always()
+        env:
+          CI_OUTCOME: ${{ job.status }}
+        run: python -S ci/record_receipt.py "$CI_OUTCOME" fuzz-results/rust-records "$RUNNER_TEMP/record-public" --runs "$RECORD_RUNS"
+      - name: Publish the record receipt even on failure
+        if: always()
+        id: receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rust-record-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/record-public/receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify uploaded receipt bytes
+        if: always() && steps.receipt.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.receipt.outputs.artifact-id }}
+        run: python ci/verify_uploaded_receipt.py "$ARTIFACT_ID" "$RUNNER_TEMP/record-public/receipt.json"
       - name: State runtime scope
         if: always()
         run: |
