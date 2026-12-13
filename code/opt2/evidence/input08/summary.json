@@ -1,0 +1,147 @@
+{
+  "py": {
+    "sources": 16,
+    "elapsed_seconds": 1.9878417249999956,
+    "commands": 5,
+    "frame": {
+      "executed": 2000,
+      "init": 43,
+      "engine_exit": 0,
+      "done_seconds": 0,
+      "requested": 2000,
+      "saved": 64,
+      "replayed": null,
+      "engine_mutations": null
+    },
+    "hello": {
+      "executed": 2000,
+      "init": 12,
+      "engine_exit": 0,
+      "done_seconds": 0,
+      "requested": 2000,
+      "saved": 27,
+      "replayed": null,
+      "engine_mutations": null
+    },
+    "kem_pk": {
+      "executed": 2000,
+      "init": 10,
+      "engine_exit": 0,
+      "done_seconds": 0,
+      "requested": 2000,
+      "saved": 27,
+      "replayed": null,
+      "engine_mutations": null
+    },
+    "kem_ct": {
+      "executed": 2000,
+      "init": 10,
+      "engine_exit": 0,
+      "done_seconds": 0,
+      "requested": 2000,
+      "saved": 25,
+      "replayed": null,
+      "engine_mutations": null
+    },
+    "records": {
+      "executed": 2000,
+      "init": 29,
+      "engine_exit": 0,
+      "done_seconds": 0,
+      "requested": 2000,
+      "saved": 80,
+      "replayed": null,
+      "engine_mutations": null
+    }
+  },
+  "c": {
+    "sources": 8,
+    "elapsed_seconds": 9.66744610500001,
+    "commands": 10,
+    "ct": {
+      "executed": 2000,
+      "init": 53,
+      "engine_exit": 0,
+      "done_seconds": 4,
+      "requested": 2000,
+      "saved": 52,
+      "replayed": 52,
+      "engine_mutations": null,
+      "batches": 2,
+      "canonical": 25,
+      "malformed": 27
+    }
+  },
+  "parse": {
+    "sources": 191,
+    "elapsed_seconds": 62.720942506,
+    "commands": 15,
+    "frame": {
+      "executed": 2000,
+      "init": 42,
+      "engine_exit": 0,
+      "done_seconds": 0,
+      "requested": 2000,
+      "saved": 76,
+      "replayed": 76,
+      "engine_mutations": null,
+      "batches": 3,
+      "accepted": 13,
+      "rejected": 63
+    },
+    "hello": {
+      "executed": 2000,
+      "init": 54,
+      "engine_exit": 0,
+      "done_seconds": 0,
+      "requested": 2000,
+      "saved": 68,
+      "replayed": 68,
+      "engine_mutations": null,
+      "batches": 3,
+      "accepted": 8,
+      "rejected": 60
+    }
+  },
+  "rec": {
+    "sources": 191,
+    "elapsed_seconds": 124.25469114799998,
+    "commands": 27,
+    "record": {
+      "executed": 2140,
+      "init": 578,
+      "engine_exit": 0,
+      "done_seconds": 1,
+      "requested": 2000,
+      "saved": 629,
+      "replayed": 629,
+      "engine_mutations": null,
+      "batches": 20,
+      "accepted": 95,
+      "rejected": 534,
+      "steps": 2545,
+      "ops": {
+        "data": 899,
+        "deliver": 486,
+        "close": 250,
+        "craft": 617,
+        "mutate": 252,
+        "raw": 41
+      }
+    }
+  },
+  "life": {
+    "sources": 208,
+    "elapsed_seconds": 82.24309145900001,
+    "commands": 13,
+    "cases": {
+      "loop_methods": 8,
+      "loop_subcases": 27,
+      "authenticated_rust_tls": 6,
+      "independent_peer_tls": 6
+    }
+  },
+  "func": {
+    "receipt_checks": 32
+  }
+}
