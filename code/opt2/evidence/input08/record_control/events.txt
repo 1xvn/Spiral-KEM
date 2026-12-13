@@ -1,0 +1,36 @@
+CONTROL callback 1 E 0
+CONTROL callback 2 B 3
+CONTROL callback 3 A 3
+CONTROL callback 4 C 4
+#4	INITED cov: 374 ft: 595 corp: 3/46b exec/s: 0 rss: 60Mb
+CONTROL retry 1 A
+CONTROL applied 2 A B
+CONTROL callback 5 B 3
+CONTROL retry 3 B
+CONTROL applied 4 B A
+CONTROL callback 6 A 3
+CONTROL retry 5 C
+CONTROL applied 6 C A
+CONTROL callback 7 A 3
+CONTROL retry 7 C
+CONTROL applied 8 C A
+CONTROL callback 8 A 3
+CONTROL retry 9 C
+CONTROL applied 10 C A
+CONTROL callback 9 A 3
+CONTROL retry 11 B
+CONTROL applied 12 B A
+CONTROL callback 10 A 3
+CONTROL retry 13 B
+CONTROL applied 14 B A
+CONTROL callback 11 A 3
+CONTROL retry 15 B
+CONTROL applied 16 B A
+CONTROL callback 12 A 3
+#12	DONE   cov: 374 ft: 595 corp: 3/46b lim: 258 exec/s: 0 rss: 60Mb
+Done 12 runs in 0 second(s)
+stat::number_of_executed_units: 12
+stat::average_exec_per_sec:     0
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              60
