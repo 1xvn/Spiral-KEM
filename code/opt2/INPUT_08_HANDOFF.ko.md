@@ -4,12 +4,40 @@
 
 저장소에서 [기존 인계](CORRECTNESS.ko.md), [과거 릴리스 판정](../../docs/RELEASE_NOTES.ko.md#L20), [시험 대응표](../../protocol_rust/REGRESSION_MAP.md), [v0.1 필수 음성 시험](../../protocol_v01/SPEC_v0.1.md#L379-L396)을 확인했다. **번호가 붙은 08번 요구사항·완료 기준의 독립 원본은 저장소에서 찾지 못했다.** 각 행의 동작 근거는 아래 명세다. 단독 비정규 계수 한 위치는 아래의 고정 회귀로 확인했다. M의 실시간 변이·명령 총수는 여전히 확인 불가다. 이번 판독에서 예상 밖의 실패를 발견하지 않아 새 최소 실패 입력을 제시하지 않는다. 대화에 남은 08번의 유한 예산, 독립 대조, 실행·계측 근거, 실패 시 최소 회귀와 범위별 판정을 기준으로 보수적으로 인계한다. 대응표의 부분 대응 5건은 과거 분류다. API 차이도 있어 이를 현재 실패 건수로 세지 않았다.
 
-## #58 이후 Rust record 최종 판정
+## #59 후속 · Rust record 단일 실행기의 상한
+
+착수 브랜치는 `fix/record-budget-verdict`, HEAD는 [d9eb82d](https://github.com/1xvn/Spiral-KEM/commit/d9eb82d48619fefdbc0495bab0fca732db4f34e5)다. 같은 PR head에 대해 GitHub는 PR 병합 시험 커밋과 push 커밋을 따로 실행했다. ZIP 해시를 Actions의 digest와 맞추고 내부 `SHA256.json` 전 항목, 영수증의 `result.json`·`record/engine.log` 해시, 저장 파일과 재생 행의 이름을 대조했다.
+
+| 기존 실행 / checkout | 요청 / 초기화 포함 실제 | 엔진 초 / 종료 | 재생 | 영수증 |
+|---|---:|---:|---:|---|
+| [PR](https://github.com/1xvn/Spiral-KEM/actions/runs/49052380034/job/150884232301) [92f975c 원본](https://github.com/1xvn/Spiral-KEM/actions/runs/49052380034/artifacts/16650235790) | 2,000 / 2,154 | 1 / 0 | 630/630 | [failure](https://github.com/1xvn/Spiral-KEM/actions/runs/49052380034/artifacts/16649931823) |
+| [push](https://github.com/1xvn/Spiral-KEM/actions/runs/49052334246/job/150884087581) [d9eb82d 원본](https://github.com/1xvn/Spiral-KEM/actions/runs/49052334246/artifacts/16650420697) | 2,000 / 2,414 | 1 / 0 | 633/633 | [failure](https://github.com/1xvn/Spiral-KEM/actions/runs/49052334246/artifacts/16650265777) |
+
+두 로그의 `INITED`는 578회(빈 입력 1 + 비어 있지 않은 시드 577)이고 최종 카운터 세 개가 일치했다. 당시 엔진 시간은 정수 초 표기이고 외부 제한은 70초였다. [기존 분석](evidence/input08/record_budget/README.ko.md)처럼 초과량은 재읽기 총수가 아니다. [재읽기 진입 조건](https://github.com/rust-fuzz/libfuzzer/blob/217dc97fb5943c700530d4559d897040f27db93d/libfuzzer/FuzzerLoop.cpp#L415-L443)에 따라 [실행기](../../protocol_rust/fuzzing/campaign.py)는 단독으로 쓰는 record corpus에만 `-reload=0`을 적용한다. 입력 저장과 종료 후 전체 재생은 유지한다.
+
+[초기화](https://github.com/rust-fuzz/libfuzzer/blob/217dc97fb5943c700530d4559d897040f27db93d/libfuzzer/FuzzerLoop.cpp#L810-L843)는 횟수 검사보다 앞선다. [누수 재검사](https://github.com/rust-fuzz/libfuzzer/blob/217dc97fb5943c700530d4559d897040f27db93d/libfuzzer/FuzzerLoop.cpp#L681-L696)를 시드당 최대 한 번 더 잡아 현재 1 + 2×577 + 검색 1 = 1,156회 미만 요청은 시작 전에 거부한다. 이는 보수적인 예약량이다. 실제 초기화는 `INITED`로 읽는다. CI의 2,000회와 10초 요청은 유지한다. 엔진 하위 프로세스에도 10초 제한을 적용하고 단조 시계로 시작부터 대기 종료까지 잰 `engine_elapsed_seconds`가 한도를 넘으면 실패한다. 프로세스 생성·종료 지연까지 물리적으로 막는 보장은 없다. 빌드와 별도 재생은 이 시간에 포함하지 않는다.
+
+[기존 정상 입력 세 개를 쓰는 계수 대조](evidence/input08/record_budget/probe.py)에서 빈 입력과 A로 초기화하고 A를 그대로 한 번 더 처리할 때 B·C를 디렉터리에 추가했다. [Linux x86-64, g++ 14.2.0, libfuzzer-sys 0.4.10 기록](evidence/input08/record_budget/cap/probe.json)에서 3회 요청, 4초 제한, 콜백 안전 상한 5회로 [1초 재읽기](evidence/input08/record_budget/cap/reload-1.log)는 2 → 5회, 1.167초, [재읽기 끄기](evidence/input08/record_budget/cap/reload-0.log)는 2 → 3회, 1.219초였다. 둘 다 종료 0이다. 이 대조는 C++ 카운터 전용이며 sanitizer 훅 경고가 있어 Rust 계측이나 기능 통과로 집계하지 않는다.
+
+```bash
+set -eu
+tmp=$(mktemp -d)
+curl -fsSL https://static.crates.io/crates/libfuzzer-sys/libfuzzer-sys-0.4.10.crate -o "$tmp/f.crate"
+python3 -B -S code/opt2/evidence/input08/record_budget/probe.py "$tmp/f.crate" "$tmp/local" --check-cap
+mkdir "$tmp/fixed"
+python3 -B -S ci/test_record_verdict.py --compare "$tmp/fixed" > "$tmp/fixed.jsonl"
+python3 -B -m unittest discover -s ci -p 'test_*.py' -v
+python3 -B -S -m unittest discover -s protocol_rust/fuzzing -p 'test_*.py' -v
+```
+
+로컬에서는 SHA-256이 일치한 기존 crate를 사용했다. 대조·[고정 로그 4건](evidence/input08/record_budget/cap/fixed.jsonl)·CI 27건·Rust 판독 69건 모두 종료 0이다. 시험 커밋 `44ac4a0`에서 2,140회 사례의 실행기와 검사기는 각각 종료 1, [실패 영수증](evidence/input08/record_budget/cap/over-receipt.json)은 `budget_exceeded`였다. 고정 자료는 로컬 ZIP 바이트까지 확인했고 실제 실패 게시 근거는 위 두 Actions 실행이다. **08번은 미완료다.** Python 최종 corpus 재생 건수와 전체 실시간 변이 수는 확인 불가다.
+
+## #58 이후 Rust record 최종 판정 (후속 실행 제어 전)
 
 착수 HEAD는 [#58 병합 d09d663cedd0d484187f21b31ef0c02551d8d847](https://github.com/1xvn/Spiral-KEM/commit/d09d663cedd0d484187f21b31ef0c02551d8d847)이다. 이 커밋의 [main 작업](https://github.com/1xvn/Spiral-KEM/actions/runs/49051733115/job/150882157970)은 요청 2,000회에 2,330회(초기화 578회 포함)를 실행했다. 엔진 종료 0, 저장 입력 재생 638/638, `run_budget.status=exceeded`인데도 전체 `status=passed`, 작업 `success`였다. [기존 원본 ZIP](https://github.com/1xvn/Spiral-KEM/actions/runs/49051733115/artifacts/16649098468)의 SHA-256은 `d7ded60b275360200be54951cdc8a4b690d45bea9592cdeb524989f3ab34c540`이다. 내부 `rust-records.tar.gz`의 `rust-records/SHA256.json`과 파일을 대조했다. 과거 판정과 파일은 변경하지 않았다.
 
 - **기존 경로** · [기존 실행기](https://github.com/1xvn/Spiral-KEM/blob/d09d663cedd0d484187f21b31ef0c02551d8d847/protocol_rust/fuzzing/campaign.py#L313-L390)는 `record/engine.log`에서 읽은 수치와 `targets[0].engine_exit`, `run_budget`, `differential.status`를 `result.json`에 기록했다. 재생 성공 뒤 예산을 검사하지 않고 최종 성공을 반환했다. [기존 워크플로](https://github.com/1xvn/Spiral-KEM/blob/d09d663cedd0d484187f21b31ef0c02551d8d847/.github/workflows/rust-record-fuzz.yml#L37-L51)는 원본만 게시했다. 기능·메모리 작업의 영수증은 이 작업을 포함하지 않아 기존 네 경우 모두 레코드 영수증이 없었다.
-- **수정 경로** · [레코드 실행기](../../protocol_rust/fuzzing/campaign.py#L353-L394)는 재생을 마친 뒤 초과 시 재생 판정을 보존하고 대상과 전체를 `failed`, 종료 코드를 1로 둔다. 통계 누락·모순은 기존처럼 예산 미판정 상태에서 실패한다. 파서 suite의 정책과 엔진 설정은 그대로다. [레코드 영수증 검사](../../ci/record_receipt.py)는 같은 요청값, 원본 로그와 결과 해시, 커밋, 계측, 재생 집계와 작업 상태를 다시 확인한다. [워크플로](../../.github/workflows/rust-record-fuzz.yml#L39-L68)는 실패해도 원본과 별도 `rust-record-receipt-<run_id>-<attempt>/receipt.json`을 게시하고 업로드 바이트를 확인한다. 영수증의 `outcome`은 작성 시점까지의 판정이다. 이후 업로드·검증 실패는 GitHub 작업의 최종 결론에서 확인한다.
+- **수정 경로** · [레코드 실행기](../../protocol_rust/fuzzing/campaign.py)는 재생을 마친 뒤 초과 시 재생 판정을 보존하고 대상과 전체를 `failed`, 종료 코드를 1로 둔다. 통계 누락·모순은 기존처럼 예산 미판정 상태에서 실패한다. 파서 suite의 정책과 엔진 설정은 그대로다. [레코드 영수증 검사](../../ci/record_receipt.py)는 같은 요청값, 원본 로그와 결과 해시, 커밋, 계측, 재생 집계와 작업 상태를 다시 확인한다. [워크플로](../../.github/workflows/rust-record-fuzz.yml#L39-L68)는 실패해도 원본과 별도 `rust-record-receipt-<run_id>-<attempt>/receipt.json`을 게시하고 업로드 바이트를 확인한다. 영수증의 `outcome`은 작성 시점까지의 판정이다. 이후 업로드·검증 실패는 GitHub 작업의 최종 결론에서 확인한다.
 
 ### 같은 고정 로그의 전후 대조
 
@@ -38,7 +66,7 @@ python3 -B -m unittest discover -s ci -p 'test_*.py' -v
 python3 -B -S -m unittest discover -s protocol_rust/fuzzing -p 'test_*.py' -v
 ```
 
-원본은 `$tmp/<SHA>/<사례>/campaign.log`, `rust-records/{result.json,record/engine.log,SHA256.json}`, 수정 후 `public/receipt.json`이다. 경로와 시간이 달라지면 결과 JSON의 해시도 바뀐다. 이번 변경은 초과를 실패로 판정하며 엔진의 실제 콜백 수를 강제로 제한하지 않는다. **08번은 미완료다.** Python 최종 corpus의 실제 재생 건수와 전체 실시간 변이 수는 새 근거가 없어 확인 불가로 유지한다.
+원본은 `$tmp/<SHA>/<사례>/campaign.log`, `rust-records/{result.json,record/engine.log,SHA256.json}`, 수정 후 `public/receipt.json`이다. 경로와 시간이 달라지면 결과 JSON의 해시도 바뀐다. 당시에는 초과를 실패로 판정하고 실행 제어는 변경하지 않았다. **08번은 미완료다.** Python 최종 corpus의 실제 재생 건수와 전체 실시간 변이 수는 새 근거가 없어 확인 불가로 유지한다.
 
 ## #56 병합 후 실행 계측
 
