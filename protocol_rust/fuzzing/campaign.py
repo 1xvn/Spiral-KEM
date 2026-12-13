@@ -33,15 +33,31 @@ def digest(path):
 
 
 def parse_feedback(log):
-    initialized = re.findall(r'#(\d+)\s+INITED\s+cov:', log)
-    executed = re.findall(r'stat::number_of_executed_units:\s*(\d+)', log)
-    snapshots = re.findall(r'#\d+\s+(?:INITED|NEW|REDUCE|DONE)\s+cov:\s*(\d+)\s+ft:\s*(\d+)', log)
-    return {'initialization_executed':int(initialized[-1]) if initialized else None,
-            'executed':int(executed[-1]) if executed else None,
-            'initial_cov':int(snapshots[0][0]) if snapshots else None,
-            'final_cov':int(snapshots[-1][0]) if snapshots else None,
-            'final_features':int(snapshots[-1][1]) if snapshots else None,
-            'new_corpus_events':len(re.findall(r'\bNEW\s+cov:', log))}
+    # Require one ordered sequence from the pinned libFuzzer normal search.
+    rows = [line for line in log.splitlines() if re.match(
+        r'^(?:#\d+\s+(?:INITED|DONE)\b|Done |stat::number_of_executed_units:)', line)]
+    if len(rows) != 4:
+        return {}
+    snapshot = r'#(\d+)\s+{}\s+cov:\s*(\d+)\s+ft:\s*(\d+)\b'
+    init = re.match(snapshot.format('INITED'), rows[0])
+    done = re.match(snapshot.format('DONE'), rows[1])
+    summary = re.fullmatch(r'Done (\d+) runs in \d+ second\(s\)', rows[2])
+    stat = re.fullmatch(r'stat::number_of_executed_units:\s*(\d+)', rows[3])
+    if not (init and done and summary and stat):
+        return {}
+    if not (int(done[1]) == int(summary[1]) == int(stat[1])):
+        return {}
+    return {'initialization_executed': int(init[1]), 'executed': int(stat[1]),
+            'initial_cov': int(init[2]), 'final_cov': int(done[2]), 'final_features': int(done[3]),
+            'new_corpus_events': len(re.findall(r'\bNEW\s+cov:', log))}
+
+
+def run_budget(requested, metrics):
+    # The stop check is outside the corpus reload loop. Report compliance
+    # separately from successful execution and differential replay.
+    actual = metrics['executed']
+    return {'requested': requested, 'observed': actual, 'excess': max(0, actual - requested),
+            'status': 'exceeded' if actual > requested else 'within_request'}
 
 
 def clean_exit(code, log):
@@ -49,7 +65,8 @@ def clean_exit(code, log):
 
 
 def search_completed(code, log, metrics):
-    return (clean_exit(code, log) and bool(metrics.get('initialization_executed'))
+    return (clean_exit(code, log) and not re.search(r'(?im)^\s*(?:timeout|timed out)\b', log)
+            and metrics == parse_feedback(log) and bool(metrics.get('initialization_executed'))
             and bool(metrics.get('executed')) and metrics['executed'] > metrics['initialization_executed']
             and bool(metrics.get('final_cov')) and bool(metrics.get('final_features')))
 
@@ -297,13 +314,14 @@ def main():
                 '-max_total_time='+str(args.seconds),'-seed=20261107','-max_len='+str(references.MAX_LEN[name]),
                 '-timeout=5','-rss_limit_mb=1536','-print_final_stats=1','-artifact_prefix='+str(artifacts)+'/']
             report['commands'].append({'name':name+'/engine','argv':command,'timeout_seconds':args.seconds+60})
-            print('Starting',name,'with at most',args.runs,'runs or',args.seconds,'seconds',flush=True)
+            print('Starting',name,'with requested runs',args.runs,'and time budget',args.seconds,'seconds',flush=True)
             with (work/'engine.log').open('wb') as output:
                 done = subprocess.run(command,cwd=ROOT,env=env,stdout=output,stderr=subprocess.STDOUT,timeout=args.seconds+60)
             text = (work/'engine.log').read_text(errors='replace'); metrics = parse_feedback(text)
             entry.update(engine_exit=done.returncode,feedback=metrics)
             if not search_completed(done.returncode,text,metrics):
-                raise RuntimeError(name+' engine failed or lacked search feedback')
+                raise RuntimeError(name+' engine failed or had incomplete/inconsistent search feedback')
+            entry['run_budget'] = run_budget(args.runs, metrics)
             corpus_files = sorted(corpus.iterdir()); manifest = []
             for path in corpus_files:
                 if path.is_symlink() or not path.is_file() or path.stat().st_size > references.MAX_LEN[name]:
@@ -338,7 +356,8 @@ def main():
                     or not differential['accepted_checked'] or not differential['rejected_checked']):
                 raise RuntimeError('replay completion or accepted/rejected class missing')
             differential['status'] = 'passed'; entry['status'] = 'passed'
-            print(name,json.dumps({'feedback':metrics,'differential':differential}),flush=True)
+            print(name,json.dumps({'feedback':metrics, 'run_budget':entry['run_budget'],
+                                   'differential':differential}),flush=True)
         report['status'] = 'passed'
     except Exception as error:
         report.update(status='failed',error=repr(error))

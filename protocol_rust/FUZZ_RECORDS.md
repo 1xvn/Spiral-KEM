@@ -76,8 +76,9 @@ python3 -S protocol_rust/fuzzing/campaign.py --suite records --label oci --toolc
 python3 -S protocol_rust/fuzzing/campaign.py --suite records --label wsl --toolchain-dir "$HOME/Spiral-rust-parser-tools-20261107" --runs 100000 --seconds 60 --output "$HOME/Spiral-Rust-record-wsl-20261108"
 ```
 
-The single `record` target runs **up to 100,000 executions or 60 seconds**, stopping at whichever limit
-comes first. This does not mean all 100,000 executions occur. Downloading dependencies and
+The single `record` target requests 100,000 executions and a 60-second engine budget.
+libFuzzer checks these between batches. Corpus reload can take the callback count above the request.
+Downloading dependencies and
 compiling the initial build may take several minutes or more. Total time includes model unit tests, building,
 instrumentation verification, fuzzing, saved input comparison, and archiving.
 
@@ -100,7 +101,10 @@ Check the following in `result.json` in each results directory.
 - `sources_match_head` and `sources_unchanged_during_run` must be `true`.
 - Overall `status` must be `passed`; `coverage.status` must be `verified`.
 - The `record` entry under `targets` must have `status: passed` and `engine_exit: 0`.
-- `feedback.executed` is the actual execution count and must exceed `initialization_executed`.
+- `feedback.executed` includes initialization and must exceed `feedback.initialization_executed`.
+  Compare it with `requested_runs_per_target`. The current runner reports `run_budget.status`
+  (`within_request` or `exceeded`) and `run_budget.excess` separately from functional completion.
+  Older bundles may lack this field. A strict count budget fails if actual callbacks exceed the request.
 - `differential.status` must be `passed`, and `checked_files` must equal `expected_files`.
   `mismatches` and failure input `artifacts` must be empty.
 

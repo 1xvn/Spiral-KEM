@@ -77,8 +77,9 @@ python3 -S protocol_rust/fuzzing/campaign.py --label oci --toolchain-dir "$HOME/
 python3 -S protocol_rust/fuzzing/campaign.py --label wsl --toolchain-dir "$HOME/Spiral-rust-parser-tools-20261107" --runs 100000 --seconds 60 --output "$HOME/Spiral-Rust-parser-wsl-20261107"
 ```
 
-Run `frame` and `hello` sequentially. **Each target is limited to 100,000 executions or 60 seconds**,
-whichever comes first. This does not mean all 100,000 executions will run.
+Run `frame` and `hello` sequentially. Each target requests 100,000 executions and 60 seconds.
+The engine checks these between batches. Compare `feedback.executed` with `requested_runs_per_target`
+for each target, since corpus reload may take the callback count above the request.
 The first Cargo build may take several minutes or longer for dependency downloads and compilation.
 Total work also includes building, fuzzing both targets, comparing saved inputs, and compression.
 

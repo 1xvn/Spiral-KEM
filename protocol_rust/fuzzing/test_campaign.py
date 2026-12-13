@@ -9,14 +9,40 @@ from unittest.mock import patch
 
 from protocol_rust.fuzzing.campaign import (
     build_environment, bundle, clean_exit, decode_row, matches_reference, parse_feedback,
-    search_completed, write_report,
+    run_budget, search_completed, write_report,
 )
 from protocol_rust.fuzzing.rustc_wrapper import instrument_args
 
 
+COMPLETE = ("#43 INITED cov: 5 ft: 9\n#2000 DONE cov: 5 ft: 9\n"
+            "Done 2000 runs in 1 second(s)\nstat::number_of_executed_units: 2000\n")
+
+
 class Gates(unittest.TestCase):
+    def test_required_counters_must_be_unique_ordered_and_equal(self):
+        rows = COMPLETE.splitlines(keepends=True)
+        invalid = [COMPLETE.replace(row, '') for row in rows]
+        invalid += [COMPLETE + row for row in rows]
+        invalid += [COMPLETE.replace(row, row.replace('2000', '2139')) for row in rows[1:]]
+        invalid += [COMPLETE.replace('2000', '0'), COMPLETE.replace('2000', '43'),
+                    ''.join(reversed(rows)), COMPLETE + 'timeout\n',
+                    COMPLETE.replace('2000\n', '2000oops\n')]
+        for log in invalid:
+            with self.subTest(log=log):
+                self.assertFalse(search_completed(0, log, parse_feedback(log)))
+        self.assertFalse(search_completed(0, COMPLETE.replace('2000', '2001'), parse_feedback(COMPLETE)))
+
+    def test_request_excess_is_separate_from_completion(self):
+        for count in (1900, 2000, 2140):
+            log = COMPLETE.replace('#43', '#578').replace('2000', str(count))
+            metrics = parse_feedback(log)
+            self.assertTrue(search_completed(0, log, metrics))
+            self.assertEqual(run_budget(2000, metrics), {
+                'requested': 2000, 'observed': count, 'excess': 140 if count == 2140 else 0,
+                'status': 'exceeded' if count == 2140 else 'within_request'})
+
     def test_initialization_only_zero_feedback_and_crashes_cannot_pass(self):
-        good = '#43 INITED cov: 5 ft: 9\n#2000 DONE cov: 5 ft: 9\nstat::number_of_executed_units: 2000\n'
+        good = COMPLETE
         metrics = parse_feedback(good)
         self.assertTrue(search_completed(0, good, metrics))
         self.assertFalse(search_completed(77, good, metrics))

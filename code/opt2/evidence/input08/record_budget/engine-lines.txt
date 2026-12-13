@@ -1,0 +1,10 @@
+5	INFO:      577 files found in /home/runner/work/Spiral-KEM/Spiral-KEM/fuzz-results/rust-records/record/corpus
+6	INFO: seed corpus: files: 577 min: 1b max: 258b total: 7866b rss: 36Mb
+7	#578	INITED cov: 485 ft: 1509 corp: 40/1015b exec/s: 0 rss: 104Mb
+65	#2140	DONE   cov: 487 ft: 2336 corp: 85/4562b lim: 258 exec/s: 2140 rss: 411Mb
+71	Done 2140 runs in 1 second(s)
+72	stat::number_of_executed_units: 2140
+73	stat::average_exec_per_sec:     2140
+74	stat::new_units_added:          57
+75	stat::slowest_unit_time_sec:    0
+76	stat::peak_rss_mb:              411
