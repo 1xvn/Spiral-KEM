@@ -1,0 +1,318 @@
+{
+  "status": "verified",
+  "suite": "records",
+  "scope": "Reachable spiral-protocol Rust DATA/CLOSE Tx/Rx instrumentation, including fixed-fixture bridge; harness/model/ring excluded. No channel/TLS lifecycle, native C, OpenSSL or constant-time claim.",
+  "trace": {
+    "path": "/workspace/scratch/live-count/run/rustc-invocations.jsonl",
+    "sha256": "876be6742fe8211244f0ed48d341de0997b0c1d0660b47f4bfc9da6c9960669c",
+    "bytes": 302731,
+    "invocations": 145,
+    "instrumented_invocations": 1
+  },
+  "llvm_ir": {
+    "spiral_protocol": {
+      "path": "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/build/spiral-protocol/9adab32c35ed72e9/out/spiral_protocol-9adab32c35ed72e9.ll",
+      "sha256": "d6f0730239103faf7eed2701d4e940144941a2d5d9e5f7762114bc432787d139",
+      "bytes": 41137066,
+      "sancov_counter_section_tokens": 1064,
+      "sancov_generated_tokens": 49508,
+      "trace_callback_tokens": 13871,
+      "functions": {
+        "header_parse": {
+          "symbol": "_RNvMNtCs50dVXNg8T5R_15spiral_protocol4wireNtB2_6Header5parse",
+          "counter_access": true,
+          "trace_comparisons": true,
+          "bytes": 67664,
+          "sha256": "839e0d7bd4fd998e5aa4de59b7433c303b28bb203a81fe22ac9893ad3412557a"
+        },
+        "rx_decode": {
+          "symbol": "_RNvMs0_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB5_2Rx6decode",
+          "counter_access": true,
+          "trace_comparisons": true,
+          "bytes": 116161,
+          "sha256": "6c56910927e058b5b39ab96623b6c2ddbf35e7330545a31f6c05a2577c3c6767"
+        },
+        "tx_data": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx4data",
+          "counter_access": true,
+          "trace_comparisons": true,
+          "bytes": 35957,
+          "sha256": "e00e6f089859e6f1db7742b4e0d6daace59774082164c2019ada42be151feb96"
+        },
+        "tx_close": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx5close",
+          "counter_access": true,
+          "trace_comparisons": true,
+          "bytes": 96249,
+          "sha256": "da8beb3e5984b430a34ac8e3b5cd7c1e599a64b9539ba5b44b2d8917c4e88b25"
+        },
+        "tx_encode": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx6encode",
+          "counter_access": true,
+          "trace_comparisons": true,
+          "bytes": 105645,
+          "sha256": "c518155275fe7c76cca4097ad8757471cb9a2a897bdcae60eed517dddd2020bf"
+        },
+        "wire_parse": {
+          "symbol": "_RNvNtCs50dVXNg8T5R_15spiral_protocol4wire5parse",
+          "counter_access": true,
+          "trace_comparisons": true,
+          "bytes": 29189,
+          "sha256": "ae76732ba15d08662b439cde539a5728bf3b1c71db4696bac9cf720d7c948a5f"
+        }
+      }
+    },
+    "record_target": {
+      "path": "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/build/spiral-parser-fuzz/bb437c9ab0399a63/out/record_target.ll",
+      "sha256": "d613ef5abd8cad78029111676a093b223b91f0a50a2f472bc73f153f56e999c3",
+      "bytes": 2124146,
+      "sancov_counter_section_tokens": 0,
+      "sancov_generated_tokens": 0,
+      "trace_callback_tokens": 0,
+      "functions": {}
+    },
+    "record_replay": {
+      "path": "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/build/spiral-parser-fuzz/cc450af078be2478/out/record_replay.ll",
+      "sha256": "59b44078e94cadde7f0d00c301ef800fb4ae45bb1552f3c19993d074c423d068",
+      "bytes": 3085005,
+      "sancov_counter_section_tokens": 0,
+      "sancov_generated_tokens": 0,
+      "trace_callback_tokens": 0,
+      "functions": {}
+    }
+  },
+  "binaries": {
+    "record_target": {
+      "path": "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_target",
+      "sha256": "a356f42e37bc3799c284425b6c780b81164805dd4da3e66ee2184ced3e134bb1",
+      "bytes": 31899528,
+      "functions": {
+        "header_parse": {
+          "symbol": "_RNvMNtCs50dVXNg8T5R_15spiral_protocol4wireNtB2_6Header5parse",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "tx_data": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx4data",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "tx_close": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx5close",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "tx_encode": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx6encode",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "rx_decode": {
+          "symbol": "_RNvMs0_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB5_2Rx6decode",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "wire_parse": {
+          "symbol": "_RNvNtCs50dVXNg8T5R_15spiral_protocol4wire5parse",
+          "attribution": "inlined",
+          "inlined_into": "_RNvMs0_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB5_2Rx6decode",
+          "source": "wire.rs",
+          "trace_comparisons": true
+        }
+      },
+      "commands": [
+        [
+          "nm",
+          "--defined-only",
+          "--no-demangle",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_target"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMNtCs50dVXNg8T5R_15spiral_protocol4wireNtB2_6Header5parse",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_target"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx4data",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_target"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx5close",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_target"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx6encode",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_target"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMs0_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB5_2Rx6decode",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_target"
+        ]
+      ],
+      "symbol_evidence": {
+        "path": "/workspace/scratch/live-count/run/coverage/record_target-record-symbols.txt",
+        "sha256": "2ccf44312bd43b4c5e66ac628d45ddf2dd9937de28d6f5ec6426ae12d0a82d5c",
+        "bytes": 572
+      },
+      "disassembly_evidence": {
+        "path": "/workspace/scratch/live-count/run/coverage/record_target-record-disassembly.txt",
+        "sha256": "d46af5bcef7b372c41f33c96ef0a9487c7e0dee58ed556b5adddfe58c02006d1",
+        "bytes": 1748242
+      },
+      "audited_link_output": {
+        "path": "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/build/spiral-parser-fuzz/bb437c9ab0399a63/out/record_target",
+        "sha256": "a356f42e37bc3799c284425b6c780b81164805dd4da3e66ee2184ced3e134bb1",
+        "bytes": 31899528
+      }
+    },
+    "record_replay": {
+      "path": "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_replay",
+      "sha256": "6907694c94d29dee6894344e73bde97bccb3b78d701c858cd6e6a3aea847b00c",
+      "bytes": 22651904,
+      "functions": {
+        "header_parse": {
+          "symbol": "_RNvMNtCs50dVXNg8T5R_15spiral_protocol4wireNtB2_6Header5parse",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "tx_data": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx4data",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "tx_close": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx5close",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "tx_encode": {
+          "symbol": "_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx6encode",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "rx_decode": {
+          "symbol": "_RNvMs0_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB5_2Rx6decode",
+          "attribution": "standalone",
+          "trace_comparisons": true,
+          "counter_reference_present": true
+        },
+        "wire_parse": {
+          "symbol": "_RNvNtCs50dVXNg8T5R_15spiral_protocol4wire5parse",
+          "attribution": "inlined",
+          "inlined_into": "_RNvMs0_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB5_2Rx6decode",
+          "source": "wire.rs",
+          "trace_comparisons": true
+        }
+      },
+      "commands": [
+        [
+          "nm",
+          "--defined-only",
+          "--no-demangle",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_replay"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMNtCs50dVXNg8T5R_15spiral_protocol4wireNtB2_6Header5parse",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_replay"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx4data",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_replay"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx5close",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_replay"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMs_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB4_2Tx6encode",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_replay"
+        ],
+        [
+          "objdump",
+          "-d",
+          "-l",
+          "--inlines",
+          "--disassemble=_RNvMs0_NtCs50dVXNg8T5R_15spiral_protocol7recordsNtB5_2Rx6decode",
+          "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/record_replay"
+        ]
+      ],
+      "symbol_evidence": {
+        "path": "/workspace/scratch/live-count/run/coverage/record_replay-record-symbols.txt",
+        "sha256": "e5f57323c33f2d11a9ab370cdbe18d64c936f6ddf933e9be138afdedcfbf4d5f",
+        "bytes": 572
+      },
+      "disassembly_evidence": {
+        "path": "/workspace/scratch/live-count/run/coverage/record_replay-record-disassembly.txt",
+        "sha256": "7c067d80410a5f7ec5ab570d4a56143debf6d4568ad863fc348fe615449e8bec",
+        "bytes": 1748309
+      },
+      "audited_link_output": {
+        "path": "/workspace/scratch/live-count/run/build/target/x86_64-unknown-linux-gnu/release/build/spiral-parser-fuzz/cc450af078be2478/out/record_replay",
+        "sha256": "6907694c94d29dee6894344e73bde97bccb3b78d701c858cd6e6a3aea847b00c",
+        "bytes": 22651904
+      }
+    }
+  },
+  "lto_disabled": true,
+  "fuzz_profile": {
+    "path": "/workspace/record-default/protocol_rust/fuzz/Cargo.toml",
+    "sha256": "79797a14f9f9e34ec1a0e96b9a205fe96470329561477eec71eac65b442442c6",
+    "bytes": 1334
+  },
+  "artifacts": {
+    "compiler_invocations": {
+      "path": "/workspace/scratch/live-count/run/coverage/compiler-invocations.json",
+      "sha256": "9c49766218d75375d10e358622d6759ab223f6d900fd2ffbed73c61a930f1397",
+      "bytes": 49834
+    },
+    "production_record_functions": {
+      "path": "/workspace/scratch/live-count/run/coverage/production-record-functions.ll",
+      "sha256": "8f8be458d179c4460459c68247f75e0bb62a84c7236e3304720d48e46cd31719",
+      "bytes": 451124
+    }
+  }
+}
