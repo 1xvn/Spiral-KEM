@@ -77,7 +77,11 @@ python3 -S protocol_rust/fuzzing/campaign.py --suite records --label wsl --toolc
 ```
 
 The single `record` target requests 100,000 executions and a 60-second engine budget.
-libFuzzer checks these between batches. Corpus reload can take the callback count above the request.
+The single-writer records runner uses `-reload=0` to avoid re-importing batches before the stop check.
+Initial callbacks count toward the request. Before launch the runner reserves the empty input,
+up to two callbacks per nonempty seed (including a possible leak recheck) and one search callback.
+The subprocess timeout matches the engine budget. Check `engine_elapsed_seconds` for monotonic
+elapsed time including startup and wait. A timeout or a late return fails the campaign.
 Downloading dependencies and
 compiling the initial build may take several minutes or more. Total time includes model unit tests, building,
 instrumentation verification, fuzzing, saved input comparison, and archiving.
@@ -104,7 +108,9 @@ Check the following in `result.json` in each results directory.
 - `feedback.executed` includes initialization and must exceed `feedback.initialization_executed`.
   Compare it with `requested_runs_per_target`. The current runner reports `run_budget.status`
   (`within_request` or `exceeded`) and `run_budget.excess` separately from functional completion.
-  Older bundles may lack this field. A strict count budget fails if actual callbacks exceed the request.
+  Older bundles may lack this field. The records runner now finishes replay and exits 1 on excess,
+  preserving the engine exit and differential result. Missing or contradictory counts fail before replay.
+  CI also verifies a separate public `receipt.json` for the records job, including on failure.
 - `differential.status` must be `passed`, and `checked_files` must equal `expected_files`.
   `mismatches` and failure input `artifacts` must be empty.
 

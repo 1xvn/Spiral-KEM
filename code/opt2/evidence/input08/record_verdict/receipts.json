@@ -1,0 +1,68 @@
+{
+  "within": {
+    "schema": 1,
+    "workflow": "rust-records",
+    "outcome": "success",
+    "commit": "ef0b3b1762cf4276e1678fba7442239c32df959b",
+    "evidence_sha256": {
+      "result.json": "789017733ebcb4b343e1e48655090c5b67369fcc0ce38fc42743e433940d36fd",
+      "record/engine.log": "e932a4c463e9abda5d3375ce3d62633135af60e17ce68878593270989127c365"
+    },
+    "engine_exit": 0,
+    "run_budget": {
+      "requested": 2000,
+      "observed": 2000,
+      "excess": 0,
+      "status": "within_request"
+    },
+    "differential_status": "passed",
+    "classification": "passed"
+  },
+  "over": {
+    "schema": 1,
+    "workflow": "rust-records",
+    "outcome": "failure",
+    "commit": "ef0b3b1762cf4276e1678fba7442239c32df959b",
+    "evidence_sha256": {
+      "result.json": "9329193f32fc1b70e2f75b23aacac6746e1b5b9853b07e27fc290f9dca75364d",
+      "record/engine.log": "8c6602df469d470af11838812838afefe1aa956d8d6b115c73086794359a4e72"
+    },
+    "engine_exit": 0,
+    "run_budget": {
+      "requested": 2000,
+      "observed": 2140,
+      "excess": 140,
+      "status": "exceeded"
+    },
+    "differential_status": "passed",
+    "classification": "budget_exceeded"
+  },
+  "missing": {
+    "schema": 1,
+    "workflow": "rust-records",
+    "outcome": "failure",
+    "commit": "ef0b3b1762cf4276e1678fba7442239c32df959b",
+    "evidence_sha256": {
+      "result.json": "36809790673bfe70a5c4c91ded00e49c14fbfd538a16cc32f5914f29eab7a897",
+      "record/engine.log": "e005c19d1bf8f9c585f4417007d4fdeabe5bd03a3a744bc09712d61689b87e8d"
+    },
+    "engine_exit": 0,
+    "run_budget": null,
+    "differential_status": "unconfirmed",
+    "classification": "incomplete_or_tool_error"
+  },
+  "conflict": {
+    "schema": 1,
+    "workflow": "rust-records",
+    "outcome": "failure",
+    "commit": "ef0b3b1762cf4276e1678fba7442239c32df959b",
+    "evidence_sha256": {
+      "result.json": "558b8710f405a992b7e96ab68129dc50eb13860b8957555f6cb380a04c7683a2",
+      "record/engine.log": "0b2677aa960e5431d41236ead836b6ab4b2ab71840c1161c3e04e8c59fb80c32"
+    },
+    "engine_exit": 0,
+    "run_budget": null,
+    "differential_status": "unconfirmed",
+    "classification": "incomplete_or_tool_error"
+  }
+}
