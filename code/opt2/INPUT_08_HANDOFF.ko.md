@@ -1,5 +1,58 @@
 # 18번 인계 · 08번 입력 검증 근거 점검
 
+## #59 병합 후 main · 08번 완료 판정
+
+**08번은 미완료다.** [main 066c13861f2433a1781294da4dfa2cba7300a100](https://github.com/1xvn/Spiral-KEM/commit/066c13861f2433a1781294da4dfa2cba7300a100)의 실행·재생·차등 검사는 확인했지만 실시간 엔진 전체의 변이 연산 수와 상태 명령 총수를 검증할 기록이 없다. 이 판정은 이번 요청에 다시 제시된 08번 기준을 따른다. 저장소 안의 별도 번호별 원문은 미확인이다.
+
+| 완료 기준 | 판정 | 확인한 범위와 남은 한계 |
+|---|---|---|
+| 입력 경계 한 건의 선정 근거와 최소 고정 입력 | 충족 | [#56](https://github.com/1xvn/Spiral-KEM/pull/56)은 암호문 `u[1][255]`를 검증했다. 공개키의 [기존 C 시드](../../native_research/fuzz_pk.py#L110-L117)는 첫 다항식의 첫 계수를 바꾼다. 두 번째 다항식 첫 계수만 3329로 바꾼 직접 대조를 [기존 공개키 시험](../../native_research/test_native.py#L287-L342)에 추가했다. |
+| 독립 기대값과 생산 파서 차등, 공통 오류 검토 | 충족 | 아래 1비트 대조와 [경계별 요구사항 표](#요구사항별-판정) 범위다. Rust의 프레임·레코드 검사를 SKW1 독립 파서 검증으로 확대하지 않는다. |
+| 실제 유한 coverage 실행 및 차등 검사 | 충족 | 아래 main CI의 9개 대상별 2,000회, 엔진 시간 설정 10초, 종료 0. 저장분과 별도다. 새 고정 입력에 대한 검증은 로컬 Python·C 회귀다. 퍼저가 해당 입력을 생성했다는 증거는 없다. |
+| 저장 corpus와 실제 재생 수 분리 | 충족 | C·Rust는 CI에서 852건, Python은 이번 로컬에서 231건을 재생했다. 각각 파일과 대조했다. |
+| 당시 Python CI의 최종 corpus 재생 건수 | 확인 불가 | [실행기](../../fuzzing/campaign.py#L125-L138)의 `replay`는 명령 예시다. [CI](../../.github/workflows/coverage-fuzz.yml#L36-L48)의 `no_saved_regressions` 0건은 캠페인 전 회귀 폴더에 한정된다. |
+| 시간·명령·변이 수의 독립 기록 | 미충족 | 실행기별 경과와 저장분의 명령은 아래에 있다. 실시간 엔진의 총 변이 연산과 전체 상태 명령은 **확인 불가**다. 초기화 이후 콜백, 신규 corpus 수, 저장분 `mutate` 수로 대체하지 않는다. |
+| 실패 판정, 계측 증거, 오류 최소화 | 충족 | [#58](https://github.com/1xvn/Spiral-KEM/pull/58) 통계 대조와 [#59](https://github.com/1xvn/Spiral-KEM/pull/59) 최종 판정, [고정 로그](evidence/input08/record_budget/cap/fixed.jsonl), [진단·0건·패닉 거부](../../protocol_rust/fuzzing/test_campaign.py), [계측 누락 거부](../../protocol_rust/fuzzing/test_coverage_evidence.py)를 확인했다. 이번 입력 대조에서 예상 밖 불일치 0건으로 축소할 오류는 없었다. 과거 예산 초과 기록은 아래에 보존한다. |
+| 범위별 근거와 검토 자료 | 충족 | [#57](https://github.com/1xvn/Spiral-KEM/pull/57)의 고정 ZIP 6개를 당시 판독기로 재집계해 [저장 결과](evidence/input08/summary.json)와 바이트 일치를 확인했다. 이번 main의 [별도 판독 결과](evidence/input08/main59/result.json)와 섞지 않는다. |
+
+**다음 최소 작업 한 가지** · Rust record 단일 대상의 유한 실행 한 건에서 엔진 변이 연산과 실제 처리한 상태 명령을 각각 직접 계수하고, 초기화·재생을 분리한 원본과 고정 입력의 알려진 횟수를 대조한다. 이 한 건으로 다른 엔진이나 과거 CI의 미관측 값을 소급해 채울 수 없다.
+
+### main 실행과 이번 재생
+
+아래 원본은 모두 같은 main push의 작업이다. 실행 수는 초기화를 포함한다. 시간은 각 `result.json`의 실행기 전체 경과 초다. 명령 수는 Python의 엔진 argv 수, 나머지는 빌드 등을 포함한 `commands[]` 길이다. 통일된 셸 명령 총수로 더하지 않는다.
+
+| 작업 / 다운로드 파일 | 엔진 실행 (초기화) | 최종 파일 / CI 재생 / 배치 | 명령 수 / 경과 초 |
+|---|---:|---:|---:|
+| [Python](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648188/job/150923999658) [py.zip](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648188/artifacts/16655601011) | frame·hello·kem_pk·kem_ct·records 각 2,000 (43·12·10·10·29) | 58·31·27·25·90 / 확인 불가 / 확인 불가 | 5 / 1.785 |
+| [C 암호문](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648178/job/150923999484) [c.zip](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648178/artifacts/16655243334) | 2,000 (53) | 52 / 52 / 2 | 10 / 16.557 |
+| [Rust 파서](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648210/job/150923999596) [parse.zip](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648210/artifacts/16655272208) | frame·hello 각 2,000 (42·54) | 87·72 / 87·72 / 3·3 | 15 / 77.653 |
+| [Rust 레코드](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648161/job/150923999473) [rec.zip](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648161/artifacts/16654753603) | 2,000 (578) | 641 / 641 / 21 | 28 / 96.500 |
+| [채널·TLS](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648193/job/150923999487) [life.zip](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648193/artifacts/16655158952) | 별도 수명 주기 시험 | 루프 하위 27건, Rust TLS 6건, 독립 상대 6건 | 13 / 72.174 |
+
+- [기능 작업](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648248/job/150923999568)과 [func.zip](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648248/artifacts/16654394620)은 32단계 성공과 `native-kem` 출력 해시를 확인한다. 잘못된 키·암호문, 헤더·버전, 절단·후행·과대·정규성은 구조 검사다. 순서·중복·CLOSE 이후 입력은 [상태 모델](../../protocol_rust/FUZZ_RECORDS.md)과 [요구사항 표](#요구사항별-판정)의 수신·종료 조건으로 판정한다. 정상 파싱으로 인증 성공을 주장하지 않는다.
+- [receipt.zip](https://github.com/1xvn/Spiral-KEM/actions/runs/49064648161/artifacts/16654768715)의 `success / passed`, 예산 이내, 엔진 종료 0, 재생 통과, 결과·로그 해시와 업로드 검증 로그가 일치했다. 엔진은 1.367초 / 10초였다. Rust 저장분 2,925명령 중 `mutate`는 147개다. Python 저장분은 [재생 기록](evidence/input08/main59/replayed.txt)의 대상·입력 SHA-256·실행 명령 수로 확인했다. 231건 중 records 90건에서 607명령을 처리했다. 재생 루프는 0.022초였다. 두 명령 문법은 다르다.
+- [계측 판독](evidence/input08/main59/review.py)은 Python 런타임 함수 목록, C 런타임 컴파일 옵션과 카운터, Rust 컴파일 추적·계측 판정과 원본 통계를 대조한다. CI에서 보고한 범위에 한정한다. 모든 라이브러리의 sanitizer 적용이나 모든 입력 조합을 보장하지 않는다.
+
+### 새 고정 대조와 재현
+
+[SKW1 명세](COMPACT_WIRE_SPEC.md#L25-L38)에서 프로필 6 공개키의 `t[1][0]`은 8 + 32 + 384 = 424바이트 오프셋의 하위 12비트다. [기존 Python 오라클](../../protocol_v01/validation/fuzz_campaign.py#L45-L51)과 fixture 생성기가 모두 큰 정수의 12비트 순서를 잘못 가정할 수 있어 고정 해시와 세 바이트 묶음 판독을 함께 썼다. `00 dd cf → 01 dd cf`는 3328 → 3329, 다음 계수 3325 유지다. 808바이트의 헤더·seed와 다른 511개 위치는 같다. [Python](spiral_kem_toy_v031_opt2.py#L297)·[C](../../native_research/spiral_native.c#L123)에서 정상 512개가 모두 일치했고 변경 입력은 각각 `InputValidationError`와 `SP_INPUT`이었다. 구현 간 일치만으로 명세 자체의 오류를 배제할 수 없다.
+
+main에서 변경 전 12건, 시험 커밋 `a9b4d60097beb45e75eabed64d0d96347581d293`에서 [변경 후 12건](evidence/input08/main59/native-kem.stderr)이 각각 종료 0이었다. [원본 JSON 행](evidence/input08/main59/native-kem.jsonl)에 두 입력의 해시와 #56 결과를 남겼다. Linux x86-64, Python 3.12.14, cryptography 50.0.2, GCC 14.2.0에서 실행했다. 위 ZIP을 표의 파일명으로 한 폴더에 두고 저장소 루트에서 실행한다. Actions 보존 기간이 지나면 원본이 별도로 필요하다.
+
+```bash
+set -eu
+d=code/opt2/evidence/input08/main59
+read -r -p 'ZIP 7개를 저장한 폴더의 절대 경로: ' archives
+tmp=$(mktemp -d)
+timeout 60 make -C native_research check PYTHON="$(command -v python3)"
+timeout 60 python3 -B "$d/review.py" "$archives" "$tmp/replayed.txt" > "$tmp/result.json"
+cmp "$tmp/replayed.txt" "$d/replayed.txt"
+```
+
+[SHA-256 목록](evidence/input08/main59/SHA256SUMS)을 고정한 재판독과 재생은 종료 0이다. `result.json`의 로컬 경과 시간은 매번 달라진다. 별도로 CI 판독 27건, Rust 판독 69건, Python 24건, C 오라클·판독 18건, 과거 재집계 회귀 6건을 실행해 모두 종료 0이었다.
+
+## 이전 판정과 실행 이력
+
 **08번 전체는 미완료다.** 직전 예산 검토의 착수 HEAD는 [#57 병합 후 main df038ef0a304b971318825b9b7cc1c942c3fb56e](https://github.com/1xvn/Spiral-KEM/commit/df038ef0a304b971318825b9b7cc1c942c3fb56e)이고 계측 원본은 #56 병합 후 main `912520a`다. [#54 병합 후 main](https://github.com/1xvn/Spiral-KEM/commit/04ef492c3d065a22f16f86dca5f2e0c4b7703dee) `04ef492c3d065a22f16f86dca5f2e0c4b7703dee`의 과거 push 실행은 **M**으로 표기한다. 두 시점의 수치와 #56 로컬 고정 회귀를 서로 합산하지 않았다.
 
 저장소에서 [기존 인계](CORRECTNESS.ko.md), [과거 릴리스 판정](../../docs/RELEASE_NOTES.ko.md#L20), [시험 대응표](../../protocol_rust/REGRESSION_MAP.md), [v0.1 필수 음성 시험](../../protocol_v01/SPEC_v0.1.md#L379-L396)을 확인했다. **번호가 붙은 08번 요구사항·완료 기준의 독립 원본은 저장소에서 찾지 못했다.** 각 행의 동작 근거는 아래 명세다. 단독 비정규 계수 한 위치는 아래의 고정 회귀로 확인했다. M의 실시간 변이·명령 총수는 여전히 확인 불가다. 이번 판독에서 예상 밖의 실패를 발견하지 않아 새 최소 실패 입력을 제시하지 않는다. 대화에 남은 08번의 유한 예산, 독립 대조, 실행·계측 근거, 실패 시 최소 회귀와 범위별 판정을 기준으로 보수적으로 인계한다. 대응표의 부분 대응 5건은 과거 분류다. API 차이도 있어 이를 현재 실패 건수로 세지 않았다.
@@ -145,7 +198,7 @@ cd - >/dev/null
 git worktree remove "$old/source"
 ```
 
-**남은 완료 조건** · 08번의 원래 완료 기준과 검사 범위를 대조하고, 실시간 변이·상태 명령 총수와 Python 최종 corpus의 별도 재생 여부를 확인할 근거가 필요하다. 엄격한 실행 한도가 필요하면 초기화·재읽기 등 모든 콜백의 상한과 실제 호출 이유도 검증해야 한다. 로컬 대조는 카운터에 한정했고 전체 입력 경계는 재검증하지 않았다. #56 한 위치의 완료와 08번 전체 판정을 분리한다.
+**당시 남은 완료 조건** · 08번의 원래 완료 기준과 검사 범위를 대조하고, 실시간 변이·상태 명령 총수와 Python 최종 corpus의 별도 재생 여부를 확인할 근거가 필요하다. 엄격한 실행 한도가 필요하면 초기화·재읽기 등 모든 콜백의 상한과 실제 호출 이유도 검증해야 한다. 로컬 대조는 카운터에 한정했고 전체 입력 경계는 재검증하지 않았다. #56 한 위치의 완료와 08번 전체 판정을 분리한다.
 
 ## 요구사항별 판정
 
@@ -160,7 +213,7 @@ M의 [기능 로그][func]에서 `python-protocol`, `native-kem`, `rust-unit`, `
 | [프레임 헤더](../../protocol_v01/SPEC_v0.1.md#L95-L122) magic·버전 1·형식·방향·suite·flags 검사. [제안 목록](../../protocol_v01/SPEC_v0.1.md#L126-L145)은 0·중복·역순 거부, 필수 ID 없으면 종료 | [Rust와 독립 Python](../../protocol_rust/fuzzing/inputs.py#L55-L153)의 프레임 수용 및 필드, ClientHello 수용 및 이름·서비스 대조. [중복 제안](../../protocol_rust/fuzzing/inputs.py#L227-L233) 포함 | M [파서][parse] · frame 수용 13/거부 74, hello 8/64, 불일치 없음. 인증·협상 완료 판정은 별도 |
 | [길이·절단·후행·과대](../../protocol_v01/SPEC_v0.1.md#L109-L122) 정확한 크기 강제, 잘못된 길이는 본문 읽기 전 거부 | [Python 절단·길이 폭탄](../../protocol_v01/tests/test_adversarial.py#L35-L130), [Rust 절단](../../protocol_rust/src/wire.rs#L207-L230) 및 [읽기 차단](../../protocol_rust/src/transport.rs#L777), [C 키·암호문](../../native_research/test_native.py#L178-L212)의 짧은 입력·추가 바이트·1 MiB 추가 등 | M [기능][func] · 묶음 통과. [C 재생][c]은 정확한 바이트 길이·정규성 대조. 메모리 할당 상한 전반은 미판정 |
 | [변조·인증·상태 전이](../../protocol_v01/SPEC_v0.1.md#L388-L391) 잘못된 Finished·변경된 암호문으로 수립 금지, 조기 DATA 금지, 중복 ClientKey로 재역캡슐화 금지 | 정규 변조는 [C와 Python의 대체키 대조](../../native_research/test_native.py#L155-L177). [별도 TLS 시험](../../protocol_rust/adversarial.py#L120-L175)은 내부 출력 없이 종료·작업 수 확인 | M [기능][func] · 묶음 통과. 형식 수용이나 `SP_OK`로 인증 성공을 판정할 수 없음 |
-| [DATA 태그·순서·중복](../../protocol_v01/SPEC_v0.1.md#L303-L326) 오류 시 평문 전달 금지, 재시도 금지 | [Rust Rx](../../protocol_rust/src/records.rs#L401-L426)와 [저장 명령 재생 모델](../../protocol_rust/FUZZ_RECORDS.md#L107-L124)의 결과·카운터·키 상태 비교. 아래 재생 행에서 태그 오류, 중복, 순서 위반 후 수신 닫힘과 키 해제 확인 | M [레코드][rec] · 오류 상태 일치. [실제 TLS 건너뛰기 시험](../../protocol_rust/adversarial.py#L169)은 [묶음 통과][func] |
+| [DATA 태그·순서·중복](../../protocol_v01/SPEC_v0.1.md#L303-L326) 오류 시 평문 전달 금지, 재시도 금지 | [Rust Rx](../../protocol_rust/src/records.rs#L401-L426)와 [저장 명령 재생 모델](../../protocol_rust/FUZZ_RECORDS.md#L111-L128)의 결과·카운터·키 상태 비교. 아래 재생 행에서 태그 오류, 중복, 순서 위반 후 수신 닫힘과 키 해제 확인 | M [레코드][rec] · 오류 상태 일치. [실제 TLS 건너뛰기 시험](../../protocol_rust/adversarial.py#L169)은 [묶음 통과][func] |
 | [CLOSE 이후](../../protocol_v01/SPEC_v0.1.md#L332-L342) 같은 방향의 후속 DATA·중복 CLOSE 금지. 로컬 CLOSE 뒤 상대 CLOSE 전의 정상 반대 방향 DATA는 허용 | [Python 양방향 상태](../../protocol_v01/tests/test_records.py#L65-L105)와 Rust 단방향 Rx를 구분. 아래 저장분의 유효 CLOSE 뒤 수신 명령 16개는 모두 `Closed`, 수신 닫힘·키 없음. [독립 TLS 상대][life]는 인증된 echo와 CLOSE 뒤 추가 1바이트를 보냄 | M [기능][func] [레코드][rec] [수명 주기][life] · 해당 사례 통과. TLS의 추가 1바이트를 완성된 DATA로 세지 않음 |
 
 ### M 원본에서 다시 센 수치
@@ -180,7 +233,7 @@ M의 [기능 로그][func]에서 `python-protocol`, `native-kem`, `rust-unit`, `
 - **과거 고정 시험** · [보존 JSON](../../protocol_v01/validation/results/fuzz.json)은 정상 입력도 포함한 변이·속성 사례 100,268건, 12.360100초, `passed`다. 주 대상 5개 각 20,000건, 과대 12건, 대체키 256건이다. [목록](../../protocol_v01/validation/RESULTS.json)의 `660014afea4e8353b6e5bfbfd91c845b06a35c29`는 base다. 정확한 실행 HEAD·순수 변이만의 수·프로세스 종료 코드는 확인 불가다. M과 합산하지 않았다.
 - **계측** · Python은 대상별 `instrumentation.json`, C는 [별도 컴파일 경로](../../native_research/fuzz_ct.py#L178-L206), Rust는 `coverage.status=verified`와 컴파일 추적을 대조했다. Rust 파서 146회, 레코드 145회 컴파일러 호출 중 각각 1회가 계측 대상이었다. 전체 코드 커버리지 백분율이 아니다. Python·Rust 실시간 상태 명령 총수는 확인 불가다.
 
-9개 엔진 로그의 `stat::number_of_executed_units`를 대조했다. 초기화만 한 실행은 없었다. C의 ASan·UBSan 옵션을 확인했다. 보존된 엔진 로그에서 sanitizer 오류·panic·libFuzzer 오류 보고를 발견하지 못했다. [Python의 계측 범위](../../fuzzing/README.md#L1-L21)와 [Rust의 계측 범위](../../protocol_rust/FUZZ_RECORDS.md#L125-L136)는 다르다. 이 결과로 진단 범위 밖의 메모리 안전성을 승인하지 않는다.
+9개 엔진 로그의 `stat::number_of_executed_units`를 대조했다. 초기화만 한 실행은 없었다. C의 ASan·UBSan 옵션을 확인했다. 보존된 엔진 로그에서 sanitizer 오류·panic·libFuzzer 오류 보고를 발견하지 못했다. [Python의 계측 범위](../../fuzzing/README.md#L1-L21)와 [Rust의 계측 범위](../../protocol_rust/FUZZ_RECORDS.md#L129-L140)는 다르다. 이 결과로 진단 범위 밖의 메모리 안전성을 승인하지 않는다.
 
 ### M 레코드 재생 검산
 
@@ -225,7 +278,7 @@ print(ops, after)
 
 [명세 §2.1](../../protocol_v01/SPEC_v0.1.md#L86-L93)과 [§8.1](../../protocol_v01/SPEC_v0.1.md#L385-L389)은 3329를 거부하도록 요구한다. [기존 단위 시험](../../native_research/test_ct_oracle.py#L102-L107)은 위치 511의 3329를 **독립 형식 검사기**에 넣는다. [C 초기 corpus](../../native_research/ct_oracle.py#L82-L93)는 이 위치를 정규 범위에서 바꾸며, [Python 단일 다항식 시험](verify_opt2.py#L90-L101)은 전체 암호문의 양쪽 파서를 대조하지 않는다. M에서 공개 헤더와 길이가 맞는 C 저장 입력 37개와 Python kem_ct 저장 입력 11개를 확인했다. `int.from_bytes(wire[774:776], "little") >> 4 == 3329`인 입력은 양쪽 모두 0건이었다. 실시간 생성 여부는 확인 불가다.
 
-**실행 근거** · 착수 HEAD는 [#55 병합 커밋 64c1a11](https://github.com/1xvn/Spiral-KEM/commit/64c1a11c905253d035dbd662a7a800280c0c4970)이다. [#54 공개 입력과 비교 함수](../../native_research/test_native.py#L327-L375)를 재사용했다. [새 시험](../../native_research/test_native.py#L377-L423)은 `wire[773:776]`을 아래처럼 바꾸고, 생산 직렬화기와 독립적으로 세 바이트씩 두 계수로 풀어 위치 511을 제외한 767개를 원래 수열과 대조한다. 두 입력은 헤더 8바이트와 길이 1,160바이트가 같고, `wire[774]`의 0x10 비트만 다르다. 각 입력을 그대로 Python과 [시험 빌드에서 노출한 C parse_ct](../../native_research/testing.c#L21-L33)에 전달했다.
+**실행 근거** · 착수 HEAD는 [#55 병합 커밋 64c1a11](https://github.com/1xvn/Spiral-KEM/commit/64c1a11c905253d035dbd662a7a800280c0c4970)이다. [#54 공개 입력과 비교 함수](../../native_research/test_native.py#L345-L393)를 재사용했다. [새 시험](../../native_research/test_native.py#L395-L441)은 `wire[773:776]`을 아래처럼 바꾸고, 생산 직렬화기와 독립적으로 세 바이트씩 두 계수로 풀어 위치 511을 제외한 767개를 원래 수열과 대조한다. 두 입력은 헤더 8바이트와 길이 1,160바이트가 같고, `wire[774]`의 0x10 비트만 다르다. 각 입력을 그대로 Python과 [시험 빌드에서 노출한 C parse_ct](../../native_research/testing.c#L21-L33)에 전달했다.
 
 | 위치 511 · 512 | 세 바이트 | 입력 SHA-256 | Python / C 파서 |
 |---|---|---|---|
