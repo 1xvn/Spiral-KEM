@@ -1,0 +1,55 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "g++",
+    "-std=c++17",
+    "-O0",
+    "-DNDEBUG",
+    "-pthread"
+  ],
+  "binary_sha256": "3a4bfc7328acca1ccce98afea92f3dce0ed0adee0c9bd09622d56c6ccb99cec8",
+  "runs": [
+    {
+      "argv": [
+        "../probe",
+        "corpus",
+        "-runs=3",
+        "-max_total_time=4",
+        "-seed=20261107",
+        "-max_len=258",
+        "-keep_seed=1",
+        "-mutate_depth=1",
+        "-print_final_stats=1",
+        "-reload=60"
+      ],
+      "elapsed_seconds": 1.1710451870021643,
+      "exit": 0,
+      "log": "reload-60.log",
+      "sha256": "f9734ac90ddbe1e8ab635b6dba950492bf9ccfc7723ec7e8994e5a8bdf0b73ab"
+    },
+    {
+      "argv": [
+        "../probe",
+        "corpus",
+        "-runs=3",
+        "-max_total_time=4",
+        "-seed=20261107",
+        "-max_len=258",
+        "-keep_seed=1",
+        "-mutate_depth=1",
+        "-print_final_stats=1",
+        "-reload=1"
+      ],
+      "elapsed_seconds": 1.2172154099971522,
+      "exit": 0,
+      "log": "reload-1.log",
+      "sha256": "bf19023b368ba19c69b66d8e7e1c949422a6e8e15578a2c1653b41f4fa5e7a45"
+    }
+  ],
+  "fixtures": {
+    "A": "141d3d3748ddaaad741736d839db0bf033577446e85ac5ea19eb1e5bbc5f445f",
+    "B": "20454e907057f5544c0cfa3039f25abed3b9bb142ad0d26ee10ce44c4319e455",
+    "C": "1dcf077551bc650c6be820e397aaf32f5591c0851f2294091bd1cfb6c7087bf6"
+  }
+}

@@ -1,6 +1,6 @@
 # 18번 인계 · 08번 입력 검증 근거 점검
 
-**08번 전체는 미완료다.** 이번 기준은 #56 병합 후 main `912520a`다. [#54 병합 후 main](https://github.com/1xvn/Spiral-KEM/commit/04ef492c3d065a22f16f86dca5f2e0c4b7703dee) `04ef492c3d065a22f16f86dca5f2e0c4b7703dee`의 과거 push 실행은 **M**으로 표기한다. 두 시점의 수치와 #56 로컬 고정 회귀를 서로 합산하지 않았다.
+**08번 전체는 미완료다.** 예산 검토 착수 HEAD는 [#57 병합 후 main df038ef0a304b971318825b9b7cc1c942c3fb56e](https://github.com/1xvn/Spiral-KEM/commit/df038ef0a304b971318825b9b7cc1c942c3fb56e)이고 계측 원본은 #56 병합 후 main `912520a`다. [#54 병합 후 main](https://github.com/1xvn/Spiral-KEM/commit/04ef492c3d065a22f16f86dca5f2e0c4b7703dee) `04ef492c3d065a22f16f86dca5f2e0c4b7703dee`의 과거 push 실행은 **M**으로 표기한다. 두 시점의 수치와 #56 로컬 고정 회귀를 서로 합산하지 않았다.
 
 저장소에서 [기존 인계](CORRECTNESS.ko.md), [과거 릴리스 판정](../../docs/RELEASE_NOTES.ko.md#L20), [시험 대응표](../../protocol_rust/REGRESSION_MAP.md), [v0.1 필수 음성 시험](../../protocol_v01/SPEC_v0.1.md#L379-L396)을 확인했다. **번호가 붙은 08번 요구사항·완료 기준의 독립 원본은 저장소에서 찾지 못했다.** 각 행의 동작 근거는 아래 명세다. 단독 비정규 계수 한 위치는 아래의 고정 회귀로 확인했다. M의 실시간 변이·명령 총수는 여전히 확인 불가다. 이번 판독에서 예상 밖의 실패를 발견하지 않아 새 최소 실패 입력을 제시하지 않는다. 대화에 남은 08번의 유한 예산, 독립 대조, 실행·계측 근거, 실패 시 최소 회귀와 범위별 판정을 기준으로 보수적으로 인계한다. 대응표의 부분 대응 5건은 과거 분류다. API 차이도 있어 이를 현재 실패 건수로 세지 않았다.
 
@@ -22,12 +22,21 @@
 | Rust hello | 2,000 | 2,000 / 54 | 68 | 68 / 3 | 수용 8, 거부 60 | 0 | 7·24·29 |
 | Rust record | 2,000 | **2,140 / 578** | 629 | 629 / 20 | 명령 오류 없음 95, 오류 포함 534 | 1 | 7·65·72 |
 
-¹ 각 대상의 `engine.log`에서 `INITED`, `DONE`, `stat::number_of_executed_units` 순서의 줄 번호다. 마지막 두 수를 `Done … runs` 및 `result.json`의 `feedback.executed`와 대조했다. 9개 엔진의 종료 코드는 모두 0이다. `-runs`는 요청 상한이며 `-max_total_time=10`은 대상별 초 예산이다. Rust record의 최종 기록은 요청보다 140회 많다. 원인은 확인 불가다. 실행 수에는 초기화가 들어가며 고유 입력 수나 변이 횟수를 뜻하지 않는다. 엔진 초는 `Done` 줄의 정수 표기다. 0초 표기도 실제 소요 시간이 0임을 보장하지 않는다.
+¹ 각 대상의 `engine.log`에서 `INITED`, `DONE`, `stat::number_of_executed_units` 순서의 줄 번호다. 마지막 두 수를 `Done … runs` 및 `result.json`의 `feedback.executed`와 대조했다. 9개 엔진의 종료 코드는 모두 0이다. `-runs`는 요청 상한이며 `-max_total_time=10`은 대상별 초 예산이다. Rust record의 최종 기록은 요청보다 140회 많다. [엔진 코드와 정상 시드 대조](evidence/input08/record_budget/README.ko.md)에서 예산 검사 전 corpus 재읽기 경로를 확인했다. 과거 재읽기 총수는 확인 불가다. 실행 수에는 초기화가 들어가며 고유 입력 수나 변이 횟수를 뜻하지 않는다. 엔진 초는 `Done` 줄의 정수 표기다. 0초 표기도 실제 소요 시간이 0임을 보장하지 않는다.
 
 - **저장과 재생** · `final_corpus_files`를 실제 `corpus/` 파일 수와 맞췄다. [Python 작업](https://github.com/1xvn/Spiral-KEM/actions/runs/48981855678/job/150656341738)의 `no_saved_regressions` 0건은 별도 회귀 폴더에 대한 결과다. 최종 223개 파일에 관한 `replay` 필드는 명령 예시다. C·Rust는 `corpus-manifest.json`의 파일·크기·SHA-256과 `replay/batch-NNNN.log`의 JSON 행 및 `differential.checked_files`를 대조했다. C는 입력 해시, Rust는 파일명으로 연결해 각 대상에서 한 파일당 한 행을 확인했다. 총 **825건**이다. 거부·오류 포함은 기대 판정과 일치한 사례로, 인증 성공 건수가 아니다.
 - **상태 명령과 변이** · Rust record 저장분의 `result.steps`를 [입력 문법](../../protocol_rust/fuzz/RECORD_GRAMMAR.md)으로 복원한 명령 순서와 비교했다. 2,545개 중 data 899, close 250, deliver 486, mutate 252, craft 617, raw 41개다. 빈 프레임에 대한 mutate는 바이트를 그대로 둘 수도 있다. **9개 엔진 각각의 전체 변이 연산 수는 확인 불가**다. 일부 이벤트의 `MS:`, 실행 수와 초기화 수의 차이, 저장분의 mutate 중 어느 것도 전체 변이 계수가 아니다. Python·Rust의 실시간 상태 명령 총수도 확인 불가다.
 
 **계측 경고** · Python 5개 대상 모두 `engine.log` 2–4행에 `__sanitizer_acquire_crash_state`, `__sanitizer_print_stack_trace`, `__sanitizer_set_death_callback` 함수를 찾지 못했다는 경고가 있다. [Atheris 범위](../../fuzzing/README.md#L1-L6)에서 `instrumentation.json`과 결과 JSON의 계측 함수 수는 표 순서대로 4·23·59·59·17개로 일치했다. Python 실행 기록으로 네이티브 sanitizer 동작을 보증하지 않는다.
+
+### #57 이후 Rust record 예산 판정
+
+| 판정 단위 | 결과와 한계 |
+|---|---|
+| 엄격한 2,000회 이내 | **초과**. [원본 발췌](evidence/input08/record_budget/engine-lines.txt)에서 2,140회는 초기화 578회를 포함한다. 초과량 140회와 초기화 후 1,562회를 구분한다. |
+| 기능과 저장분 | 엔진 종료 0, 629개 재생과 2,545개 상태 명령 대조 완료. mutate 252개는 저장분에 한정한다. 전체 변이 연산 수는 확인 불가다. |
+| [로컬 계수 대조](evidence/input08/record_budget/probe.json) | 동일한 정상 입력, 요청 3회에서 재읽기 간격 60초는 3회, 1초는 5회로 종료했다. 엔진 내부 재읽기는 종료 뒤 별도 재생과 구분한다. |
+| [판독 규칙](../../protocol_rust/fuzzing/campaign.py#L35-L71) | 필수 횟수 통계 누락·중복·모순은 실패다. 통계가 일치해도 요청을 넘으면 `run_budget.status=exceeded`로 기록한다. [재현 명령·종료 코드와 원본 경로](evidence/input08/record_budget/README.ko.md)를 함께 보존했다. |
 
 ### 명령과 시간
 
@@ -55,19 +64,24 @@ C·Rust와 수명 주기는 `commands[].name`별 argv와 대응 로그 파일을
 
 C·Rust는 내부 tar의 최상위 디렉터리에 `result.json`이 있다. 표의 대상 디렉터리 아래에 `engine.log`, `corpus/`, manifest와 재생 로그가 있다. [ZIP SHA-256](evidence/input08/SHA256SUMS) 여섯 개를 GitHub 메타데이터와 대조했고 내부 tar 네 개의 `SHA256.json`도 확인했다. Python은 작업 로그의 checkout과 소스 16개 해시, C·Rust와 수명 주기는 커밋 및 소스 해시까지 확인했다. ZIP 열람은 로그인이 필요할 수 있고 조회 시 만료 예정일은 2026-12-26 UTC다. 만료 후 [집계 JSON](evidence/input08/summary.json)만으로 원본을 재검증할 수 없다.
 
-표의 ZIP을 풀지 않고 한 폴더에 지정된 이름으로 저장한다. 이 PR의 저장소 루트에서 Python 3.12.14로 [고정 로그 시험](evidence/input08/test_readback.py) 6건, [오프라인 재집계](evidence/input08/readback.py), 저장 결과 비교가 각각 종료 0이었다. 시험은 알려진 7회 실행·초기화 2회·종료 0과 필수 항목 누락, 0회·초기화만 실행, 비정상 종료·시간 초과, 모순된 건수, 누락·중복 재생을 다룬다. 이 판독기는 위 고정 ZIP만 대상으로 하며 보존 결과의 `null`은 확인 불가를 뜻한다.
+표의 ZIP을 풀지 않고 한 폴더에 지정된 이름으로 저장한다. 아래 재집계는 소스 해시도 대조하므로 실행기 변경 전의 #57 병합 커밋에서 수행한다. Python 3.12.14로 [고정 로그 시험](evidence/input08/test_readback.py) 6건, [오프라인 재집계](evidence/input08/readback.py), 저장 결과 비교가 각각 종료 0이었다. 시험은 알려진 7회 실행·초기화 2회·종료 0과 필수 항목 누락, 0회·초기화만 실행, 비정상 종료·시간 초과, 모순된 건수, 누락·중복 재생을 다룬다. 이 판독기는 위 고정 ZIP만 대상으로 하며 보존 결과의 `null`은 확인 불가를 뜻한다.
 
 ```bash
 set -eu
 read -r -p 'ZIP 6개가 있는 폴더의 절대 경로: ' archives
+old=$(mktemp -d)
+git worktree add --detach "$old/source" df038ef0a304b971318825b9b7cc1c942c3fb56e
+cd "$old/source"
 d=code/opt2/evidence/input08
 python3 -B -m unittest discover -s "$d" -p test_readback.py -v
 tmp=$(mktemp)
 python3 -B "$d/readback.py" "$archives" > "$tmp"
 cmp "$tmp" "$d/summary.json"
+cd - >/dev/null
+git worktree remove "$old/source"
 ```
 
-**남은 완료 조건** · 08번의 원래 완료 기준과 검사 범위를 대조하고, 실시간 변이·상태 명령 총수와 Python 최종 corpus의 별도 재생 여부를 확인할 근거가 필요하다. 새 퍼징이나 전체 입력 경계 재검증은 수행하지 않았다. #56 한 위치의 완료와 08번 전체 판정을 분리한다.
+**남은 완료 조건** · 08번의 원래 완료 기준과 검사 범위를 대조하고, 실시간 변이·상태 명령 총수와 Python 최종 corpus의 별도 재생 여부를 확인할 근거가 필요하다. 엄격한 실행 한도가 필요하면 초기화·재읽기 등 모든 콜백의 상한과 실제 호출 이유도 검증해야 한다. 로컬 대조는 카운터에 한정했고 전체 입력 경계는 재검증하지 않았다. #56 한 위치의 완료와 08번 전체 판정을 분리한다.
 
 ## 요구사항별 판정
 

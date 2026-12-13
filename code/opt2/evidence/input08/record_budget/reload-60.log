@@ -1,0 +1,20 @@
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: found LLVMFuzzerCustomMutator (0x559424239054). Disabling -len_control by default.
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 20261107
+INFO:        1 files found in corpus
+callback 1 empty
+INFO: seed corpus: files: 1 min: 14b max: 14b total: 14b rss: 25Mb
+callback 2 fixture A
+#2	INITED corp: 1/14b exec/s: 0 rss: 25Mb
+mutator 1 unchanged, added B and C
+callback 3 fixture A
+#3	DONE   corp: 1/14b lim: 258 exec/s: 3 rss: 25Mb
+Done 3 runs in 1 second(s)
+stat::number_of_executed_units: 3
+stat::average_exec_per_sec:     3
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              25
