@@ -7,6 +7,9 @@ publish = false
 [workspace]
 members = ["."]
 
+[features]
+record-count-control = []
+
 [dependencies]
 libfuzzer-sys = "=0.4.10"
 spiral-protocol = { path = "..", features = ["parser-fuzz", "record-fuzz"] }
