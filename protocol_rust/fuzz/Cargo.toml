@@ -9,6 +9,7 @@ members = ["."]
 
 [features]
 record-count-control = []
+record-live-count = []
 
 [dependencies]
 libfuzzer-sys = "=0.4.10"

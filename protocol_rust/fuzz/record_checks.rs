@@ -148,3 +148,29 @@ mod tests {
         assert_eq!(record(&long)["steps"].as_array().unwrap().len(), 64);
     }
 }
+
+#[cfg(all(feature = "record-live-count", not(feature = "record-count-control")))]
+pub fn count_live(data: &[u8], trace: &Value) {
+    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+    static CALLBACKS: AtomicUsize = AtomicUsize::new(0);
+    let index = CALLBACKS.fetch_add(1, Relaxed) + 1;
+    let count = trace["steps"].as_array().unwrap().len();
+    eprintln!("LIVE {index} {} {count}", data.len());
+}
+
+#[cfg(all(test, feature = "record-live-count", not(feature = "record-count-control")))]
+#[test]
+fn live_count_known_inputs() {
+    // Isolated unit test. No libFuzzer driver or mutation is involved.
+    for (input, expected) in [
+        ("", 0),
+        ("00000003170d0200000001010000", 3),
+        ("00010003170d0200000001010000", 3),
+        ("000000012a01020000000100000002010000", 4),
+    ] {
+        let data = hex::decode(input).unwrap();
+        let trace = record(&data);
+        assert_eq!(trace["steps"].as_array().unwrap().len(), expected);
+        count_live(&data, &trace);
+    }
+}
