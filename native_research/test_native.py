@@ -315,8 +315,26 @@ class NativeTests(unittest.TestCase):
                 )
                 checked += 1
         self.assertEqual(checked, 512)
+        # t[1][0] is the low 12 bits of the first pair after t[0].
+        # Change only its low bit, independently of both production codecs.
+        self.assertEqual(wire[424:427], bytes.fromhex("00 dd cf"))
+        rejected = wire[:424] + b"\x01" + wire[425:]
+        rejected_digest = hashlib.sha256(rejected).hexdigest()
+        self.assertEqual(rejected_digest, "1fe7bb9e4868de53540ade847d51a4acd72b43a2e9e47454677557a627151a5e")
+        decoded = []
+        for i in range(40, len(rejected), 3):
+            lo, mid, hi = rejected[i:i + 3]
+            decoded.extend((lo | ((mid & 15) << 8), (mid >> 4) | (hi << 4)))
+        self.assertEqual(tuple(decoded), expected[0] + (3329,) + expected[1][1:])
+        with self.assertRaises(self.module.InputValidationError) as error:
+            self.module.SpiralKEM().deserialize_public_key_compact(rejected)
+        status = parse(rejected, len(rejected), Byte32(), (Poly * 2)())
+        self.assertEqual(status, 1)  # SP_INPUT
+
         print(json.dumps({
             "fixture": "SKW1-P6", "sha256": digest, "bytes": len(wire),
+            "rejected": {"sha256": rejected_digest, "t1_0": decoded[256],
+                         "python": type(error.exception).__name__, "c": status},
             "seed_bytes_matched": len(seed), "positions_matched": checked,
             "boundary": {
                 name: [t[0][254], t[0][255], t[1][0], t[1][1]]

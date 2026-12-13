@@ -1,0 +1,200 @@
+{
+  "main": "066c13861f2433a1781294da4dfa2cba7300a100",
+  "ci": {
+    "py": {
+      "sources": 16,
+      "elapsed_seconds": 1.7851783749999868,
+      "commands": 5,
+      "frame": {
+        "executed": 2000,
+        "init": 43,
+        "engine_exit": 0,
+        "done_seconds": 0,
+        "requested": 2000,
+        "saved": 58,
+        "replayed": null,
+        "engine_mutations": null
+      },
+      "hello": {
+        "executed": 2000,
+        "init": 12,
+        "engine_exit": 0,
+        "done_seconds": 0,
+        "requested": 2000,
+        "saved": 31,
+        "replayed": null,
+        "engine_mutations": null
+      },
+      "kem_pk": {
+        "executed": 2000,
+        "init": 10,
+        "engine_exit": 0,
+        "done_seconds": 0,
+        "requested": 2000,
+        "saved": 27,
+        "replayed": null,
+        "engine_mutations": null
+      },
+      "kem_ct": {
+        "executed": 2000,
+        "init": 10,
+        "engine_exit": 0,
+        "done_seconds": 0,
+        "requested": 2000,
+        "saved": 25,
+        "replayed": null,
+        "engine_mutations": null
+      },
+      "records": {
+        "executed": 2000,
+        "init": 29,
+        "engine_exit": 0,
+        "done_seconds": 0,
+        "requested": 2000,
+        "saved": 90,
+        "replayed": null,
+        "engine_mutations": null
+      }
+    },
+    "c": {
+      "sources": 8,
+      "elapsed_seconds": 16.556913727999998,
+      "commands": 10,
+      "ct": {
+        "executed": 2000,
+        "init": 53,
+        "engine_exit": 0,
+        "done_seconds": 5,
+        "requested": 2000,
+        "saved": 52,
+        "replayed": 52,
+        "engine_mutations": null,
+        "batches": 2,
+        "canonical": 25,
+        "malformed": 27
+      }
+    },
+    "parse": {
+      "sources": 191,
+      "elapsed_seconds": 77.65345741300001,
+      "commands": 15,
+      "frame": {
+        "executed": 2000,
+        "init": 42,
+        "engine_exit": 0,
+        "done_seconds": 0,
+        "requested": 2000,
+        "saved": 87,
+        "replayed": 87,
+        "engine_mutations": null,
+        "batches": 3,
+        "accepted": 13,
+        "rejected": 74
+      },
+      "hello": {
+        "executed": 2000,
+        "init": 54,
+        "engine_exit": 0,
+        "done_seconds": 0,
+        "requested": 2000,
+        "saved": 72,
+        "replayed": 72,
+        "engine_mutations": null,
+        "batches": 3,
+        "accepted": 8,
+        "rejected": 64
+      }
+    },
+    "life": {
+      "sources": 208,
+      "elapsed_seconds": 72.17425092699997,
+      "commands": 13,
+      "cases": {
+        "loop_methods": 8,
+        "loop_subcases": 27,
+        "authenticated_rust_tls": 6,
+        "independent_peer_tls": 6
+      }
+    },
+    "rec": {
+      "sources": 191,
+      "elapsed_seconds": 96.50048378999998,
+      "commands": 28,
+      "record": {
+        "executed": 2000,
+        "init": 578,
+        "engine_exit": 0,
+        "done_seconds": 1,
+        "requested": 2000,
+        "saved": 641,
+        "replayed": 641,
+        "engine_mutations": null,
+        "batches": 21,
+        "accepted": 97,
+        "rejected": 544,
+        "steps": 2925,
+        "ops": {
+          "data": 1070,
+          "deliver": 727,
+          "close": 352,
+          "craft": 573,
+          "mutate": 147,
+          "raw": 56
+        }
+      },
+      "engine_elapsed_seconds": 1.3670344330000148
+    },
+    "func": {
+      "receipt_checks": 32
+    }
+  },
+  "receipt": {
+    "schema": 1,
+    "workflow": "rust-records",
+    "outcome": "success",
+    "commit": "066c13861f2433a1781294da4dfa2cba7300a100",
+    "evidence_sha256": {
+      "result.json": "1eeb83270b33bc4687fccfb08d0d05cd59bba961cf4693959f92cb8a9cec237f",
+      "record/engine.log": "91f16be8b2dd39e32ebeb7726f18dd368cf325a82f3ba572746f9ad3e45b2f94"
+    },
+    "engine_exit": 0,
+    "run_budget": {
+      "requested": 2000,
+      "observed": 2000,
+      "excess": 0,
+      "status": "within_request"
+    },
+    "differential_status": "passed",
+    "classification": "passed"
+  },
+  "local_replay": {
+    "completed": {
+      "frame": 58,
+      "hello": 31,
+      "kem_pk": 27,
+      "kem_ct": 25,
+      "records": 90
+    },
+    "records_commands": 607,
+    "opcodes": {
+      "5": 18,
+      "8": 8,
+      "12": 10,
+      "0": 372,
+      "1": 50,
+      "6": 47,
+      "10": 23,
+      "7": 5,
+      "2": 29,
+      "15": 20,
+      "9": 7,
+      "14": 6,
+      "13": 5,
+      "4": 3,
+      "11": 3,
+      "3": 1
+    },
+    "ledger_sha256": "3bb34d151c1a2050d0b69a91b1ff036fbf092369082cbe690342870a19ffaaaf",
+    "elapsed_seconds": 0.022210958995856345
+  }
+}
