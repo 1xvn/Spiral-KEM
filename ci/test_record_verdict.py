@@ -27,6 +27,8 @@ def fixture_campaign(case, out):
             text = {"-V": "cargo 1.101.0-nightly (fixture)", "test": "test result: ok. 1 passed;",
                     "build": "fixture build"}[cmd[1]]
         elif exe == "record_target":
+            if case == "timeout":
+                raise subprocess.TimeoutExpired(cmd, kwargs["timeout"])
             text = (FIXTURES / (case + ".log")).read_text()
         elif exe == "record_replay":
             text = "".join(json.dumps({"file": p, "result": record_inputs.expected(
@@ -39,10 +41,14 @@ def fixture_campaign(case, out):
     # The two replay rows exercise the gate, not the real Rust implementation.
     argv = ["campaign.py", "--suite", "records", "--label", "local", "--runs", "2000",
             "--seconds", "10", "--toolchain-dir", str(out.parent / "mock"), "--output", str(out)]
+    seeds = {"record": [b"", bytes([0, 0, 2, 0, 0, 0])]}
+    if case == "startup":
+        argv[argv.index("--runs") + 1] = "100"
+        seeds = record_inputs.seeds()
     with (patch.object(sys, "argv", argv), patch.object(subprocess, "run", process),
           patch.object(campaign, "source_names", return_value=["protocol_rust/fuzzing/campaign.py"]),
           patch.object(campaign.coverage_evidence, "verify", return_value={"status": "verified"}),
-          patch.object(record_inputs, "seeds", return_value={"record": [b"", bytes([0, 0, 2, 0, 0, 0])]})):
+          patch.object(record_inputs, "seeds", return_value=seeds)):
         return campaign.main()
 
 
@@ -102,6 +108,28 @@ class RecordVerdict(unittest.TestCase):
                     # An incorrectly supplied success cannot override the observed excess.
                     rc, retry = check_receipt(folder / "rust-records", folder / "retry", "success")
                     self.assertEqual((rc, retry["outcome"]), (1, "failure"))
+
+    def test_record_engine_limits(self):
+        for case in ("startup", "timeout"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / "rust-records"
+                cmd = [sys.executable, "-B", "-S", __file__, "--fixture", case, root]
+                result = subprocess.run(cmd, capture_output=True, timeout=30)
+                self.assertEqual(result.returncode, 1)
+                report = json.loads((root / "result.json").read_bytes())
+                self.assertEqual(report["status"], "failed")
+                engines = [c for c in report["commands"] if c["name"] == "record/engine"]
+                if case == "startup":
+                    self.assertIn("budget too small", report["error"])
+                    self.assertEqual(engines, [])
+                else:
+                    self.assertIn("TimeoutExpired", report["error"])
+                    [engine] = engines
+                    self.assertEqual(engine["timeout_seconds"], 10)
+                    for flag in ("-reload=0", "-runs=2000", "-max_total_time=10"):
+                        self.assertIn(flag, engine["argv"])
+                    rc, receipt = check_receipt(root, Path(tmp) / "public", "success")
+                    self.assertEqual((rc, receipt["outcome"]), (1, "failure"))
 
     def test_job_failure_and_stale_output(self):
         with tempfile.TemporaryDirectory() as tmp:

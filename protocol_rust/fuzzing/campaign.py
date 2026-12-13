@@ -53,8 +53,7 @@ def parse_feedback(log):
 
 
 def run_budget(requested, metrics):
-    # The stop check is outside the corpus reload loop. Report compliance
-    # separately from successful execution and differential replay.
+    # Check observed callbacks independently of engine exit and replay.
     actual = metrics['executed']
     return {'requested': requested, 'observed': actual, 'excess': max(0, actual - requested),
             'status': 'exceeded' if actual > requested else 'within_request'}
@@ -313,12 +312,30 @@ def main():
             command = [str(binaries[name+'_target']),str(corpus),'-runs='+str(args.runs),
                 '-max_total_time='+str(args.seconds),'-seed=20261107','-max_len='+str(references.MAX_LEN[name]),
                 '-timeout=5','-rss_limit_mb=1536','-print_final_stats=1','-artifact_prefix='+str(artifacts)+'/']
-            report['commands'].append({'name':name+'/engine','argv':command,'timeout_seconds':args.seconds+60})
+            engine_timeout = args.seconds + 60
+            if args.suite == 'records':
+                # One writer. Reload runs a batch before the next -runs check.
+                command.append('-reload=0')
+                engine_timeout = args.seconds
+                # Startup ignores -runs. Count empty once and reserve at most
+                # one additional leak check per nonempty seed, then one search.
+                nonempty = sum(p.stat().st_size > 0 for p in corpus.iterdir())
+                if args.runs <= 1 + 2 * max(1, nonempty):
+                    raise RuntimeError('record budget too small for initialization and search')
+            report['commands'].append({'name':name+'/engine','argv':command,'timeout_seconds':engine_timeout})
             print('Starting',name,'with requested runs',args.runs,'and time budget',args.seconds,'seconds',flush=True)
             with (work/'engine.log').open('wb') as output:
-                done = subprocess.run(command,cwd=ROOT,env=env,stdout=output,stderr=subprocess.STDOUT,timeout=args.seconds+60)
+                engine_start = time.monotonic()
+                try:
+                    done = subprocess.run(command,cwd=ROOT,env=env,stdout=output,stderr=subprocess.STDOUT,
+                                          timeout=engine_timeout)
+                finally:
+                    if args.suite == 'records':
+                        entry['engine_elapsed_seconds'] = time.monotonic() - engine_start
             text = (work/'engine.log').read_text(errors='replace'); metrics = parse_feedback(text)
             entry.update(engine_exit=done.returncode,feedback=metrics)
+            if args.suite == 'records' and entry['engine_elapsed_seconds'] > engine_timeout:
+                raise RuntimeError('record engine exceeded the time budget')
             if not search_completed(done.returncode,text,metrics):
                 raise RuntimeError(name+' engine failed or had incomplete/inconsistent search feedback')
             entry['run_budget'] = run_budget(args.runs, metrics)

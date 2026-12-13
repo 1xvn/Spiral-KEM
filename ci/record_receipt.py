@@ -49,6 +49,13 @@ def review(root, requested, receipt):
     receipt["differential_status"] = "passed"
     if budget["status"] == "exceeded":
         return "budget_exceeded"
+    seconds = report["seconds_per_target"]
+    elapsed = entry["engine_elapsed_seconds"]
+    require(type(seconds) is int and 1 <= seconds <= 3600 and engine["timeout_seconds"] == seconds
+            and type(elapsed) in (int, float) and 0 < elapsed <= seconds
+            and [a for a in engine["argv"] if a.startswith("-max_total_time=")] == [f"-max_total_time={seconds}"]
+            and [a for a in engine["argv"] if a.startswith("-reload=")] == ["-reload=0"],
+            "unverified record engine limits")
     require(report["status"] == entry["status"] == "passed", "campaign failed")
     return "passed"
 
