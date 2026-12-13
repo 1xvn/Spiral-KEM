@@ -104,7 +104,9 @@ Check the following in `result.json` in each results directory.
 - `feedback.executed` includes initialization and must exceed `feedback.initialization_executed`.
   Compare it with `requested_runs_per_target`. The current runner reports `run_budget.status`
   (`within_request` or `exceeded`) and `run_budget.excess` separately from functional completion.
-  Older bundles may lack this field. A strict count budget fails if actual callbacks exceed the request.
+  Older bundles may lack this field. The records runner now finishes replay and exits 1 on excess,
+  preserving the engine exit and differential result. Missing or contradictory counts fail before replay.
+  CI also verifies a separate public `receipt.json` for the records job, including on failure.
 - `differential.status` must be `passed`, and `checked_files` must equal `expected_files`.
   `mismatches` and failure input `artifacts` must be empty.
 

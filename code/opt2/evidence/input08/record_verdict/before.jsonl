@@ -1,0 +1,4 @@
+{"case": "within", "commit": "d09d663cedd0d484187f21b31ef0c02551d8d847", "engine_exit": 0, "budget": {"requested": 2000, "observed": 2000, "excess": 0, "status": "within_request"}, "replay": "passed", "status": "passed", "campaign_exit": 0}
+{"case": "over", "commit": "d09d663cedd0d484187f21b31ef0c02551d8d847", "engine_exit": 0, "budget": {"requested": 2000, "observed": 2140, "excess": 140, "status": "exceeded"}, "replay": "passed", "status": "passed", "campaign_exit": 0}
+{"case": "missing", "commit": "d09d663cedd0d484187f21b31ef0c02551d8d847", "engine_exit": 0, "budget": null, "replay": "incomplete", "status": "failed", "campaign_exit": 1}
+{"case": "conflict", "commit": "d09d663cedd0d484187f21b31ef0c02551d8d847", "engine_exit": 0, "budget": null, "replay": "incomplete", "status": "failed", "campaign_exit": 1}
