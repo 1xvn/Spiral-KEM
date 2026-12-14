@@ -14,7 +14,40 @@ The stall witness requires a new underlying socket write Pending and unchanged w
 
 Budget: 120 seconds per case after SSH setup, with a 115-second remote watchdog and five seconds of kill grace. A watchdog exit fails. The local three-case run took about 70 seconds of case time. Build and SSH setup add time. Local event order and controller monotonic gaps establish functional progress. These observations do not calibrate WSL clocks or measure service capacity.
 
-## Local results already collected
+## Cross-host results for 0950ecb
+
+On 2026-12-14, a WSL2 x86-64 controller and an OCI AArch64 server completed one run of each case at [0950ecb629a9da413b40e06450a16a626f4ead3c](https://github.com/1xvn/Spiral-KEM/commit/0950ecb629a9da413b40e06450a16a626f4ead3c). The [offline verifier](validation/verify_isolation.py) replayed all three cases with exit code 0. All 46 files matched the SHA-256 inventory. Both endpoints reported clean source trees matching the 188 selected files in the pinned checkout.
+
+| Case | Echoes per healthy lane during stall / total | Largest healthy gap | Target outcome | Replacement |
+| --- | ---: | ---: | --- | --- |
+| Hold | 17 / 28 | 633.580 ms | 5.136 s to the overlap fence, then 1,021 bulk records and authenticated CLOSE | 1 verified echo |
+| Release | 11 / 21 | 516.041 ms | 1,021 bulk records and authenticated CLOSE | 1 verified echo |
+| Timeout | 202 / 207 | 560.431 ms | Server Deadline at 59.789 s on its own timer, target client exit 1 | 1 verified echo |
+
+For each of lanes 1–3, the stall count includes a sequence only if the controller logged the request, the server echo and the client's verification after stall confirmation and before gate resume or the server timeout event. All three lanes had equal counts in each case. Gaps use the WSL controller's monotonic clock.
+
+In each case, the server reported 3 active sessions, 0 pending and 0 live native keys before the replacement took slot four. All four healthy and replacement sessions closed with authentication. The server released admission, closed its signing identity and drained 10 jobs with zero rejections and zero live keys. The gate reaped the server and observed no remaining listener. The server, gate and clients exited 0 except for the expected Timeout target. Its deadline and cleanup events satisfied the [replay contract](validation/isolation_contract.py).
+
+### Evidence and limits
+
+| Item | SHA-256 |
+| --- | --- |
+| Private run archive | `06d708566603c6375f414ad9767b5e533ba017a9a91b3c0aa9dc31045dff23ea` |
+| Selected source files | `477e7ee0662fdda359a2927431e75b50fd52651ec7e490c8a809ab4ff3b9a920` |
+| WSL client ELF, reported before and after | `468745830ddeadabc662c27ebf3d3368c61c7eec546c3e0651dc721384172c21` |
+| OCI server ELF, reported at preparation and after each case | `471129e4f811889ca0abc0224943e294870fbe8109984223f8b8b8c158c35272` |
+| Archived server preparation file, public/provenance.json | `57c38dd9d019621f681421b0199dce127e38f5eb08e89597567d711047e5aa5f` |
+
+The operator's OCI backup listing matched both the archived preparation file digest and the server ELF digest it records. A separate OCI report described a later preparation with different binary, CA, pin and provenance hashes. We excluded that report. The WSL build reported Rust/Cargo 1.99.1 and GCC 13.3.0. The exact OCI compiler versions and leaf certificate fingerprint for this run remain unverified. The archive contains the public test CA and an unrevoked pin for `spiral-lab.example` and `spiral-research`. We compared recorded digests without access to the original executables.
+
+The raw archive and host reports remain private. Reviewers with the archive can check its digest above and replay it from the pinned checkout. For this result, also check `scope=run`, `requested=all`, both source revisions and the endpoint digests. The verifier also accepts local runs. The commands below the historical results allow a fresh run with new test identities.
+
+```bash
+sha256sum "$archive"
+python3 -B protocol_rust/validation/verify_isolation.py "$archive"
+```
+
+## Historical local results
 
 At clean source `e09e63111f91182a52efe26df48a15507dfcb655`, one Linux x86-64 host ran both endpoints without SSH. Each row has one server and five distinct lifetime sessions.
 
@@ -24,7 +57,7 @@ At clean source `e09e63111f91182a52efe26df48a15507dfcb655`, one Linux x86-64 hos
 | Release | 17 | 236 ms | 170/1,021 bulk done, write Pending | All bulk verified and target closed |
 | Timeout | 271 | 304 ms | 170/1,021 bulk done, write Pending | Server Deadline at 59.791 s after witness, close reason 1 |
 
-The three stall witnesses each recorded 2,865,457 written bytes with the TCP Pending poll counter rising from 0 to 2. Every replacement verified one echo. All three runs passed reclamation and final shutdown checks. The operator pin adds offline replay, tighter evidence checks and the cross-host architecture check. The Rust runtime and original evidence remain traceable to their execution commit. The stricter verifier accepted all three original runs and a fresh release on the operator pin. OCI/WSL collection for this experiment is pending.
+The three stall witnesses each recorded 2,865,457 written bytes with the TCP Pending poll counter rising from 0 to 2. Every replacement verified one echo. All three runs passed reclamation and final shutdown checks. The operator pin adds offline replay, tighter evidence checks and the cross-host architecture check. The Rust runtime and original evidence remain traceable to their execution commit. The stricter verifier accepted all three original runs and a fresh release on the operator pin.
 
 [Local raw archive](evidence/session_isolation_20261118/local-linux.tar.gz) · [Operator-pin release archive](evidence/session_isolation_20261118/operator-pin-release.tar.gz) · [Regression and build logs](evidence/session_isolation_20261118/)
 
@@ -35,10 +68,10 @@ In **OCI SSH Ubuntu** and **WSL Ubuntu**, run this block once on each machine. I
 ```bash
 (
   set -eu
-  pin=786bf0a1a69a18b20c17fdaa687605b2b8b12180
+  pin=0950ecb629a9da413b40e06450a16a626f4ead3c
   repo="$HOME/Spiral-load-hours"
   dest="$HOME/Spiral-isolation"
-  git -C "$repo" fetch origin refs/heads/spiral-session-isolation-20261118
+  git -C "$repo" fetch origin refs/heads/main
   if [ ! -e "$dest" ]; then git -C "$repo" worktree add --detach "$dest" "$pin"; fi
   cd "$dest"
   test "$(git rev-parse HEAD)" = "$pin"
