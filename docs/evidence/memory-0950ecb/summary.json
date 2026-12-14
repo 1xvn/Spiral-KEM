@@ -1,0 +1,116 @@
+{
+  "source": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "scope": "Local Debian 13 x86_64, strict memory checks failed",
+  "binary_sha256": {
+    "spiral-lab": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+    "tls_control": "e7c8fb3577c7e92f998b3d616ed4f9d45cfc1b30b29a17066dc091f741b040c0",
+    "spiral_protocol-5670b8affef10daf": "95cdb265ddb1d07430951725c283880f3f9e30f381f05eb5b33d680a2eda508a",
+    "spiral_protocol-09a522a684551b4c": "53e99d643e1609dbc0a1c4eb08ca97fc21fdd4a7388511455225cd74c9d8e3ab",
+    "check_memcheck": "8a6f45fdba403708cdc39840dd82f807383a378ec87ceabbf83565582873209e",
+    "check_sanitize": "7a1728d81a6c3156cb2db83f61dedc5a091959a7621f97965c8665cc8614a86c",
+    "libspiral_native.so": "b54bb0cf99aa372319a46188d0d7e9bdebac19e9948fd8876c918a7a8ed94f93",
+    "libspiral_testing.so": "135c4668f444bf6042087adc73a954a049450a280c1f86b421a90595e2805a0e"
+  },
+  "strict_control_receipt": {
+    "schema": 1,
+    "workflow": "memory",
+    "commit": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+    "outcome": "failure",
+    "evidence_sha256": {
+      "memory/result.json": "2c960689014ac86f1e760560ffe82d4a3811ed3e35535a9107faf86647c62313",
+      "memory-review.json": "0bc5b581e16d3fa64f959fe4fd0b18e31de30862567dc8c13459d00f514a4ab7"
+    },
+    "classification": "diagnostic_warning"
+  },
+  "loopback": [
+    {
+      "case": "success",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "errors": 4,
+      "contexts": 2,
+      "exit": 99,
+      "log_sha256": "89b778dd241a38a035c52b41f59e9f20cebcbd050f84f51510ba73df0433c0c0"
+    },
+    {
+      "case": "finished-failure",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "errors": 1,
+      "contexts": 1,
+      "exit": 99,
+      "log_sha256": "78fc9cd7f4592db221644efd8552451706cccff113eeb9baf56d8aa3dfa8f961"
+    },
+    {
+      "case": "tls-only-default",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "errors": 4,
+      "contexts": 3,
+      "exit": 99,
+      "log_sha256": "d8e0d55a61b735227a25b38245bbf4a275fad57d9871fbcf2e1dcdd835e7d660"
+    },
+    {
+      "case": "tls-only-aes128",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "errors": 4,
+      "contexts": 3,
+      "exit": 99,
+      "log_sha256": "09398bcef160b910aef3137e0270cbf56da24758045548bb6f38f40638ef8232"
+    },
+    {
+      "case": "tls-only-aes256",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "errors": 3,
+      "contexts": 2,
+      "exit": 99,
+      "log_sha256": "433a2a2ce67be75431aa07dc3de946b5ef6d251c87ed0287712a82e719e3b344"
+    },
+    {
+      "case": "tls-only-chacha",
+      "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+      "errors": 0,
+      "contexts": 0,
+      "exit": 0,
+      "log_sha256": "2a29659d0216ecb161fb34d0c61cdc8f7aa78d8ed52fb9127ce0e96a8994b133"
+    }
+  ],
+  "exits": {
+    "build": 0,
+    "rust-build": 0,
+    "controls": 0,
+    "gate": 1,
+    "receipt": 0,
+    "ownership": 0,
+    "loopback": 1,
+    "sanitize": 0,
+    "native": 0,
+    "native-mem-build": 0,
+    "native-mem": 0,
+    "rust-cleanup": 0,
+    "wipe-mem": 99,
+    "asan-build": 0,
+    "asan-cleanup": 0,
+    "old-read": 1,
+    "ci-tests": 0,
+    "libtest_memory-tests": 0,
+    "thread_ownership-tests": 0,
+    "read-ci": 0,
+    "binary-check": 0
+  },
+  "evidence_sha256": {
+    "environment.txt": "1179a3ed580bbdef7e4aea24c3ec7006edc3ea12c59ff05d1e61df53d92e4b37",
+    "build-facts.txt": "87dbbef5f8b695b4ac9826c43693246a1e2de87607e06c982ca1505056891560",
+    "thread-ownership/result.json": "5be981d1587efd67cfd08a49de5f6bdf407fbca0e7cd9817665308f4524be8e0",
+    "loopback/result.json": "e33e1cc0736149de3d26303ccb3ac8a1a3a1d608da86c32c1116e8fc77ca6ca8",
+    "native-mem.log": "fe46313ae0fc13c92454500d759a6f0e6e6701150b4a3c1b13ff578b8b5fd641",
+    "native.out": "f3d57e9cf7b91c415cf51008106d3a85e365f6974861bb44edf8f1a21a18cabe",
+    "native.err": "e17c0b8663a9cc8db6b31fafac7d051e70c944c373ac596daccc9ac935973d75",
+    "sanitize.out": "1b348abd3412082f093764c8b1f55e8a7242c2dbaa5599901452e6ef2da06c3c",
+    "sanitize.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rust-cleanup.out": "b26487218ea0bd2ec6861df0da537ea1a6610cfe6827632c3e1808f349ff9677",
+    "rust-cleanup.err": "5e791b7939c8d391695da3e60189f35c72460f6dfb38249ea0e012401b9ae2e6",
+    "asan-cleanup.out": "18aa1d55800ab89c9fe4c335c12dd4b94486b2563367ae0b4a17298d28df8c62",
+    "asan-cleanup.err": "c712c7632679ac6b625b0ed5018c51ef85e6697b6d5e705d45d50d7ff9ebca5b",
+    "wipe-mem.log": "5458dbfb4d9914e45e537df95ba967fc14d235ce128bce69e08edb35df64515c",
+    "wipe-mem.out": "08b4878b2aff246ad35bcb7da79a268176953d8162216d5e40a96a67bb9e23ab",
+    "read-ci.out": "1bab048683ab34b8d1d4bbd10731a356d658dae46cc6782f19d1622c7c5ab525"
+  }
+}
