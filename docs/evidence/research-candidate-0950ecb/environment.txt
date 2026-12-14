@@ -1,0 +1,3 @@
+Linux x86_64
+Python 3.12.14
+0950ecb629a9da413b40e06450a16a626f4ead3c

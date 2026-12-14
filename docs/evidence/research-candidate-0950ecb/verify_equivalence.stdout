@@ -1,0 +1,7 @@
+Baseline/optimized regressions and equivalence validation passed.
+{
+  "exhaustive_byte_pairs": 65536,
+  "seed_label_profile_cases": 864,
+  "end_to_end_cases": 24,
+  "tampered_ciphertext_cases": 144
+}

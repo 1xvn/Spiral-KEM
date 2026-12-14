@@ -1,0 +1,53 @@
+{
+  "profile": "quotient-m6-shake256-v1",
+  "key_seed_ascii": "Spiral-KEM/public-vector/quotient-v1/key/0",
+  "class_seed_ascii": "Spiral-KEM/public-vector/quotient-v1/class/0",
+  "class_bytes": 768,
+  "ciphertext_bytes": 15744,
+  "public_key_row_major_sha256": "3abeae3e5c566b7e0fd347f826661c6f5f2d96fbf288408991dd10ef74a95116",
+  "class_sha256": "bb88ea40b23bf9d3778d78da4bd2eff263bf47b270c7cd5f2c60796786ec69de",
+  "fallback_class_sha256": "8366fd25014c9d42126aa13f9b76dcc1917db8fbfacd92303bf8222c691f8c1f",
+  "F_input_sha256": "b3d75f96f023dee13d6e1752d6dc1cf594fcab9e2d99ec79ad16ab827adb8d7f",
+  "signed_error_bytes_sha256": "c38a079313c69c99230fd39aec67219debbee5ea621315bf79ab564e29d604eb",
+  "F_bytes_consumed": 9737,
+  "F_tail_rejections": 137,
+  "sampler": {
+    "cbd1_byte_preimages_per_slot": [
+      64,
+      128,
+      64
+    ],
+    "nine_way_byte_preimages_per_value": 28,
+    "rejected_byte_values": 4,
+    "cursor_control_next_byte": 99
+  },
+  "decaps": {
+    "normal": {
+      "F_calls": 1,
+      "H_calls": 1,
+      "wire_sha256": "fc68241409a634b1c99eeebf569629522efe9a94b0f1f8eefa6ec49ee1d04342",
+      "H_input_sha256": "20f160ed520ae812181eb09f35dc1f800689d9337266d9c45b6c6121592da80d",
+      "key_hex": "8972d426301b85fb838f9a68a58d32f031d75e44662fb7d5a50473da009ca2e8"
+    },
+    "base_reject": {
+      "F_calls": 0,
+      "H_calls": 1,
+      "wire_sha256": "8873ab09bc7faabdc7d2d493a56821d2a6a7dae01a893864287622f4dc9cbb42",
+      "H_input_sha256": "a8bae3016a79f1162bb739cfa266f02e082293edc0157f8ace5f975b8963b330",
+      "key_hex": "64f5a86b00fc1edfd063cd031400e3c5342c01aad992c5365c87bdcb34c6f0ee"
+    },
+    "reencryption_mismatch": {
+      "F_calls": 1,
+      "H_calls": 1,
+      "wire_sha256": "db4dfbbbe48e6b2478bc788e8275aa9298c064c01fb246104c08c4e2ef413528",
+      "H_input_sha256": "fe49dfbf0bf7331bfdaf0067156e3fd7619c1c826099bd9682fffd8e89900fcd",
+      "key_hex": "80c20199bab46499eff1c34b2c6d60589dbc893c2c0ffe765672f20cde7fe437"
+    }
+  },
+  "format_rejections_before_base_decoder_and_XOF": [
+    "short",
+    "trailing",
+    "coefficient_q",
+    "coefficient_4095"
+  ]
+}

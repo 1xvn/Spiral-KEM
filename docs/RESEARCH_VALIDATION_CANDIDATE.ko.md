@@ -1,0 +1,54 @@
+# Spiral-KEM 연구 검증 후보
+
+**후보 SHA** `0950ecb629a9da413b40e06450a16a626f4ead3c` · **기준일** 2026-12-14 JST. 이 커밋은 PR #62 병합 직후의 main이며 공개 fixture와 임시 자격 증명을 쓰는 연구 검증 대상으로 고정한다. `2605059a9545741d0f1764966408c30dfa3a1048`의 기존 릴리스 초안과 배포 판단표는 당시 기록으로 보존한다. 운영 승인은 별도 판단이다. [후보 커밋][candidate] · [이전 연구 릴리스](RELEASE_NOTES.ko.md) · [이전 배포 판단표](DEPLOYMENT_DECISION.ko.md)
+
+## 프로필과 플랫폼
+
+| 범위 | 설정 |
+| --- | --- |
+| 기본 OPT2 | Python v0.3.1 OPT2 및 대응 C KEM. 환은 F₃₃₂₉[x]/(x²⁵⁶+1), n=256, k=2, q=3329, η=1(CBD₁), 메시지와 공유키 각각 32바이트. 무손실 SKW1 프로필 6의 공개키는 808바이트, 암호문은 1,160바이트다. Rust 및 Python 연구 채널의 기준 스위트는 `0xF001`이고 TLS 암호군은 별도로 협상한다. [기본값](../code/opt2/spiral_kem_toy_v031_opt2.py#L81) · [SKW1](../code/opt2/COMPACT_WIRE_SPEC.md) · [채널 명세](../protocol_v01/SPEC_v0.1.md#L54) |
+| DGH-RRT | 독립 Python 연구 프로필 `quotient-m6-shake256-v1`. 같은 n·q, 가젯 블록 3개와 길이 12, m₀=6. 공개 몫 관측은 41개 다항식, 정규 클래스는 768바이트, 정규 암호문은 15,744바이트, 공유키는 32바이트다. 참조 기본값은 무계 SHAKE256 표본화 및 복호 반경 416이다. 유계 접두어 10,028바이트와 반경 475는 별도 연구 결과다. 네트워크 연결 없이 실행한다. m₀=4의 DGR1 프로필 1은 별도 산술 비교 실험이다. [참조 명세](../code/dgh_rrt/QUOTIENT_SHAKE256.ko.md) · [유계 표본화](../code/dgh_rrt/QUOTIENT_BOUNDED_XOF.ko.md) · [반경 실험](../code/dgh_rrt/QUOTIENT_DECODER_RADIUS.ko.md) · [DGR1](../code/dgh_rrt/README.ko.md) |
+| 주 검증 플랫폼 | Linux x86-64. 공개 Python fixture는 Python 3.12.14에서 재현했고, GitHub Actions의 기능·퍼징 검사는 Ubuntu 24.04 x86-64에서 성공했다. Rust 기능 빌드는 잠긴 1.99.1을 사용하고 Rust 커버리지 시험은 격리된 nightly-2026-11-07을 사용한다. [도구체인](../rust-toolchain.toml) · [레코드 워크플로](../.github/workflows/rust-record-fuzz.yml) |
+| 교차 환경 검증 대상 | Ubuntu 24.04 OCI AArch64 서버 및 Ubuntu 24.04 WSL2 x86-64 클라이언트. 로컬 파이썬과 호스팅 CI 증거는 아래 적용 범위에 한정한다. 네이티브 Windows Rust–C/TLS는 지원 판정 범위 밖이다. [교차 호스트 절차](../protocol_rust/CROSS_HOST.md) |
+
+## 증거와 후보 적용 범위
+
+| 범위 | 실제 실행 소스와 원본 | 후보 적용 여부 | 후보 변경 시 확인할 항목 및 남은 범위 |
+| --- | --- | --- | --- |
+| 기능 CI | `0950ecb629a9da413b40e06450a16a626f4ead3c`의 main push 6/6 성공. 기능 영수증 32개 검사. [기능][func] · [영수증][funcartifact] · [Python][py] · [C][c] · [Rust 파서][parser] · [Rust 레코드][records] · [채널 수명주기][life] | **직접 적용.** 후보 Linux CI에서 실행한 범위다. | 새 SHA에서 동일 작업과 공개 영수증을 확인한다. |
+| 기본 OPT2 및 DGH-RRT 공개 벡터 | `0950ecb629a9da413b40e06450a16a626f4ead3c`. 동등성 65,536바이트 쌍 및 종단 간 24건, 별도 SKW1 교환 24건과 비정규 compact 입력 828건. DGH-RRT 공개 벡터의 JSON은 보존 원본과 바이트 일치. 세 명령 모두 종료 0. [실행 로그와 SHA-256](evidence/research-candidate-0950ecb/SHA256SUMS) · [DGH-RRT 원본](../code/dgh_rrt/evidence/quotient_shake256/check.json) | **직접 적용.** Linux x86-64 공개 시험의 기능 범위다. | 구현·인코딩·의존성 변경 시 문서 아래 명령과 고정 벡터를 재확인한다. |
+| 입력 검증과 실행 예산 | #56 `a388836764b0cbb2e8f0b7f723a362ecc988e669`의 암호문 `u[1][255]` 768개 비교, #60 `a9b4d60097beb45e75eabed64d0d96347581d293`의 공개키 `t[1][0]` 512개 비교. 각 경계에서 3328 수용·3329 거부. #56 C에서 출력 영 초기화·키 정리·재사용 거부. #59는 예산 초과를 CI 실패 및 영수증에 전달했다. #62 `40443a2938f95c36ab8b369626556f2c6626f56c`의 단일 계측은 2,000콜백, 변이 시도 2,972, 실시간 명령 5,720, 재생 166명령이다. [#56 원본](../code/opt2/evidence/skw1-u1/verification.json) · [#60 원본](../code/opt2/evidence/input08/main59/native-kem.jsonl) · [#59 실패 영수증][budget] · [#62 원본](../protocol_rust/fuzzing/evidence/record-live/result.json) | **후보 CI 직접 확인 및 이전 실행 근거.** 후보의 기능 CI가 두 필수 회귀를 포함한다. 일반 Rust 레코드 CI는 2,000콜백(초기화 578), 저장분 641/641 재생 및 2,987 재생 명령. 변이 전체 시도 수와 실시간 명령 수는 #62의 계측 실행에서만 확인했다. [시험 목록](../ci/test_inventory.json#L144) · [후보 Rust 원본][recordartifact] · [영수증][recordreceipt] | 파서·실행기 변경 시 두 경계, 고정 실패 로그 및 범위별 재생을 재확인한다. 일반 CI의 실시간 누계와 Python 최종 corpus 재생 건수는 미확인이다. |
+| 교차 호스트 TLS·세션 격리 | `786bf0a1a69a18b20c17fdaa687605b2b8b12180`에 보존된 원본은 `scope=local`이며 실제 소스 `e09e63111f91182a52efe26df48a15507dfcb655`에서 Hold·Release·Timeout 3/3을 확인했다. 과거에 보고된 x86-64↔AArch64 교차 실행은 별도 원본을 확보하지 못해 실행 SHA와 결과를 확인할 수 없다. [과거 기록](RELEASE_NOTES.ko.md#확인한-결과와-남은-판정) · [단일 호스트 원본](../protocol_rust/evidence/session_isolation_20261118/local-linux.tar.gz) | **후보 미확인.** 후보 Actions는 Linux 한 호스트의 기능 및 수명주기 증거를 제공한다. | 양쪽 SHA와 ELF 해시를 남기고 OCI↔WSL에서 격리·교체·회수를 대조한다. |
+| 메모리 | `da98b8e8fef749260a465b6377dbbb4090e02464`의 최신 확인 워크플로는 엄격 게이트 실패이며 영수증은 `diagnostic_warning`이다. 이전 #6 `cbaf58de6d67178b1262156c7356f9cecb946956`도 실패했다. `9d8e8a7d3d422804a22cd3ef967bfc67900beea0`의 별도 48 B 대조 및 64 B 경고 기록은 각각의 환경에 한정한다. [최신 작업][mem] · [영수증][memartifact] · [#6][mem6] · [대조 자료](../protocol_rust/LIBTEST_MEMORY.md) | **후보 엄격 결과 미확인.** 64 B 출처와 Finished 2 근거 상태는 미확정이다. | 후보 release와 플랫폼별 엄격 진단, 종료 코드, 원본 및 사용·출처 스택을 확인한다. |
+| 상수 시간 | `9d8e8a7d3d422804a22cd3ef967bfc67900beea0`의 OCI·WSL release 표식 추적에서 Finished 비교 반환까지 새 분기·주소 진단 0, 이후 인증 결과 분기에서 각 1건. 별도 계측 시간과 release 추적은 각 빌드 범위에 귀속된다. [바이너리 해시 및 판독](../protocol_rust/RELEASE_TRACE.md) | **후보 미확인.** 정확한 release 구간의 시간 비교는 과거 기록에서도 미실행이다. | 후보 ELF에서 동일 공개 조건과 인증 결과로 분기·주소·시간을 재검증한다. |
+| 암호 근거 | 개별 OPT2 키의 `W≤830` 결정적 충분조건, 독립 CBD₁ 모델의 상계, `9312a32cda6495498ed68cc1d849baa1af9daf70`에 고정된 계획의 SHAKE 시드 2,995개 관측(보존 커밋 `47d43e4a73cfb32e923cad451cda7a5576f7340b`, 실행 HEAD 미기록, OPT2 소스 해시 일치)을 별도 유지한다. 그 관측에서 정상 교환은 0회였다. DGH-RRT 42행 가정 검토 `0746e962fd746b161bac9e67a958fb9cc30b0a8a`는 혼합 오차 조건 불일치를 기록했다. [OPT2 정확성](../code/opt2/DECRYPTION_FAILURE.md) · [표본 요약](../results/key_weight/summary.json) · [비용 모델](../code/opt2/LATTICE_COST_REVIEW.md) · [DGH-RRT 검산](../code/dgh_rrt/evidence/mlwe42_crt/check.json) | **조건부 참조.** 후보의 공개 벡터를 확인했다. 고정 SHAKE 실패율, 구체 난이도와 독립 보안 평가는 미확정이다. | 파라미터·표본화·환원 전제를 다시 연결하고 독립 검토를 확보한다. |
+| 부하·staging | OCI·WSL 30분 결과는 보존 재판독에 귀속된다. 재판독 문서에 정확한 실행 SHA가 없어 이번에는 미확인으로 남긴다. WSL 시계 근거는 부족하다. 별도 로컬 부하의 실행 기준 `d611077b2c08662b2cc2e63673bb5ea0081ce9be`와 일치 파일의 커밋 `04ce7d7a7deaea1ca8e6c215bd735fd83e88fd23`은 구분한다. 과거 staging은 `fd58d62fb2b4e9c6ae673a74b2f93365fd00b1ae`와 `e09e63111f91182a52efe26df48a15507dfcb655`로 보고됐다. [30분 판독](../ci/REVIEW_15.md#보존된-30분-자료) · [로컬 부하 원본](../protocol_rust/evidence/load_20261111/README.md) · [staging 보존 식별자](RELEASE_NOTES.ko.md#작업공간-보존-근거) | **후보 미확인.** 24시간 통과도 미확인이다. | 예정 토폴로지에서 유한 실행 예산, 시계·진전·교체·회수·장애 자료를 보존한다. |
+| 키 운영·복구 | 양쪽 플랫폼의 운영 `0b0db39d36b9a6f243486615ca2624a6b76ce02b`와 복구 `d4c46bc81012e095ab8c78ac6e362ce2b6a63798`. 과거 `d98cefe9eae26b02fc0d9297d7ca4a611e1c395b`의 release 리허설과 별도 로컬 발행 실패 영수증은 각각의 실행 소스에 귀속된다. [키 운영 원본](../protocol_rust/evidence/key_operations_platforms_20261109/README.md) · [복구 원본](../protocol_rust/evidence/key_recovery_20261110/README.md) · [발행 실패 영수증](../protocol_rust/evidence/recovery_publication_20261124/receipt.txt) | **과거 호스트 근거.** 후보 기능 CI는 예약된 기능 검사를 다룬다. 후보의 실제 플랫폼 복구 리허설은 미확인이다. | 승인 지문·세대·핀·권한, 부분 발행 격리, 승인된 이전 세대 복귀를 해당 호스트와 파일시스템에서 확인한다. |
+
+## 후보의 공개 fixture 재현
+
+```bash
+git checkout --detach 0950ecb629a9da413b40e06450a16a626f4ead3c
+python3 -B code/opt2/verify_equivalence.py
+python3 -B code/opt2/verify_opt2.py
+tmp=$(mktemp)
+python3 -B code/dgh_rrt/check_quotient_shake256.py > "$tmp"
+cmp "$tmp" code/dgh_rrt/evidence/quotient_shake256/check.json
+```
+
+출력과 환경, 종료 코드, 해시 목록을 함께 보존했다. [OPT2 동등성](evidence/research-candidate-0950ecb/verify_equivalence.stdout) · [SKW1](evidence/research-candidate-0950ecb/verify_opt2.stdout) · [DGH-RRT](evidence/research-candidate-0950ecb/check_quotient_shake256.stdout) · [환경](evidence/research-candidate-0950ecb/environment.txt) · [종료 코드](evidence/research-candidate-0950ecb/exit-codes.txt)
+
+[candidate]: https://github.com/1xvn/Spiral-KEM/commit/0950ecb629a9da413b40e06450a16a626f4ead3c
+[func]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044146/job/151293765088
+[funcartifact]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044146/artifacts/16704246598
+[py]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044209/job/151293765043
+[c]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044188/job/151293765013
+[parser]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044163/job/151293764998
+[records]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044277/job/151293765354
+[life]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044200/job/151293765166
+[recordartifact]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044277/artifacts/16704371559
+[recordreceipt]: https://github.com/1xvn/Spiral-KEM/actions/runs/49181044277/artifacts/16704092713
+[budget]: https://github.com/1xvn/Spiral-KEM/actions/runs/49052380034/artifacts/16649931823
+[mem]: https://github.com/1xvn/Spiral-KEM/actions/runs/47810631108/job/146599804956
+[memartifact]: https://github.com/1xvn/Spiral-KEM/actions/runs/47810631108/artifacts/16054374318
+[mem6]: https://github.com/1xvn/Spiral-KEM/actions/runs/45623074577
