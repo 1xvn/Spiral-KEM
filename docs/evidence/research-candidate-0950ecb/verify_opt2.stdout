@@ -1,0 +1,8 @@
+Baseline/opt1/opt2 regressions and lossless wire-format validation passed
+{
+  "compact_polynomial_cases": 1668,
+  "noncanonical_12bit_values": 1534,
+  "deterministic_exchanges": 24,
+  "tampered_ciphertexts": 144,
+  "malformed_compact_wires": 828
+}
