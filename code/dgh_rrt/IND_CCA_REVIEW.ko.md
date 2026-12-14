@@ -12,7 +12,7 @@ $\mathcal R=R\times\{0,1\}^{12n}\times\{-4,\ldots,4\}^{36n}$를 기초 암호화
 2. 캡슐화 시 균일 클래스 $\mu$를 뽑고 $E_1(pk,\mu)=\operatorname{Enc}_0(pk,\mu;F(\mu))$를 계산한다. 암호문 $C=E_1(pk,\mu)$와 32바이트 키 $H(\mu,C)$를 반환한다.
 3. 역캡슐화 시 $\hat\mu=\operatorname{Dec}_0(sk,C)$가 클래스이고 $E_1(pk,\hat\mu)=C$이면 $H(\hat\mu,C)$를 반환한다. 그 외에는 $H(z,C)$를 반환한다.
 
-도전자는 암호문 $C^\star$와 함께 실제 캡슐화 키 또는 독립 균일한 32바이트를 확률 $1/2$씩 제공한다. 상대는 $F,H$에 양자 질의, $C^\star$ 이외의 암호문에 고전 역캡슐화 질의를 할 수 있다. 이점은 Bindel 등의 정의에 따라 $|2\Pr[\mathrm{win}]-1|$이다. [Bindel et al., Def. 12](https://eprint.iacr.org/2019/590)
+도전자는 암호문 $C^\star$와 함께 실제 캡슐화 키 또는 독립 균일한 32바이트를 확률 $1/2$씩 제공한다. 상대는 $F,H$에 양자 질의, $C^\star$ 이외의 암호문에 고전 역캡슐화 질의를 할 수 있다. 이 문서의 이점은 $A_2=\lvert 2\Pr[\mathrm{win}]-1\rvert$이다. [Bindel 등의 정의 12](https://opencryptology.org/2019/590/versions/20200417T103614Z.pdf#page=21)는 $a=\lvert\Pr[\mathrm{win}]-1/2\rvert$를 쓴다. 아래 §4는 [정리 2 증명 p. 13의 중간식](https://opencryptology.org/2019/590/versions/20200417T103614Z.pdf#page=13)에서 상대가 출력 비트를 뒤집을 수도 있음을 이용해 절댓값을 취하고 양변을 두 배 한 $A_2=2a$ 척도를 쓴다.
 
 ## 2. 결정화 후 단사성
 
