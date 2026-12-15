@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "workflow": "functional",
+  "commit": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "outcome": "success",
+  "evidence_sha256": {
+    "functional/result.json": "3dd5fff94bbdc1828594115238bc59e1ad315d497128e527fc47cc7e9b94e994",
+    "functional/source-before.json": "fb6a2d6e8f0b16bf48ea2550e2bc716832e165fc058d709764c9d5dfa0b7e8ce",
+    "functional/source-after.json": "fb6a2d6e8f0b16bf48ea2550e2bc716832e165fc058d709764c9d5dfa0b7e8ce",
+    "functional/interop.json": "51791ff4d813a598cf6a99ace9aa958f7d4d51d2d698028eb3dff39979847131",
+    "functional/client-auth-lab.json": "0e2101fc962a4309fc2c1875177f0eba2c3c8b3381b5d034b6498267ead97459",
+    "functional/key-operations.json": "a5da87a97ee16490983a6024c56d97fc44172310c4b12971594d49a9b158eb90",
+    "functional/key-recovery.json": "45cfacfb70ca6ffb328b6fe9e6edaf01c6b1e796f54af0bf726c38b1fc2e6936",
+    "functional/scratch-cleanup/result.json": "b8b6b5a6a4e89a4a418f4b611422176f80c88ef22283d73c0f2a7182fe427ee5"
+  },
+  "checks": {
+    "python-protocol": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3fa24f9b932fc417404deffc5142043579252e8935ff309b48a4fca4362e337a"
+    },
+    "diagnostic-parser": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "20091de676debbda728c8b2464e2eac10eeee8d3af11330f471b875c59aa35e5"
+    },
+    "load-collector-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a8f986a75065bc5b27ddb6a8c4d61c9c72a496abdfd7c5e6688d12236e43ae67"
+    },
+    "short-operations-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ea2b95c3fc3d89a6225942190991793ab3a9fe53ae8a5a94c57bfe6b8f220962"
+    },
+    "clock-observation-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1ca402303216cc735eda8de655ae64009c86525458580f6e32fd70637512d03d"
+    },
+    "cross-host-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "959c231150b87664f334ea0fb94baec60f454d708d7de7f39593c4efa8ccda61"
+    },
+    "inflight-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ecb32b75dfdf569bdc7992be9ed72fbd320ba1f5b5119db47b6965c1ba097d17"
+    },
+    "backpressure-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "569d9c411eca289a6b480d8b2f6f971c7d013e1a61b01b3d1521298bc7f62758"
+    },
+    "backpressure-operator-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "63bfd92368dcbf732f6e5266ac1c58cc87e2c93b3e3789a5b4c9f361e793ee86"
+    },
+    "server-crash-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "dc2d8dabdea10c030077fdd2f76600a2165f4feb94b443944eab46dd2f000074"
+    },
+    "server-crash-supervision": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3ebcce9092b6d53a64bd493fb76b2f6c075f357a144329209109184fc5aa392f"
+    },
+    "server-crash-coordinator": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a7d1761195c1b64812ec6e96d5b062ee5389b059382e7d65c10ea546636e4f4d"
+    },
+    "wire-stall-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1da05d6c5f7d0707b433d9120044d934e4ca2172cc460782d890f74a6f453d96"
+    },
+    "session-isolation-contracts": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c3cfa4c15069e1f5ea07f32140b295c33615cd97307b3c2e8862e29450fc00b1"
+    },
+    "cc-version": {
+      "stdout_sha256": "3e8cc208c40f60832f67377aa1b03c3e7e858f20cd5d365464944700c0bd7ad1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "openssl-version": {
+      "stdout_sha256": "54668ea977da3703d07ac46186e7c727c114a5243657f46b69a83c69ec005f34",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "python-dependencies": {
+      "stdout_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-kem": {
+      "stdout_sha256": "0375b833c033682139250dcac7ae9acd3aa5bce7c9eba254dea6f7b9c9ec9502",
+      "stderr_sha256": "ab889ea5a181396fe9124dc4624713e15b4422d004522a73aaa0d77cbc322230"
+    },
+    "rustc-version": {
+      "stdout_sha256": "f22d5e4e9ced367e774ce5bc140d9e6b1235c1882fec80d011044851f3ae6369",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cargo-version": {
+      "stdout_sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rust-unit": {
+      "stdout_sha256": "79465f9592ef421cb9b3e23919a5f89f9a3d8dca1a1caa486c79e8804bb86efa",
+      "stderr_sha256": "fbf142da4e03e69322245af5ae7dbc918b7022fe41f4939cd7ae6f5b8c316d67"
+    },
+    "rust-flow-diagnostics": {
+      "stdout_sha256": "40c9a59ca0b8ae0fe9924934cce72ebddfb9b0a31aa6a33f1bc2902b7206a5b6",
+      "stderr_sha256": "6317796b65aad92b843b3c86a9b540b594ac16c3ab356c6caf2b12fc55067c1d"
+    },
+    "rust-wire-observer": {
+      "stdout_sha256": "205d53285833c9647eec26656644c11b18745621ada8c64268ef9a6362398f9f",
+      "stderr_sha256": "5604e148c4d901aad539b375251b3c591d267513828e65ed3a8fc8919b492e63"
+    },
+    "rust-flow-diagnostics-cli": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "02a0ea47975316e4f9b26a62e26afcfcfcbba24063ac08038ca0e18ba49ce8e0"
+    },
+    "rust-admission-boundaries": {
+      "stdout_sha256": "5bafe0cb5e10fb9a21430923a098a5c17cbdf525d134073cd59831ebbc9716f1",
+      "stderr_sha256": "2da9b21de758992c85def72acde64d9831f12c22fb79d77a1b02c616af098c67"
+    },
+    "rust-scratch-cleanup": {
+      "stdout_sha256": "375e5bff9344a283ac8a0de3f29099c2883a99a07d640d6d6302c1d9ef75f616",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rust-doc": {
+      "stdout_sha256": "68cd7a8fbff78a4dbf63e647b8e8f47a4654b496836bc964e547d088b5400c25",
+      "stderr_sha256": "6e128c6bd8bd251ddf7e578fcf74ea96bf78a741333a13a4e5bb4cbab986135f"
+    },
+    "rust-release": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "86c6243d4bbaff1ab8a6a58a8cee7b9e2abf9faed299c4236a52bff141487221"
+    },
+    "rust-key-operations": {
+      "stdout_sha256": "877f772dd633b43e324f4dd7bb870bd264ced5eaac36aee8848a34b9467a4caa",
+      "stderr_sha256": "a0afda2f8239d7f13edc7329e65c97014b00537450c94e3729b5e7c515557803"
+    },
+    "rust-key-recovery": {
+      "stdout_sha256": "6f093dc8aecf3c45a2303f382daefb4e40325ad82aa69651225dcdf416b4f0fd",
+      "stderr_sha256": "84a63bd4a71a5b4c3ae469a5259e79b0c00a1d585343b32949f9b71f642af1e8"
+    },
+    "client-auth-lab": {
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e104f04d6925110e2a6581315809c59f3866430f2a45c0ba1f5f9db16b6df90"
+    },
+    "rust-tls": {
+      "stdout_sha256": "0322ee2c288022b928f3dc3a12033c34a1187ae6d8939fa36e36d16024c3d767",
+      "stderr_sha256": "b22d60cec4cb5ce9eea5da3cee23dd3c62f92749061d5a056f991f71d1d946e8"
+    }
+  }
+}
