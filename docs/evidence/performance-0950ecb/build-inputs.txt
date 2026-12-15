@@ -1,0 +1,5 @@
+d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428  /workspace/scratch/perf-0950ecb.KXMiGvca/src/protocol_rust/Cargo.lock
+2a6ad799ee41a0dea20b23e803043d5fb009a24444c6a21fa638d696fe7010de  /workspace/scratch/perf-0950ecb.KXMiGvca/docs/research/performance_0950ecb/kem.c
+cd59e614e70cadc79110cba93c1b40afeea2be9b8319dbd8ab305ef590e48add  /workspace/scratch/perf-0950ecb.KXMiGvca/docs/research/performance_0950ecb/channel.rs
+0f4f7479dbc895b78519570c1b5498bff79ca925c8bdf68d33539558248627dc  /workspace/scratch/perf-0950ecb.KXMiGvca/docs/research/performance_0950ecb/channel.py
+3f034df8c6efb18e4264b405d46620df863d35b02af215b07672a5ad1c9299c0  /workspace/scratch/perf-0950ecb.KXMiGvca/docs/research/performance_0950ecb/build-kem.sh
