@@ -1,0 +1,1 @@
+rustup run 1.99.1 cargo test --release --locked --manifest-path protocol_rust/Cargo.toml --features frodo1344-research --lib ffi::frodo::tests -- --nocapture --test-threads=1

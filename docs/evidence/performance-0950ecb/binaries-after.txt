@@ -1,0 +1,4 @@
+/workspace/scratch/perf-0950ecb.KXMiGvca/native/kem: OK
+/workspace/scratch/perf-0950ecb.KXMiGvca/target/release/examples/channel_benchmark: OK
+/workspace/scratch/perf-0950ecb.KXMiGvca/target/release/examples/frodo_loopback: OK
+/workspace/scratch/perf-0950ecb.KXMiGvca/target/release/spiral-lab: OK

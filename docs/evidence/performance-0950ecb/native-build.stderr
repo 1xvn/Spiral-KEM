@@ -1,0 +1,5 @@
++ gcc -O2 -std=c11 -Wall -Wextra -Werror -fvisibility=hidden -c /workspace/scratch/perf-0950ecb.KXMiGvca/src/native_research/spiral_native.c -o opt2.o
++ gcc -O3 -std=gnu11 -fvisibility=hidden -DNIX -D_AMD64_ -D_REFERENCE_ -D_SHAKE128_FOR_A_ -Drandombytes=perf_frodo_randombytes -c /workspace/scratch/perf-0950ecb.KXMiGvca/frodo/FrodoKEM/src/frodo1344.c -o frodo.o
++ gcc -O3 -std=gnu11 -fvisibility=hidden -DNIX -D_AMD64_ -D_REFERENCE_ -D_SHAKE128_FOR_A_ -c /workspace/scratch/perf-0950ecb.KXMiGvca/frodo/FrodoKEM/src/util.c -o util.o
++ gcc -O3 -std=gnu11 -fvisibility=hidden -c /workspace/scratch/perf-0950ecb.KXMiGvca/frodo/common/sha3/fips202.c -o fips202.o
++ gcc -O2 -std=c11 -Wall -Wextra -Werror -I/workspace/scratch/perf-0950ecb.KXMiGvca/src/native_research -I/workspace/scratch/perf-0950ecb.KXMiGvca/frodo/FrodoKEM/src /workspace/scratch/perf-0950ecb.KXMiGvca/docs/research/performance_0950ecb/kem.c opt2.o frodo.o util.o fips202.o -lcrypto -o kem

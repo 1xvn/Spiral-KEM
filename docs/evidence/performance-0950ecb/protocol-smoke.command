@@ -1,0 +1,1 @@
+taskset -c 0 timeout 100 python -B /workspace/scratch/perf-0950ecb.KXMiGvca/docs/research/performance_0950ecb/channel.py /workspace/scratch/perf-0950ecb.KXMiGvca/src /workspace/scratch/perf-0950ecb.KXMiGvca/target/release/examples/frodo_loopback --smoke-legacy /workspace/scratch/perf-0950ecb.KXMiGvca/target/release/spiral-lab

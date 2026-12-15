@@ -1,0 +1,13 @@
+FrodoKEM/src/api_frodo1344.h: OK
+FrodoKEM/src/config.h: OK
+FrodoKEM/src/frodo1344.c: OK
+FrodoKEM/src/frodo_macrify.h: OK
+FrodoKEM/src/frodo_macrify_reference.c: OK
+FrodoKEM/src/kem.c: OK
+FrodoKEM/src/noise.c: OK
+FrodoKEM/src/util.c: OK
+common/random/random.h: OK
+common/sha3/fips202.c: OK
+common/sha3/fips202.h: OK
+05cdb3dad681f448da3b86eaa8404e6555593199b4311b6738fcfabf79f288dd  FrodoKEM/KAT/PQCkemKAT_43088_shake.rsp
+7029108ac9137d9c2dcf74bbfe95332250973496

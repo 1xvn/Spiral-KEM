@@ -1,0 +1,52 @@
+Running baseline/opt1/opt2 regressions and lossless wire-format validation first.
+Validation passed. Measuring four implementations in one process.
+30 warmups and 300 measurements each
+Measurement progress: 50/300 (all four implementations)
+Measurement progress: 100/300 (all four implementations)
+Measurement progress: 150/300 (all four implementations)
+Measurement progress: 200/300 (all four implementations)
+Measurement progress: 250/300 (all four implementations)
+Measurement progress: 300/300 (all four implementations)
+
+Measurement complete — median time including byte I/O
+
+Spiral-KEM 0.3.1 baseline
+  Key generation: 2.328 ms
+  Encapsulation: 3.746 ms
+  Decapsulation: 4.860 ms
+  Total: 11.052 ms
+  Public key: 1109 bytes
+  Ciphertext: 1589 bytes
+  Key mismatches: 0/300 (measurement interval)
+
+Spiral-KEM 0.3.1 opt1
+  Key generation: 1.585 ms
+  Encapsulation: 2.737 ms
+  Decapsulation: 3.926 ms
+  Total: 8.376 ms
+  Public key: 1109 bytes
+  Ciphertext: 1589 bytes
+  Key mismatches: 0/300 (measurement interval)
+
+Spiral-KEM 0.3.1 opt2 (SKW1 lossless 12-bit)
+  Key generation: 1.239 ms
+  Encapsulation: 2.067 ms
+  Decapsulation: 2.860 ms
+  Total: 6.289 ms
+  Public key: 808 bytes
+  Ciphertext: 1160 bytes
+  Key mismatches: 0/300 (measurement interval)
+
+ML-KEM-512 (kyber-py 1.2.0)
+  Key generation: 1.895 ms
+  Encapsulation: 2.628 ms
+  Decapsulation: 3.757 ms
+  Total: 8.369 ms
+  Public key: 800 bytes
+  Ciphertext: 768 bytes
+  Key mismatches: 0/300 (measurement interval)
+
+opt2 total time reduction from opt1: 24.9%
+opt2 total time / ML-KEM total time: 0.751
+opt2 sizes use the compact wire API; the legacy 16-bit API is also retained.
+Results file: /workspace/scratch/perf-0950ecb.KXMiGvca/build-src/code/opt2/Spiral_opt2_MLKEM_comparison_20261215_122702_49a9099e.json

@@ -1,0 +1,244 @@
+{
+  "kat": {
+    "matched": 100,
+    "mismatches": 0
+  },
+  "kem_native": {
+    "opt2": {
+      "pk_bytes": 808,
+      "ct_bytes": 1160,
+      "keygen_ns": {
+        "n": 300,
+        "median_ns": 212471.0,
+        "p95_ns": 357976,
+        "p99_ns": 562946
+      },
+      "encaps_ns": {
+        "n": 300,
+        "median_ns": 306976.5,
+        "p95_ns": 485910,
+        "p99_ns": 841092
+      },
+      "decaps_ns": {
+        "n": 300,
+        "median_ns": 410089.5,
+        "p95_ns": 616922,
+        "p99_ns": 947035
+      },
+      "total_ns": {
+        "n": 300,
+        "median_ns": 975302.5,
+        "p95_ns": 1411707,
+        "p99_ns": 1836045
+      }
+    },
+    "ml-kem-512": {
+      "pk_bytes": 800,
+      "ct_bytes": 768,
+      "keygen_ns": {
+        "n": 300,
+        "median_ns": 74847.5,
+        "p95_ns": 152369,
+        "p99_ns": 217616
+      },
+      "encaps_ns": {
+        "n": 300,
+        "median_ns": 43408.5,
+        "p95_ns": 74400,
+        "p99_ns": 157720
+      },
+      "decaps_ns": {
+        "n": 300,
+        "median_ns": 34732.5,
+        "p95_ns": 74983,
+        "p99_ns": 129576
+      },
+      "total_ns": {
+        "n": 300,
+        "median_ns": 159266.5,
+        "p95_ns": 254893,
+        "p99_ns": 324452
+      }
+    },
+    "frodo1344-shake": {
+      "pk_bytes": 21520,
+      "ct_bytes": 21696,
+      "keygen_ns": {
+        "n": 300,
+        "median_ns": 11385839.5,
+        "p95_ns": 13830194,
+        "p99_ns": 15920379
+      },
+      "encaps_ns": {
+        "n": 300,
+        "median_ns": 24599150.0,
+        "p95_ns": 29795784,
+        "p99_ns": 35752353
+      },
+      "decaps_ns": {
+        "n": 300,
+        "median_ns": 24538729.5,
+        "p95_ns": 28299316,
+        "p99_ns": 35252018
+      },
+      "total_ns": {
+        "n": 300,
+        "median_ns": 60634267.5,
+        "p95_ns": 69907068,
+        "p99_ns": 75815002
+      }
+    }
+  },
+  "channel": {
+    "opt2": {
+      "tcp_ns": {
+        "n": 300,
+        "median_ns": 29371.0,
+        "p95_ns": 218669,
+        "p99_ns": 346727
+      },
+      "tls_spiral_ns": {
+        "n": 300,
+        "median_ns": 1955425.0,
+        "p95_ns": 2502562,
+        "p99_ns": 3324439
+      },
+      "roundtrip_ns": {
+        "n": 300,
+        "median_ns": 56401.5,
+        "p95_ns": 147866,
+        "p99_ns": 246451
+      },
+      "close_ns": {
+        "n": 300,
+        "median_ns": 64189.5,
+        "p95_ns": 151630,
+        "p99_ns": 272358
+      }
+    },
+    "frodo1344-shake": {
+      "tcp_ns": {
+        "n": 300,
+        "median_ns": 28297.5,
+        "p95_ns": 238045,
+        "p99_ns": 382645
+      },
+      "tls_spiral_ns": {
+        "n": 300,
+        "median_ns": 64650730.0,
+        "p95_ns": 74591415,
+        "p99_ns": 90945408
+      },
+      "roundtrip_ns": {
+        "n": 300,
+        "median_ns": 90297.0,
+        "p95_ns": 187661,
+        "p99_ns": 305096
+      },
+      "close_ns": {
+        "n": 300,
+        "median_ns": 74664.0,
+        "p95_ns": 173662,
+        "p99_ns": 357330
+      }
+    }
+  },
+  "dgh_arithmetic": {
+    "common_construct_ns": {
+      "n": 4,
+      "median_ns": 38152047.0,
+      "p95_ns": 40531655,
+      "p99_ns": 40531655
+    },
+    "public_pack_ns": {
+      "n": 4,
+      "median_ns": 2104650.5,
+      "p95_ns": 2241759,
+      "p99_ns": 2241759
+    },
+    "trapdoor_prepare_ns": {
+      "n": 4,
+      "median_ns": 787765.0,
+      "p95_ns": 936485,
+      "p99_ns": 936485
+    },
+    "forward_old_ns": {
+      "n": 32,
+      "median_ns": 510952407.5,
+      "p95_ns": 550859478,
+      "p99_ns": 562788116
+    },
+    "forward_cached_ns": {
+      "n": 32,
+      "median_ns": 9801771.0,
+      "p95_ns": 11979120,
+      "p99_ns": 14541392
+    },
+    "recover_old_ns": {
+      "n": 32,
+      "median_ns": 18754760.0,
+      "p95_ns": 24889658,
+      "p99_ns": 26693861
+    },
+    "recover_monomial_ns": {
+      "n": 32,
+      "median_ns": 8868110.0,
+      "p95_ns": 11620984,
+      "p99_ns": 11683107
+    }
+  },
+  "kem_python": {
+    "opt2": {
+      "wire_keygen_ns": {
+        "n": 300,
+        "median_ns": 1239039.0,
+        "p95_ns": 1900988,
+        "p99_ns": 2417533
+      },
+      "wire_encapsulate_ns": {
+        "n": 300,
+        "median_ns": 2067090.5,
+        "p95_ns": 2722072,
+        "p99_ns": 3359122
+      },
+      "wire_decapsulate_ns": {
+        "n": 300,
+        "median_ns": 2860292.0,
+        "p95_ns": 3711263,
+        "p99_ns": 4412008
+      },
+      "wire_total_ns": {
+        "n": 300,
+        "median_ns": 6288843.0,
+        "p95_ns": 7875452,
+        "p99_ns": 10006004
+      }
+    },
+    "mlkem512": {
+      "wire_keygen_ns": {
+        "n": 300,
+        "median_ns": 1894735.5,
+        "p95_ns": 2468458,
+        "p99_ns": 3483005
+      },
+      "wire_encapsulate_ns": {
+        "n": 300,
+        "median_ns": 2627704.0,
+        "p95_ns": 3715098,
+        "p99_ns": 5336352
+      },
+      "wire_decapsulate_ns": {
+        "n": 300,
+        "median_ns": 3756959.0,
+        "p95_ns": 4947955,
+        "p99_ns": 7098286
+      },
+      "wire_total_ns": {
+        "n": 300,
+        "median_ns": 8369104.0,
+        "p95_ns": 10912501,
+        "p99_ns": 13073089
+      }
+    }
+  }
+}

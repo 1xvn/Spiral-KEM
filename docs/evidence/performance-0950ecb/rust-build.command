@@ -1,0 +1,1 @@
+rustup run 1.99.1 cargo build --release --locked --manifest-path protocol_rust/Cargo.toml --features frodo1344-research --example channel_benchmark --example frodo_loopback --bin spiral-lab

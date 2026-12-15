@@ -1,0 +1,51 @@
+{
+  "before_commit": "03acd4f48745283245f04bd42a106be7c4a06ff5",
+  "before_dgh_rrt_sha256": "90d749a6511c849d3c841f3b75fa44bc602c54a53e211202fd4a35cd669cd3cc",
+  "after_commit": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "source_sha256": {
+    "code/dgh_rrt/arithmetic.py": "5ddab7199df777426baffaeefdc74c3c34a387deb00f76b10961ee433a60d1ec",
+    "code/dgh_rrt/check_key_reliability_toy.py": "3afd51036a37deadceaab78315e82916fab1019602ef36122a0228a06be3a6d6",
+    "code/dgh_rrt/check_mlwe42_crt.py": "8a0de1e4a375aef58c2c1f86885c8811a9937c68ae8ac28bbd0e9cec605f75d5",
+    "code/dgh_rrt/check_mlwe_advantage_budget.py": "f8ebd03b367afd51b5cb5d880666a57bfb42104327c76665fa36829f3216ba0f",
+    "code/dgh_rrt/check_prefix_polynomial.py": "e37746b53fc29974e8d7b24429c9a8209e5e4bff925fcbc58eb2ee6c1f72dbdb",
+    "code/dgh_rrt/check_quotient_bounded.py": "3704146648dfb34c19a905bd1b99b1d0e765de12c40e90afb18d65f0f17bb04a",
+    "code/dgh_rrt/check_quotient_bounds.py": "3e3b59f2254104a868295e6931244fde8375bafd0592564bde1bc27faf632ee2",
+    "code/dgh_rrt/check_quotient_key_mlwe.py": "ac7156429d152847ed7e025e4f398abad6159f42828599e5434950d3b241ef99",
+    "code/dgh_rrt/check_quotient_mlwe42.py": "7834d7d5de13fca8536acbc3dc2d290a5e38f179f5019389c387de2e4b12b8e9",
+    "code/dgh_rrt/check_quotient_qrom.py": "d83f32f8460c614567d05ba66812401208a52fba57537052bdea39069cb93b4d",
+    "code/dgh_rrt/check_quotient_radius.py": "ffabb7fd63c393865ef441ad8537ab1123ac972fc7105784e79d74b01968cbd6",
+    "code/dgh_rrt/check_quotient_shake256.py": "76419e0994661239d2d7fee3f483bb5bc30c1bdf27137ce35a3ac1848741d610",
+    "code/dgh_rrt/check_quotient_sponge_cost.py": "cfb4b794beed4cbf652ae3fdef8a54043896265bbd212ab1d59fb5831ffe735b",
+    "code/dgh_rrt/check_raw_prefix_qrom.py": "7820b62927add19dd56c4abc10c365a7564f03557deb3469d9a9260c42a49aec",
+    "code/dgh_rrt/compare_arithmetic.py": "ea30737df540f7d27be55b745a89a9cfddd0bf62fb10d1fa2b1714110012d763",
+    "code/dgh_rrt/dgh_rrt.py": "375dc868079e80dfba87b2c87e586d0c769eb5ab340243681a907cc42f655a99",
+    "code/dgh_rrt/experiment.py": "2a954f62a2714935ef727127faccc401087cdf81d06fa775899c9ef1e886534f",
+    "code/dgh_rrt/key_reliability_fixture.py": "679a0a20960a2007e9f04c387e177e10aecffb98453f6065ed679d2d2c2648b9",
+    "code/dgh_rrt/key_reliability_tail.py": "46f0d80cf0fa3d4a4590d19ae7c23fd717b21006ba6280c87d101a1165137d1f",
+    "code/dgh_rrt/quotient_secret_experiment.py": "ddacfc5853eca540b496de74372efa45cf9f31dcb96c4e6801b184eb9323171a",
+    "code/dgh_rrt/quotient_shake256.py": "dfcd41747ee7903078824c3ad077af7e590a01a6f73d94f619e6983903f9d009",
+    "code/dgh_rrt/test_dgh_rrt.py": "a3382e1805da32ea3486b2b3cf7ecda6ce931ea5d125b1c433e8aee87a9be128",
+    "code/dgh_rrt/test_host_environment.py": "fdf7ed3eb99e82b16e3031f017436e00dcbebe673f21b01b86d41331d41ee608",
+    "code/dgh_rrt/test_wire.py": "84c986241dfd0d92ffaac78083c3231486c4aad674797923a879d00a42129fad",
+    "code/dgh_rrt/wire.py": "e6c921a3e2b05d3d0d43a8b99f3b18cf6b6241570c28a2b1b21e226922b7ef82"
+  },
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logical_cpu_count": 3,
+  "cpu_affinity": [
+    0
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "clock": "perf_counter_ns",
+  "gc_enabled": true,
+  "argv": [
+    "code/dgh_rrt/compare_arithmetic.py",
+    "/workspace/scratch/perf-0950ecb.KXMiGvca/evidence/dgh"
+  ],
+  "matrix_count": 4,
+  "inputs_per_matrix": 8,
+  "fixture_seed": "DGH-RRT-local-v1",
+  "warmup_trial": -1
+}
