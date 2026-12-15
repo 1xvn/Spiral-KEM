@@ -1,0 +1,15 @@
+[
+  "/workspace/scratch/load-0950ecb.fEiXzlew/target/release/examples/load_probe",
+  "--fixture-dir",
+  "<private-fixture-dir>",
+  "--duration-seconds",
+  "1",
+  "--connections",
+  "1",
+  "--payload",
+  "16384",
+  "--interval-ms",
+  "5000",
+  "--workers",
+  "2"
+]

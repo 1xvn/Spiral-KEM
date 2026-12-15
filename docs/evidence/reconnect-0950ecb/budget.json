@@ -1,0 +1,8 @@
+{
+  "candidate": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "binary_sha256": "452ab44752320a1fe26d3f0478a0506920fe6b2fa4229b0caa94bf4e675b1057",
+  "scope": "Local 127/8 TCP, temporary test identities only, one shared Rust endpoint process per phase. Stop on unexpected result, no retries.",
+  "both": {"payload_bytes":16384, "workers":2},
+  "interrupt": {"runs":1, "case":"short_operations interrupt", "seconds_after_positive_sample":5, "connections":64, "interval_ms":50, "operator_deadline_seconds":60, "outer_seconds":90, "expected_operator_exit":0, "expected_collector_exit":1, "expected_signal":"SIGTERM", "expected_reader_exit":1, "max_pairs":70, "max_resources":61, "max_clocks":63, "max_probe_samples":61},
+  "restart": {"runs":1, "fresh_identities":true, "direct_probe":true, "outer_seconds":60, "duration_seconds":1, "connections":1, "interval_ms":5000, "setup_pairs":6, "required_verified_echoes":1, "required_pair_closes":7, "required_exit":0}
+}

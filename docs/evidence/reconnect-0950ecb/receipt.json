@@ -1,0 +1,17 @@
+{
+  "candidate": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "clean": true,
+  "binary_before": "452ab44752320a1fe26d3f0478a0506920fe6b2fa4229b0caa94bf4e675b1057",
+  "binary_after": "452ab44752320a1fe26d3f0478a0506920fe6b2fa4229b0caa94bf4e675b1057",
+  "prior_pids_absent_before_restart": [
+    8576,
+    8570,
+    8569
+  ],
+  "pid": 8646,
+  "exit_code": 0,
+  "wall_seconds": 12.202596862000064,
+  "removed": true,
+  "reaped": true,
+  "plan_sha256": "5761cfe0f7c7408c9293764a6a756cce5164ca73f1bef8ec199e620aea22bacb"
+}

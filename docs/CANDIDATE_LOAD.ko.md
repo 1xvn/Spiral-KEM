@@ -125,3 +125,78 @@ cat "$lab/interrupt/interrupt/operator-result.json"
 ```
 
 정상 판독의 종료 1만으로는 중단 대조를 통과시킬 수 없다. 실행기 종료 0, 트래픽 뒤 SIGINT, 정확한 중단 사유, 전후 해시와 원본, 정리 항목을 모두 대조한다. 이후 부하는 실행하지 않는다.
+
+## 별도 검증 — 계획 중단 뒤 새 프로세스로 재연결
+
+**로컬 재연결 1회 통과.** 위 기록은 기존 프로세스 안의 세션 교체와 중단 후 정리까지 다뤘다. 기존 세 패키지를 다시 판독해 보존 출력과 대조한 뒤, 아래 [별도 예산](evidence/reconnect-0950ecb/budget.json)으로 중단과 재시작을 각 한 번 실행했다. 원래 중단 기록의 정상 부하 판정은 계속 실패다.
+
+- 2026-12-15 UTC, Linux 6.18.64 x86-64, Python 3.12.14, strace 6.13. 위 후보의 깨끗한 체크아웃에서 [기존 release 빌드](evidence/load-0950ecb/preflight.txt)를 그대로 사용했다. 두 실행 전후 `load_probe` SHA-256은 `452ab44752320a1fe26d3f0478a0506920fe6b2fa4229b0caa94bf4e675b1057`과 같았다.
+- [수집기](../protocol_rust/validation/load_campaign.py#L368-L377)는 임시 폴더에 시험 자격 증명을 만들고 종료 시 삭제한다. [프로브](../protocol_rust/examples/load_probe.rs#L355-L364)는 서버와 클라이언트를 한 프로세스에 두고 127.0.0.1의 가용 포트에 바인딩한다. 같은 서버 이름·서비스·TLS 1.3 검증 규칙·워커 2개·16 KiB 크기를 유지했다. 새 프로세스에서 [동일한 생성 함수](../protocol_rust/interop.py#L43-L112)로 시험 CA·인증서·키·핀을 새로 만들었다. 기존 핀, 동일 포트, 세션 재개, 별도 서버와 클라이언트 프로세스의 독립 재시작은 시험하지 않았다.
+
+| 단계 | 실제 관측 | 종료 및 근거 |
+|---|---|---|
+| [중단 원본](evidence/reconnect-0950ecb/interrupt.tar.gz) | 동시 64쌍, 50 ms 간격. 첫 양수 표본 1,280건 관측 5초 후 SIGINT. 마지막 표본 6.017709초, 왕복 누적 ≥7,539건. 자원·시계·프로브 표본 17·19·7개. 수집기 17.768초 / 내부 60초, 외부 약 19.479초 / 90초 | [시그널과 wait4](evidence/reconnect-0950ecb/wait.txt)에서 수집기 8570이 양쪽을 담은 프로브 8576의 SIGTERM 종료를 회수했다. 수집기 1 (`KeyboardInterrupt`), 실행기 8569는 0, [정상 판독 1](evidence/reconnect-0950ecb/interrupt.txt). 실행기의 잔존 프로브·임시 파일 검사 통과. 재시작 직전 세 PID 모두 /proc에서 부재 |
+| [재시작 명령](evidence/reconnect-0950ecb/command.json) · [원본](evidence/reconnect-0950ecb/probe.stdout.jsonl) | 새 PID 8646. 사전 한도 검사 6쌍 후 `rotation_ready` active 1, pending 0. 트래픽 1.000856초, 왕복 1건, 요청·응답 각 16,384바이트. 준비·정리 포함 12.203초 / 60초 | [종료 기록](evidence/reconnect-0950ecb/receipt.json) 0, [stderr](evidence/reconnect-0950ecb/probe.stderr.log) 비어 있음. 인증 종료 7/7쌍, KEM 작업 21건, active·pending·live_keys 0·0·0, 인증키 닫힘, FD 8→7. 프로세스 회수와 임시 폴더 삭제 확인 |
+
+[한도 검사](../protocol_rust/examples/load_probe.rs#L183-L226)는 동일 IP 검사 5쌍과 대기 한도 검사 후 1쌍을 먼저 열고 닫는다. 전체 인증 동시 최대 4는 이때의 값이다. [새 연결](../protocol_rust/examples/load_probe.rs#L131-L162)은 양쪽 인증과 세션 ID·transcript·TLS 바인딩 일치를 확인해야 집계된다. [DATA](../protocol_rust/examples/load_probe.rs#L233-L264)는 서버 수신과 클라이언트 에코를 각각 원래 바이트와 대조한 뒤에만 센다. 첫 틱은 즉시 실행하고 다음 틱은 5초 뒤여서 1초 동안 한 건을 관측했다. [종료](../protocol_rust/examples/load_probe.rs#L367-L382)는 양쪽 CLOSE와 이후 송신 거부, 모든 쌍의 회수 및 워커 종료 결과를 확인한다. 중단된 PID에서의 인증 종료·키 소거·워커 join은 여전히 미확인이다.
+
+재시작은 [장기 수집기의 하한](../protocol_rust/validation/load_campaign.py#L312-L315)인 10초·4연결보다 작아 기존 프로브를 직접 실행했다. 장기 수집기 통과나 재시작 지연 보장으로 해석하지 않는다. 두 실행 사이의 대기 시간은 측정 지표에서 제외했다.
+
+### 보존 결과 다시 읽기
+
+문서가 있는 저장소 루트에서 실행한다. 새 연결을 열지 않는다. [검사 54건](evidence/reconnect-0950ecb/tests.txt)은 모두 종료 0이었다. [판독기](evidence/reconnect-0950ecb/replay.py)는 이 회차의 단계 순서와 값을 검사한다. [보존 출력](evidence/reconnect-0950ecb/replay.txt)에는 왕복·종료·활성·대기·키 계수를 각각 바꾼 5건의 거부도 포함했다. [체크섬](evidence/reconnect-0950ecb/SHA256SUMS)은 파일 일치만 확인한다.
+
+```bash
+set -euo pipefail
+ev="$PWD/docs/evidence/reconnect-0950ecb"
+lab=$(mktemp -d)
+git worktree add --quiet --detach "$lab/src" 0950ecb629a9da413b40e06450a16a626f4ead3c
+(cd "$ev" && sha256sum -c SHA256SUMS)
+PYTHONPATH="$lab/src/protocol_rust/validation" python3 -B "$ev/replay.py" > "$lab/replay.txt"
+cmp "$lab/replay.txt" "$ev/replay.txt"
+git worktree remove "$lab/src"
+```
+
+### 새 로컬 실행에 사용한 명령
+
+위 빌드 절차로 준비한 깨끗한 후보 루트에서 `lab`, `py`, `probe`를 지정하고 새 출력 경로를 사용한다. 재빌드한 바이너리의 해시가 다르면 별도 빌드로 기록한다. 첫 단계의 정상 판독 실패 사유, 실행기 판정, 신호·회수와 PID 부재를 확인한 뒤에만 두 번째 블록을 실행한다.
+
+```bash
+set -euo pipefail
+umask 077
+export TMPDIR="$lab/tmp"
+mkdir -m700 "$TMPDIR" "$lab/stop"
+out="$lab/stop"
+sha256sum "$probe" > "$out/before.sha256"
+timeout -k 5s 90s strace -f -ttt -e trace=wait4,waitid,kill -e signal=SIGINT,SIGTERM,SIGKILL \
+  -o "$out/wait.log" "$py" -B protocol_rust/validation/short_operations.py \
+  --platform local --python "$py" --binary "$probe" --case interrupt --output "$out/operator"
+sha256sum -c "$out/before.sha256"
+rc=0
+"$py" -B protocol_rust/validation/load_readback.py "$out/operator/interrupt/campaign.tar.gz" || rc=$?
+test "$rc" = 1
+cat "$out/operator/interrupt/operator-result.json" "$out/wait.log"
+```
+
+```bash
+set -euo pipefail
+mkdir "$lab/restart"
+sha256sum -c "$out/before.sha256"
+PYTHONPATH=protocol_rust "$py" -B - "$probe" "$lab/restart" <<'PY'
+import subprocess, sys, tempfile, time
+from pathlib import Path
+from interop import identities
+probe, out = sys.argv[1], Path(sys.argv[2])
+start = time.monotonic()
+with tempfile.TemporaryDirectory(prefix="spiral-restart-") as d:
+    identities(Path(d), lifetime_seconds=3600)
+    cmd = [probe, "--fixture-dir", d, "--duration-seconds", "1", "--connections", "1",
+           "--payload", "16384", "--interval-ms", "5000", "--workers", "2"]
+    with (out/"probe.stdout.jsonl").open("xb") as log, (out/"probe.stderr.log").open("xb") as err:
+        subprocess.run(cmd, stdout=log, stderr=err, timeout=60-(time.monotonic()-start), check=True)
+if Path(d).exists() or time.monotonic()-start > 60:
+    raise SystemExit("cleanup or time limit failed")
+PY
+sha256sum -c "$out/before.sha256"
+cat "$lab/restart/probe.stdout.jsonl"
+```
