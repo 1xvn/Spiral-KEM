@@ -1,0 +1,7 @@
+interrupted 8576 last verified echoes 7539 SIGTERM, collector 1, operator 0, reader 1
+restarted 8646 one 16384-byte echo, 7/7 authenticated closes, active/pending/live keys 0/0/0, exit 0
+rejected inconsistent total_messages
+rejected inconsistent authenticated_pair_closes
+rejected inconsistent active
+rejected inconsistent pending
+rejected inconsistent kem

@@ -1,0 +1,5 @@
+start 2026-12-15T13:32:01.363706589Z
+end 2026-12-15T13:32:20.842758216Z
+operator.exit 0
+reader.exit 1
+ValueError: collector failed or inputs changed
