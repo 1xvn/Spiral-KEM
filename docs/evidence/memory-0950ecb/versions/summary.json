@@ -1,0 +1,313 @@
+{
+  "source": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "plan_sha256": "98a68334ceb3206a9fc6783e5ecbcbbc79d9e9fc4f9e5e95c86c8d6f6af05ba3",
+  "original_log_sha256": "89b778dd241a38a035c52b41f59e9f20cebcbd050f84f51510ba73df0433c0c0",
+  "original_target_lines": [
+    38,
+    52
+  ],
+  "normalized_target": [
+    "Conditional jump or move depends on uninitialised value(s)",
+    "<rustls::crypto::ring::tls13::Tls13MessageDecrypter as rustls::crypto::cipher::MessageDecrypter>::decrypt",
+    "<tokio_rustls::server::TlsStream<tokio::net::tcp::stream::TcpStream> as tokio::io::async_buf_read::AsyncBufRead>::poll_fill_buf",
+    "<tokio_rustls::TlsStream<tokio::net::tcp::stream::TcpStream> as tokio::io::async_read::AsyncRead>::poll_read",
+    "<tokio::io::split::ReadHalf<tokio_rustls::TlsStream<tokio::net::tcp::stream::TcpStream>> as tokio::io::async_read::AsyncRead>::poll_read",
+    "<tokio::io::util::read_exact::ReadExact<tokio::io::split::ReadHalf<tokio_rustls::TlsStream<tokio::net::tcp::stream::TcpStream>>> as core::future::future::Future>::poll",
+    "<spiral_protocol::channel::Session>::start::{closure#1}",
+    "tokio::runtime::task::raw::poll::<<spiral_protocol::channel::Session>::start::{closure#1}, alloc::sync::Arc<tokio::runtime::scheduler::multi_thread::handle::Handle>>",
+    "<tokio::runtime::scheduler::multi_thread::worker::Context>::run_task",
+    "tokio::runtime::task::raw::poll::<tokio::runtime::blocking::task::BlockingTask<<tokio::runtime::scheduler::multi_thread::worker::Launch>::launch::{closure#0}>, tokio::runtime::blocking::schedule::BlockingSchedule>",
+    "std::sys::backtrace::__rust_begin_short_backtrace::<<tokio::runtime::blocking::pool::Spawner>::spawn_thread::{closure#0}, ()>",
+    "<std::thread::lifecycle::spawn_unchecked<<tokio::runtime::blocking::pool::Spawner>::spawn_thread::{closure#0}, ()>::{closure#1} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}",
+    "<std::sys::thread::unix::Thread>::new::thread_start",
+    "Uninitialised value was created by a stack allocation",
+    "ring::ec::curve25519::ed25519::eddsa_digest"
+  ],
+  "inputs": {
+    "ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+    "libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+    "libcrypto.so.3": "8ae56f0a9481280a68c19f59809cd242a07a91ad7142944d21a878221992244b",
+    "memcheck.py": "c318987695d17251350b7baeef2b92422537b61f34b90c3400b2ba12cf66de90"
+  },
+  "memcheck_engine_sha256": {
+    "3.24.0": "abf6eb9e63917b4c65c728808ad92562c1fb103be2aa4cb88833d690b616e336",
+    "3.27.1": "73d7acc4c8c5c628c820f26807aa003d5cadd488c42d7b6ada7fe8fdb2a5fa90"
+  },
+  "elapsed_s": 25.247325,
+  "runs": [
+    {
+      "run": 1,
+      "valgrind": "3.24.0",
+      "binary_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+      "tls": {
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "protocol": "TLSv1.3"
+      },
+      "seconds": 4.235991,
+      "memcheck_exit": 99,
+      "collector_exit": 1,
+      "strict": "failed",
+      "log": "run-1/success.log",
+      "log_sha256": "79cfb33114d1f3f3e16ebf8f491c3eb5527433b4ac5c17c16b60bd5d437ba112",
+      "summary": {
+        "errors": 4,
+        "contexts": 2,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "contexts": [
+        {
+          "path": "session",
+          "origin": "eddsa_digest",
+          "lines": [
+            8,
+            22
+          ]
+        },
+        {
+          "path": "writev",
+          "origin": "eddsa_digest",
+          "lines": [
+            24,
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "valgrind": "3.27.1",
+      "binary_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+      "tls": {
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "protocol": "TLSv1.3"
+      },
+      "seconds": 3.777132,
+      "memcheck_exit": 99,
+      "collector_exit": 1,
+      "strict": "failed",
+      "log": "run-2/success.log",
+      "log_sha256": "d85b257b6f4e5c094523008a6b171286cf5361a0ca3b94044f4861cdb65301d4",
+      "summary": {
+        "errors": 4,
+        "contexts": 3,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "contexts": [
+        {
+          "path": "accept",
+          "origin": "fork_finish",
+          "lines": [
+            8,
+            21
+          ]
+        },
+        {
+          "path": "writev",
+          "origin": "eddsa_digest",
+          "lines": [
+            24,
+            48
+          ]
+        },
+        {
+          "path": "session",
+          "origin": "eddsa_digest",
+          "lines": [
+            51,
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "valgrind": "3.24.0",
+      "binary_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+      "tls": {
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "protocol": "TLSv1.3"
+      },
+      "seconds": 3.740585,
+      "memcheck_exit": 99,
+      "collector_exit": 1,
+      "strict": "failed",
+      "log": "run-3/success.log",
+      "log_sha256": "cd76c6956f5697811adeeb5e3d2963ee5cf3cb2911805eff1baf700a468e4c6f",
+      "summary": {
+        "errors": 5,
+        "contexts": 3,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "contexts": [
+        {
+          "path": "accept",
+          "origin": "fork_finish",
+          "lines": [
+            8,
+            21
+          ]
+        },
+        {
+          "path": "session",
+          "origin": "eddsa_digest",
+          "lines": [
+            23,
+            37
+          ]
+        },
+        {
+          "path": "writev",
+          "origin": "eddsa_digest",
+          "lines": [
+            39,
+            66
+          ]
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "valgrind": "3.27.1",
+      "binary_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+      "tls": {
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "protocol": "TLSv1.3"
+      },
+      "seconds": 4.311249,
+      "memcheck_exit": 99,
+      "collector_exit": 1,
+      "strict": "failed",
+      "log": "run-4/success.log",
+      "log_sha256": "e147738cb9dd3961c9c0c3fbd159de14104e349394831282abc3d353240e4284",
+      "summary": {
+        "errors": 5,
+        "contexts": 3,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "contexts": [
+        {
+          "path": "accept",
+          "origin": "fork_finish",
+          "lines": [
+            8,
+            21
+          ]
+        },
+        {
+          "path": "writev",
+          "origin": "eddsa_digest",
+          "lines": [
+            24,
+            48
+          ]
+        },
+        {
+          "path": "session",
+          "origin": "eddsa_digest",
+          "lines": [
+            51,
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "valgrind": "3.24.0",
+      "binary_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+      "tls": {
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "protocol": "TLSv1.3"
+      },
+      "seconds": 4.996886,
+      "memcheck_exit": 99,
+      "collector_exit": 1,
+      "strict": "failed",
+      "log": "run-5/success.log",
+      "log_sha256": "6ca15419e19946a2a2da53e404e383c0596a801ce5c8c37b488bf30b73dee6db",
+      "summary": {
+        "errors": 3,
+        "contexts": 2,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "contexts": [
+        {
+          "path": "writev",
+          "origin": "eddsa_digest",
+          "lines": [
+            8,
+            35
+          ]
+        },
+        {
+          "path": "session",
+          "origin": "eddsa_digest",
+          "lines": [
+            37,
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "valgrind": "3.27.1",
+      "binary_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+      "tls": {
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "protocol": "TLSv1.3"
+      },
+      "seconds": 4.029856,
+      "memcheck_exit": 99,
+      "collector_exit": 1,
+      "strict": "failed",
+      "log": "run-6/success.log",
+      "log_sha256": "350f41184d2a853162410de883d1cc71ba060c1c688487c2e59999ba22d5c059",
+      "summary": {
+        "errors": 6,
+        "contexts": 4,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "contexts": [
+        {
+          "path": "accept",
+          "origin": "fork_finish",
+          "lines": [
+            8,
+            21
+          ]
+        },
+        {
+          "path": "frame",
+          "origin": "eddsa_digest",
+          "lines": [
+            23,
+            37
+          ]
+        },
+        {
+          "path": "writev",
+          "origin": "eddsa_digest",
+          "lines": [
+            40,
+            64
+          ]
+        },
+        {
+          "path": "session",
+          "origin": "eddsa_digest",
+          "lines": [
+            67,
+            81
+          ]
+        }
+      ]
+    }
+  ]
+}
