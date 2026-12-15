@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "workflow": "rust-records",
+  "outcome": "success",
+  "commit": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "evidence_sha256": {
+    "result.json": "494d27d367f4198f150c16b47b00eca2a283f864fa9a2bab6147d37bdb2216a1",
+    "record/engine.log": "c87e1423d565c19151fa5f9ea741514b3ddbebeea29b54e32e29d19f01b548d5"
+  },
+  "engine_exit": 0,
+  "run_budget": {
+    "requested": 2000,
+    "observed": 2000,
+    "excess": 0,
+    "status": "within_request"
+  },
+  "differential_status": "passed",
+  "classification": "passed"
+}
