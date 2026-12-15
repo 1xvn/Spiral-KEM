@@ -1,0 +1,200 @@
+$ python -B -m unittest discover -s protocol_rust/validation -p test_load_campaign.py -v
+stdout empty
+exit 0
+stderr
+test_accepts_complete_64_connection_report_at_requested_duration (test_load_campaign.FinalReportContracts.test_accepts_complete_64_connection_report_at_requested_duration) ... ok
+test_accepts_descriptor_recovery_below_baseline (test_load_campaign.FinalReportContracts.test_accepts_descriptor_recovery_below_baseline) ... ok
+test_global_cap_check_is_required_only_for_64_connections (test_load_campaign.FinalReportContracts.test_global_cap_check_is_required_only_for_64_connections) ... ok
+test_rejects_descriptor_leak_or_missing_resource_baseline (test_load_campaign.FinalReportContracts.test_rejects_descriptor_leak_or_missing_resource_baseline) ... ok
+test_rejects_incomplete_authenticated_and_identity_closure (test_load_campaign.FinalReportContracts.test_rejects_incomplete_authenticated_and_identity_closure) ... ok
+test_rejects_live_or_unreported_native_keys (test_load_campaign.FinalReportContracts.test_rejects_live_or_unreported_native_keys) ... ok
+test_rejects_missing_echo_traffic_or_requested_concurrency (test_load_campaign.FinalReportContracts.test_rejects_missing_echo_traffic_or_requested_concurrency) ... ok
+test_rejects_missing_or_failed_final_result (test_load_campaign.FinalReportContracts.test_rejects_missing_or_failed_final_result) ... ok
+test_rejects_missing_or_false_real_socket_cap_checks (test_load_campaign.FinalReportContracts.test_rejects_missing_or_false_real_socket_cap_checks) ... ok
+test_rejects_pair_close_and_handshake_accounting_mismatches (test_load_campaign.FinalReportContracts.test_rejects_pair_close_and_handshake_accounting_mismatches) ... ok
+test_rejects_reported_execution_errors (test_load_campaign.FinalReportContracts.test_rejects_reported_execution_errors) ... ok
+test_rejects_short_or_nonfinite_soak_and_traffic_duration (test_load_campaign.FinalReportContracts.test_rejects_short_or_nonfinite_soak_and_traffic_duration) ... ok
+test_rejects_unreleased_admission_leases (test_load_campaign.FinalReportContracts.test_rejects_unreleased_admission_leases) ... ok
+test_all_profiles_and_smoke_duration_are_supported (test_load_campaign.HourlyContracts.test_all_profiles_and_smoke_duration_are_supported) ... ok
+test_closing_and_shutdown_cannot_disable_watchdogs_indefinitely (test_load_campaign.HourlyContracts.test_closing_and_shutdown_cannot_disable_watchdogs_indefinitely) ... ok
+test_echo_counter_is_monotonic_across_epochs (test_load_campaign.HourlyContracts.test_echo_counter_is_monotonic_across_epochs) ... ok
+test_echo_watchdog_rearms_after_reconnect_and_rejects_stall (test_load_campaign.HourlyContracts.test_echo_watchdog_rearms_after_reconnect_and_rejects_stall) ... ok
+test_events_after_final_report_are_rejected (test_load_campaign.HourlyContracts.test_events_after_final_report_are_rejected) ... ok
+test_fixture_ca_leaf_and_pin_outlive_day_campaign_watchdog (test_load_campaign.HourlyContracts.test_fixture_ca_leaf_and_pin_outlive_day_campaign_watchdog) ... ok
+test_fixture_lifetime_rejects_invalid_or_excessive_values (test_load_campaign.HourlyContracts.test_fixture_lifetime_rejects_invalid_or_excessive_values) ... ok
+test_rejects_ambiguous_short_or_unbounded_duration (test_load_campaign.HourlyContracts.test_rejects_ambiguous_short_or_unbounded_duration) ... ok
+test_rotation_disarms_echo_timer_but_has_a_fixed_deadline (test_load_campaign.HourlyContracts.test_rotation_disarms_echo_timer_but_has_a_fixed_deadline) ... ok
+test_unbounded_rotation_heartbeat_without_setup_is_rejected (test_load_campaign.HourlyContracts.test_unbounded_rotation_heartbeat_without_setup_is_rejected) ... ok
+test_watchdog_covers_every_reconnect_and_close_with_extra_epoch (test_load_campaign.HourlyContracts.test_watchdog_covers_every_reconnect_and_close_with_extra_epoch) ... ok
+test_current_process_sample_has_sane_resource_counters (test_load_campaign.ResourceContracts.test_current_process_sample_has_sane_resource_counters) ... ok
+test_day_of_samples_retains_bounded_windows_and_exact_maxima (test_load_campaign.ResourceContracts.test_day_of_samples_retains_bounded_windows_and_exact_maxima) ... ok
+test_limits_are_inclusive_and_one_unit_above_is_rejected (test_load_campaign.ResourceContracts.test_limits_are_inclusive_and_one_unit_above_is_rejected) ... ok
+test_accepts_finite_values_and_distinct_nested_objects (test_load_campaign.StrictJsonContracts.test_accepts_finite_values_and_distinct_nested_objects) ... ok
+test_rejects_duplicate_keys_at_every_depth (test_load_campaign.StrictJsonContracts.test_rejects_duplicate_keys_at_every_depth) ... ok
+test_rejects_nonfinite_literals_and_float_overflow (test_load_campaign.StrictJsonContracts.test_rejects_nonfinite_literals_and_float_overflow) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.240s
+
+OK
+
+$ python -B -m unittest discover -s protocol_rust/validation -p test_clock_observation.py -v
+stdout empty
+exit 0
+stderr
+test_backwards_utc_does_not_set_elapsed_time (test_clock_observation.ClockObservationTests.test_backwards_utc_does_not_set_elapsed_time) ... ok
+test_boottime_divergence (test_clock_observation.ClockObservationTests.test_boottime_divergence) ... ok
+test_capture_replays_fake_source (test_clock_observation.ClockObservationTests.test_capture_replays_fake_source) ... ok
+test_clean_same_source (test_clock_observation.ClockObservationTests.test_clean_same_source) ... ok
+test_cumulative_rate_difference (test_clock_observation.ClockObservationTests.test_cumulative_rate_difference) ... ok
+test_interruption_and_missing_tail (test_clock_observation.ClockObservationTests.test_interruption_and_missing_tail) ... ok
+test_missing_sample_or_clock (test_clock_observation.ClockObservationTests.test_missing_sample_or_clock) ... ok
+test_no_cross_source_subtraction_even_with_matching_epoch (test_clock_observation.ClockObservationTests.test_no_cross_source_subtraction_even_with_matching_epoch) ... ok
+test_query_bounds_include_offset_and_measured_latency (test_clock_observation.ClockObservationTests.test_query_bounds_include_offset_and_measured_latency) ... ok
+test_query_failure_retains_linux_bracket (test_clock_observation.ClockObservationTests.test_query_failure_retains_linux_bracket) ... ok
+test_query_rejects_jump_cross_source_and_slow_bracket (test_clock_observation.ClockObservationTests.test_query_rejects_jump_cross_source_and_slow_bracket) ... ok
+test_sample_gap_even_with_correct_sequence (test_clock_observation.ClockObservationTests.test_sample_gap_even_with_correct_sequence) ... ok
+test_windows_sampling_reports_disagreement_indeterminate_or_missing (test_clock_observation.ClockObservationTests.test_windows_sampling_reports_disagreement_indeterminate_or_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+OK
+
+$ python -B -m unittest discover -s protocol_rust/validation -p test_short_operations.py -v
+stdout empty
+exit 0
+stderr
+test_archive_rejects_extra_and_duplicate_members (test_short_operations.EvidenceAndScopeContracts.test_archive_rejects_extra_and_duplicate_members) ... ok
+test_cancelled_batch_never_starts_later_cases (test_short_operations.EvidenceAndScopeContracts.test_cancelled_batch_never_starts_later_cases) ... ok
+test_emergency_cleanup_does_not_signal_reused_pid (test_short_operations.EvidenceAndScopeContracts.test_emergency_cleanup_does_not_signal_reused_pid) ... ok
+test_evidence_accepts_and_checks_new_clock_stream (test_short_operations.EvidenceAndScopeContracts.test_evidence_accepts_and_checks_new_clock_stream) ... ok
+test_evidence_requires_matching_raw_and_archived_bytes (test_short_operations.EvidenceAndScopeContracts.test_evidence_requires_matching_raw_and_archived_bytes) ... ok
+test_probe_matching_needs_exact_binary_and_private_fixture_scope (test_short_operations.EvidenceAndScopeContracts.test_probe_matching_needs_exact_binary_and_private_fixture_scope) ... ok
+test_cleanup_or_integrity_failure_never_counts_as_expected_success (test_short_operations.ExpectedFailureContracts.test_cleanup_or_integrity_failure_never_counts_as_expected_success) ... ok
+test_clock_collection_requires_actual_campaign_success (test_short_operations.ExpectedFailureContracts.test_clock_collection_requires_actual_campaign_success) ... ok
+test_each_expected_failure_requires_exact_reason_and_exit (test_short_operations.ExpectedFailureContracts.test_each_expected_failure_requires_exact_reason_and_exit) ... ok
+test_missing_or_non_boolean_cleanup_is_not_evidence (test_short_operations.ExpectedFailureContracts.test_missing_or_non_boolean_cleanup_is_not_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.023s
+
+OK
+
+$ env PYTHONPATH=ci python -B -m unittest -v test_review_evidence.ReviewContracts.test_load_phase_clock_progress_closes_and_resource_trace
+stdout empty
+exit 0
+stderr
+test_load_phase_clock_progress_closes_and_resource_trace (test_review_evidence.ReviewContracts.test_load_phase_clock_progress_closes_and_resource_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+OK
+
+$ rustup run 1.99.1 cargo build --release --locked --manifest-path protocol_rust/Cargo.toml --target-dir /workspace/scratch/load-0950ecb.fEiXzlew/target --example load_probe
+stdout empty
+exit 0
+stderr
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling syn v2.0.119
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.2.17
+   Compiling syn v3.0.9
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.0
+   Compiling zeroize_derive v1.5.0
+   Compiling zeroize v1.9.1
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling rand_core v0.6.4
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.1.7
+   Compiling subtle v2.6.1
+   Compiling memchr v2.8.3
+   Compiling cmov v0.5.4
+   Compiling ctutils v0.4.8
+   Compiling ring v0.17.14
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling minimal-lexical v0.2.1
+   Compiling time-core v0.1.9
+   Compiling thiserror v2.0.21
+   Compiling const-oid v0.10.2
+   Compiling num-conv v0.2.2
+   Compiling digest v0.11.3 (/workspace/scratch/load-0950ecb.fEiXzlew/src/third_party/rustcrypto/digest)
+   Compiling time-macros v0.2.32
+   Compiling nom v7.1.3
+   Compiling thiserror-impl v2.0.21
+   Compiling synstructure v0.13.2
+   Compiling deranged v0.5.9
+   Compiling semver v1.0.28
+   Compiling powerfmt v0.2.1
+   Compiling time v0.3.55
+   Compiling rustc_version v0.4.1
+   Compiling asn1-rs-derive v0.6.0
+   Compiling rusticata-macros v4.1.0
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling rustls-pki-types v1.15.1
+   Compiling asn1-rs-impl v0.2.0
+   Compiling displaydoc v0.2.7
+   Compiling untrusted v0.9.0
+   Compiling cpufeatures v0.2.17
+   Compiling asn1-rs v0.7.2
+   Compiling cipher v0.4.4
+   Compiling digest v0.10.7
+   Compiling curve25519-dalek v5.0.0 (/workspace/scratch/load-0950ecb.fEiXzlew/src/third_party/rustcrypto/curve25519-dalek)
+   Compiling num-integer v0.1.47
+   Compiling rustls v0.23.46
+   Compiling zmij v1.0.23
+   Compiling cpufeatures v0.3.1
+   Compiling oid-registry v0.8.1
+   Compiling serde_core v1.0.229
+   Compiling num-bigint v0.4.8
+   Compiling sha2 v0.10.9
+   Compiling rustls-webpki v0.103.16
+   Compiling universal-hash v0.5.1
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling tokio-macros v2.7.2
+   Compiling mio v1.2.4
+   Compiling socket2 v0.6.5
+   Compiling serde_json v1.0.154
+   Compiling once_cell v1.21.4
+   Compiling signature v3.0.0
+   Compiling opaque-debug v0.3.1
+   Compiling rustix v1.1.6
+   Compiling pin-project-lite v0.2.17
+   Compiling bytes v1.12.1
+   Compiling tokio v1.54.1
+   Compiling poly1305 v0.8.0
+   Compiling ed25519 v3.0.0
+   Compiling der-parser v10.0.0
+   Compiling spiral-protocol v0.3.0 (/workspace/scratch/load-0950ecb.fEiXzlew/src/protocol_rust)
+   Compiling sha2 v0.11.1
+   Compiling chacha20 v0.9.1
+   Compiling hmac v0.13.0 (/workspace/scratch/load-0950ecb.fEiXzlew/src/third_party/rustcrypto/hmac)
+   Compiling aead v0.5.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling lazy_static v1.5.1
+   Compiling data-encoding v2.11.1
+   Compiling bitflags v2.13.2
+   Compiling itoa v1.0.18
+   Compiling x509-parser v0.18.1
+   Compiling chacha20poly1305 v0.10.1
+   Compiling hkdf v0.13.0 (/workspace/scratch/load-0950ecb.fEiXzlew/src/third_party/rustcrypto/hkdf)
+   Compiling ed25519-dalek v3.0.0 (/workspace/scratch/load-0950ecb.fEiXzlew/src/third_party/rustcrypto/ed25519-dalek)
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-pemfile v2.2.0
+   Compiling async-trait v0.1.92
+   Compiling hex v0.4.3
+   Compiling aes v0.8.4
+   Compiling static_assertions v1.1.0
+    Finished `release` profile [optimized] target(s) in 1m 40s
