@@ -33,6 +33,51 @@ Debian 13, Linux 6.18.64 x86-64, glibc 2.41-12+deb13u4, Valgrind 3.24.0, GCC 14.
 
 [과거 WSL 송수신](../protocol_rust/evidence/memory_followup_20261107/wsl/success.log#L195)과 [TLS 대조](../protocol_rust/MEMORY_FOLLOWUP.md)에서도 유사한 AES-GCM 경고가 있었다. [TLS 전용 실행](../protocol_rust/examples/tls_control.rs)에서도 나타나므로 경고를 Spiral KEM에 귀속할 근거는 부족하다. 스택 할당 위치만으로 초기화 누락의 원인이나 GHASH의 도구 오탐을 확정할 수 없다. 이번 수신 문맥은 같은 회차에 암호군이 기록됐다. [이전 Finished 재측정](../protocol_rust/evidence/memcheck_collector_20261126/README.md)의 사용 지점은 `accept_profile`, 출처는 `fork_finish`였다. 최초 Finished 2의 협상 정보는 여전히 근거 부족이다.
 
+## 정상 세션 수신 경고의 Memcheck 버전 대조
+
+**선택한 수신 경고는 Valgrind 3.24.0과 3.27.1에서 각각 3/3회 나타났다.** 여섯 회차 모두 엄격 실패다. [원래 실행 요약](evidence/memory-0950ecb/summary.json)의 정상 연결 `success.log` 38–52행을 기준으로 삼았다. 원본 SHA-256은 `89b778dd241a38a035c52b41f59e9f20cebcbd050f84f51510ba73df0433c0c0`이다. 저장소와 보존 자료에서 같은 release ELF를 두 버전으로 측정한 선행 기록은 찾지 못했다. [기존 플랫폼과 별도 대조](../protocol_rust/MEMORY_FOLLOWUP.md)는 실행 환경과 대상이 다르다.
+
+- 사용 지점은 `Session::start::{closure#1}`의 수신 → `read_exact` → tokio-rustls → rustls `Tls13MessageDecrypter::decrypt`의 조건 분기다. 원본 38–39행의 진단은 `Conditional jump or move depends on uninitialised value(s)`다.
+- 원본 51–52행에서 `--track-origins=yes`가 보고한 최초 출처는 ring `ring::ec::curve25519::ed25519::eddsa_digest`의 스택 할당이다. PID, 명령 주소, 실행 파일 경로와 프레임 접두어를 제거한 뒤 경고·호출 스택·출처 15줄을 순서대로 비교했다. 전 회차에서 원본과 일치했다.
+- [실행 전 계획](evidence/memory-0950ecb/versions/plan.txt)에 따라 두 버전을 교대로 각 3회, 회차당 75초·합계 450초 한도로 실행했다. 재시도 없이 25.247초가 걸렸다. [회차별 기록](evidence/memory-0950ecb/versions/summary.json)에 바이너리와 원본 로그의 SHA-256, 정규화한 스택, 각 문맥의 행 번호, 종료 코드 및 도구 본체 해시를 담았다. 아래 경로는 비공개 원본 묶음 기준이다.
+
+| 회차 | Valgrind | 초 | 로그와 대상 행 | 전체 오류/문맥 | Memcheck / 수집기 종료 |
+|---|---|---:|---|---:|---:|
+| 1 | 3.24.0 | 4.236 | `run-1/success.log` 8–22 | 4/2 | 99 / 1 |
+| 2 | 3.27.1 | 3.777 | `run-2/success.log` 51–65 | 4/3 | 99 / 1 |
+| 3 | 3.24.0 | 3.741 | `run-3/success.log` 23–37 | 5/3 | 99 / 1 |
+| 4 | 3.27.1 | 4.311 | `run-4/success.log` 51–65 | 5/3 | 99 / 1 |
+| 5 | 3.24.0 | 4.997 | `run-5/success.log` 37–51 | 3/2 | 99 / 1 |
+| 6 | 3.27.1 | 4.030 | `run-6/success.log` 67–81 | 6/4 | 99 / 1 |
+
+전체 오류 수에는 다른 문맥과 반복 보고가 들어 있다. `writev` 경고가 전 회차에 있었고 `accept_profile` 경유·`fork_finish` 출처는 2·3·4·6회차, `FrameIo::recv` 경유·`eddsa_digest` 출처는 6회차에 있었다. 각 로그에서 선택한 수신 문맥의 존재를 확인할 수 있다. 그 문맥만의 동적 발생 횟수는 미확인이다. 종료 통계의 억제 건수는 모두 0이다.
+
+**원인 판정은 미확정이다.** 두 버전에서 같은 사용 지점과 스택 할당이 관측됐다. 이 비교만으로 미초기화 값이 실제로 만들어진 위치나 정의 상태 추적의 한계를 확정할 수 없다. 매회 임시 인증 자료와 TLS 난수, 스레드 일정이 달라질 수 있어 다른 문맥 수의 차이를 버전 효과로 귀속하지 않았다.
+
+### 비교 환경과 재현
+
+후보 `0950ecb629a9da413b40e06450a16a626f4ead3c`의 보존 release `spiral-lab` SHA-256은 `9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8`이다. 여섯 회차 모두 실행 전·수집 시점·실행 후 해시가 일치했다. Debian 13 x86-64, Linux 6.18.64, Xeon Platinum 8573C, glibc 2.41, OpenSSL 3.5.7, Python 3.12.14에서 같은 로더와 라이브러리를 썼다. Debian amd64 패키지 `1:3.24.0-3`과 `1:3.27.1-0.2`의 실행기 및 지원 파일을 한 세트씩 교체했다.
+
+[후보 수집기](https://github.com/1xvn/Spiral-KEM/blob/0950ecb629a9da413b40e06450a16a626f4ead3c/protocol_rust/memcheck.py)에서 `--case success`만 선택했다. 옵션은 `--error-exitcode=99 --track-origins=yes --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite,possible`과 회차별 로그 경로다. 모든 회차에서 같은 연결의 TLS 1.3·`TLS_AES_256_GCM_SHA384`, [64바이트 에코 한 건과 인증 CLOSE](https://github.com/1xvn/Spiral-KEM/blob/0950ecb629a9da413b40e06450a16a626f4ead3c/protocol_rust/interop.py#L202-L246), admission 반환, 인증키 닫힘과 보유 키 0을 확인했다.
+
+다음은 각 회차의 명령이다. 후보 루트에서 `pkg`는 해당 버전 패키지의 압축 해제 루트, `lib`는 같은 디버그 심볼을 쓸 수 있는 로더와 libc 디렉터리, `out`은 회차마다 새 결과 경로다. 동일 바이너리 대조에는 위 해시의 ELF가 필요하다. 새 빌드는 해시를 별도 기록한다.
+
+```bash
+binary="$PWD/protocol_rust/target/release/spiral-lab"
+sha256sum "$binary" "$pkg/usr/libexec/valgrind/memcheck-amd64-linux"
+VALGRIND_LIB="$pkg/usr/libexec/valgrind" python -B protocol_rust/memcheck.py \
+  --case success --binary "$binary" --valgrind "$pkg/usr/bin/valgrind" \
+  --loader "$lib/ld-linux-x86-64.so.2" --library-path "$lib" --output "$out"
+```
+
+후보에서 관련 회귀 11+7+7건이 모두 통과했다. 세 명령은 각각 종료 0이었다. 별도로 원래 표준 대조 6개를 `ci/check_memory_result.py`로 재판독한 결과는 종료 1, `diagnostic_warning / failed`이며 원래 판정 파일과 바이트 단위로 일치했다.
+
+```bash
+python -B -m unittest discover -s ci -p test_checks.py -k Memory -v
+python -B -m unittest discover -s protocol_rust/diagnostics -p test_libtest_memory.py -v
+python -B -m unittest discover -s protocol_rust/diagnostics -p test_thread_ownership.py -v
+```
+
 ## 키와 버퍼의 관측 범위
 
 | 경로 | 직접 확인한 범위 | 남은 한계 |
