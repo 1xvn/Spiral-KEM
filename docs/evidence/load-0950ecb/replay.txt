@@ -1,0 +1,10 @@
+smoke functional_pass collector 0 last_sample_echoes 12800 resource_rows 20 campaign_sha256 9a2d4c2cfac775a0dab33adec53d12180693a13804e3f96ec03e6a19a1bdba5c
+rejected rotation_ready unexpected or missing probe phase: traffic_started
+rejected traffic_started unexpected or missing probe phase: sample
+rejected stalled missing traffic progress
+rejected final incomplete probe transcript
+rejected close authenticated pairs were not all closed
+rejected gap resource trace discontinuity
+rejected fd invalid resource sample
+rotation functional_pass collector 0 last_sample_echoes 384000 resource_rows 280 campaign_sha256 b033d8958f637a8831da814853b490444b19aac70def5bd33e3206fd821c21da
+interrupt expected_rejection collector 1 last_sample_echoes 6550 resource_rows 17 campaign_sha256 5f4d41d4ace7125bbeac4bf2cffaf5c8932e200ec1aaa091098f2b08d8b98405
