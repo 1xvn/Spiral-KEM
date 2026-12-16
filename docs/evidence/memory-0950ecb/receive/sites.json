@@ -1,0 +1,84 @@
+{
+  "images": {
+    "spiral-lab": {
+      "decrypt": "0x14a910",
+      "size": 573,
+      "slot": "0x2d7f20",
+      "ring_memcmp": "0x2a98a0",
+      "eddsa": "0xea980",
+      "read_calls": [
+        "0x1dd47b",
+        "0x1dd735"
+      ]
+    },
+    "tls_control": {
+      "decrypt": "0xe6930",
+      "size": 573,
+      "slot": "0x1d1aa8",
+      "ring_memcmp": "0x1a61e0",
+      "eddsa": "0x9e5f0",
+      "read_calls": [
+        "0x149bfc",
+        "0x14d3be"
+      ]
+    }
+  },
+  "frames": {
+    "success": [
+      2713,
+      600550,
+      -393487
+    ],
+    "tls-only-default": [
+      2745,
+      405831,
+      -296127
+    ],
+    "tls-only-aes256": [
+      2745,
+      405831,
+      -296127
+    ],
+    "run-1": [
+      2713,
+      600550,
+      -393487
+    ],
+    "run-2": [
+      2713,
+      600550,
+      -393487
+    ],
+    "run-3": [
+      2713,
+      600550,
+      -393487
+    ],
+    "run-4": [
+      2713,
+      600550,
+      -393487
+    ],
+    "run-5": [
+      2713,
+      600550,
+      -393487
+    ],
+    "run-6": [
+      2713,
+      600550,
+      -393487
+    ]
+  },
+  "logs": {
+    "success": "89b778dd241a38a035c52b41f59e9f20cebcbd050f84f51510ba73df0433c0c0",
+    "tls-only-default": "d8e0d55a61b735227a25b38245bbf4a275fad57d9871fbcf2e1dcdd835e7d660",
+    "tls-only-aes256": "433a2a2ce67be75431aa07dc3de946b5ef6d251c87ed0287712a82e719e3b344",
+    "run-1": "79cfb33114d1f3f3e16ebf8f491c3eb5527433b4ac5c17c16b60bd5d437ba112",
+    "run-2": "d85b257b6f4e5c094523008a6b171286cf5361a0ca3b94044f4861cdb65301d4",
+    "run-3": "cd76c6956f5697811adeeb5e3d2963ee5cf3cb2911805eff1baf700a468e4c6f",
+    "run-4": "e147738cb9dd3961c9c0c3fbd159de14104e349394831282abc3d353240e4284",
+    "run-5": "6ca15419e19946a2a2da53e404e383c0596a801ce5c8c37b488bf30b73dee6db",
+    "run-6": "350f41184d2a853162410de883d1cc71ba060c1c688487c2e59999ba22d5c059"
+  }
+}

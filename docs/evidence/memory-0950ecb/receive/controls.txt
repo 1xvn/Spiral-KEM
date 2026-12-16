@@ -1,0 +1,12 @@
+test_all_selected_contexts (test_check.ReplayChecks.test_all_selected_contexts) ... ok
+test_changed_strict_result (test_check.ReplayChecks.test_changed_strict_result) ... ok
+test_different_log (test_check.ReplayChecks.test_different_log) ... ok
+test_missing_round (test_check.ReplayChecks.test_missing_round) ... ok
+test_other_read_sites (test_check.ReplayChecks.test_other_read_sites) ... ok
+test_wrong_origin (test_check.ReplayChecks.test_wrong_origin) ... ok
+test_wrong_use (test_check.ReplayChecks.test_wrong_use) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

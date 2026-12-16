@@ -1,0 +1,43 @@
+gate exit 0
+test_complete_64_byte_warning_fails_without_attribution (test_checks.MemoryGateTests.test_complete_64_byte_warning_fails_without_attribution) ... ok
+test_contradictory_summary_fails_and_publishes_failure (test_checks.MemoryGateTests.test_contradictory_summary_fails_and_publishes_failure) ... ok
+test_fake_success_flag_does_not_hide_child_99 (test_checks.MemoryGateTests.test_fake_success_flag_does_not_hide_child_99) ... ok
+test_missing_json_cli_is_nonzero (test_checks.MemoryGateTests.test_missing_json_cli_is_nonzero) ... ok
+test_missing_or_duplicate_case_fails (test_checks.MemoryGateTests.test_missing_or_duplicate_case_fails) ... ok
+test_original_warning_and_failed_recheck_replace_success (test_checks.MemoryGateTests.test_original_warning_and_failed_recheck_replace_success) ... ok
+test_production_or_original_approval_rejected (test_checks.MemoryGateTests.test_production_or_original_approval_rejected) ... ok
+test_real_completed_diagnostic_still_fails_memory (test_checks.MemoryGateTests.test_real_completed_diagnostic_still_fails_memory) ... ok
+test_suppression_and_native_failure_fail (test_checks.MemoryGateTests.test_suppression_and_native_failure_fail) ... ok
+test_synthetic_clean_controls_do_not_approve_production (test_checks.MemoryGateTests.test_synthetic_clean_controls_do_not_approve_production) ... ok
+test_warning_with_incomplete_evidence_is_not_a_diagnostic_warning (test_checks.MemoryGateTests.test_warning_with_incomplete_evidence_is_not_a_diagnostic_warning) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.120s
+
+OK
+controls exit 0
+test_error_contexts_cannot_exceed_errors (test_libtest_memory.DiagnosticTests.test_error_contexts_cannot_exceed_errors) ... ok
+test_exactly_one_completed_test_is_required (test_libtest_memory.DiagnosticTests.test_exactly_one_completed_test_is_required) ... ok
+test_known_native_output_is_exact (test_libtest_memory.DiagnosticTests.test_known_native_output_is_exact) ... ok
+test_missing_and_duplicate_summaries_rejected (test_libtest_memory.DiagnosticTests.test_missing_and_duplicate_summaries_rejected) ... ok
+test_new_empty_main_is_clean_but_reachable_is_retained (test_libtest_memory.DiagnosticTests.test_new_empty_main_is_clean_but_reachable_is_retained) ... ok
+test_original_runtime_warning_classified_with_stack (test_libtest_memory.DiagnosticTests.test_original_runtime_warning_classified_with_stack) ... ok
+test_zero_tests_does_not_count_as_valid_control (test_libtest_memory.DiagnosticTests.test_zero_tests_does_not_count_as_valid_control) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+ownership exit 0
+test_clean_measurement_retains_reachable_bytes (test_thread_ownership.OwnershipGates.test_clean_measurement_retains_reachable_bytes) ... ok
+test_control_completion_requires_exact_output_and_no_process_timeout (test_thread_ownership.OwnershipGates.test_control_completion_requires_exact_output_and_no_process_timeout) ... ok
+test_lifetime_comparison_cannot_omit_or_duplicate_a_control (test_thread_ownership.OwnershipGates.test_lifetime_comparison_cannot_omit_or_duplicate_a_control) ... ok
+test_lifetime_pattern_is_observed_and_never_production_approval (test_thread_ownership.OwnershipGates.test_lifetime_pattern_is_observed_and_never_production_approval) ... ok
+test_missing_stack_extra_errors_suppression_or_wrong_exit_rejected (test_thread_ownership.OwnershipGates.test_missing_stack_extra_errors_suppression_or_wrong_exit_rejected) ... ok
+test_native_link_arguments_are_one_pure_library_list (test_thread_ownership.OwnershipGates.test_native_link_arguments_are_one_pure_library_list) ... ok
+test_original_exact_std_allocation_is_diagnostic_not_memory_pass (test_thread_ownership.OwnershipGates.test_original_exact_std_allocation_is_diagnostic_not_memory_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK
