@@ -1,0 +1,327 @@
+{
+  "admin": [
+    {
+      "argv": [
+        "spiral-lab",
+        "auth-public",
+        "--auth",
+        "<test>/original/auth.bin"
+      ],
+      "exit": 0,
+      "public_key_sha256": "13731014c176ae5220af66aa6bd91ad836e0ff2fbcde06faa8f4a12eaa89cceb",
+      "status": "loaded",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a689c874f8899da1d18819e996031df08202de0a585237f3d4cf4f6be6e794bd"
+    },
+    {
+      "argv": [
+        "spiral-lab",
+        "tls-public",
+        "--key",
+        "<test>/original/key.pem"
+      ],
+      "exit": 0,
+      "public_key_sha256": "a5be95d99a0c2f27edd6156b62d600751adda395650bfeda982ede49d51429c9",
+      "status": "loaded",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d5aa23cfe4ddbd518527804610579caf247e2b14be5ff13cc358898a3d9f630b"
+    },
+    {
+      "argv": [
+        "spiral-lab",
+        "recovery-keygen",
+        "--recovery-key",
+        "<test>/custody/recovery.bin"
+      ],
+      "exit": 0,
+      "status": "created",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7a1f8884a7c8b9b8e4769a893319d8e04359feaa499b2982dd4d6e46f4913a50"
+    },
+    {
+      "argv": [
+        "spiral-lab",
+        "auth-backup",
+        "--auth",
+        "<test>/original/auth.bin",
+        "--recovery-key",
+        "<test>/custody/recovery.bin",
+        "--backup",
+        "<test>/backups/auth"
+      ],
+      "exit": 0,
+      "public_key_sha256": "13731014c176ae5220af66aa6bd91ad836e0ff2fbcde06faa8f4a12eaa89cceb",
+      "status": "backed-up",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "372612916bb441bc19667a773f53cf4ba5bd228212a4f0e1d9bf0328ee7c9661"
+    },
+    {
+      "argv": [
+        "spiral-lab",
+        "tls-backup",
+        "--key",
+        "<test>/original/key.pem",
+        "--recovery-key",
+        "<test>/custody/recovery.bin",
+        "--backup",
+        "<test>/backups/tls"
+      ],
+      "exit": 0,
+      "public_key_sha256": "a5be95d99a0c2f27edd6156b62d600751adda395650bfeda982ede49d51429c9",
+      "status": "backed-up",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7b64ce816bb40140e631aade26a7c68c6c4805de1fdc36120f0b89ff6b0de971"
+    },
+    {
+      "argv": [
+        "spiral-lab",
+        "auth-restore",
+        "--auth",
+        "<test>/restored/auth.bin",
+        "--recovery-key",
+        "<test>/custody/recovery.bin",
+        "--backup",
+        "<test>/backups/auth",
+        "--expected-public-key-sha256",
+        "13731014c176ae5220af66aa6bd91ad836e0ff2fbcde06faa8f4a12eaa89cceb"
+      ],
+      "exit": 0,
+      "public_key_sha256": "13731014c176ae5220af66aa6bd91ad836e0ff2fbcde06faa8f4a12eaa89cceb",
+      "status": "restored",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d4d4dddb5bd919292b656c2ae997f1d426d18c3bf547012c9904e11b1c1f74e6"
+    },
+    {
+      "argv": [
+        "spiral-lab",
+        "tls-restore",
+        "--key",
+        "<test>/restored/key.pem",
+        "--recovery-key",
+        "<test>/custody/recovery.bin",
+        "--backup",
+        "<test>/backups/tls",
+        "--expected-public-key-sha256",
+        "a5be95d99a0c2f27edd6156b62d600751adda395650bfeda982ede49d51429c9"
+      ],
+      "exit": 0,
+      "public_key_sha256": "a5be95d99a0c2f27edd6156b62d600751adda395650bfeda982ede49d51429c9",
+      "status": "restored",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6cc43c4de73d96e403e69b143770e6474164a6e06e15d0190ea9f57797ee01a3"
+    },
+    {
+      "argv": [
+        "spiral-lab",
+        "auth-public",
+        "--auth",
+        "<test>/restored/auth.bin"
+      ],
+      "exit": 0,
+      "public_key_sha256": "13731014c176ae5220af66aa6bd91ad836e0ff2fbcde06faa8f4a12eaa89cceb",
+      "status": "loaded",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a689c874f8899da1d18819e996031df08202de0a585237f3d4cf4f6be6e794bd"
+    },
+    {
+      "argv": [
+        "spiral-lab",
+        "tls-public",
+        "--key",
+        "<test>/restored/key.pem"
+      ],
+      "exit": 0,
+      "public_key_sha256": "a5be95d99a0c2f27edd6156b62d600751adda395650bfeda982ede49d51429c9",
+      "status": "loaded",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d5aa23cfe4ddbd518527804610579caf247e2b14be5ff13cc358898a3d9f630b"
+    }
+  ],
+  "budget": {
+    "accept_s": 10,
+    "admin_s": 5,
+    "client_s": 40,
+    "connections": 1,
+    "controller_s": 150,
+    "kill_grace_s": 5,
+    "messages": 1,
+    "payload_bytes": 64,
+    "remote_s": 120,
+    "server_s": 60,
+    "workers": 1
+  },
+  "client": {
+    "argv": [
+      "spiral-lab",
+      "client",
+      "--name",
+      "spiral-lab.example",
+      "--service",
+      "spiral-research",
+      "--port",
+      "48574",
+      "--connections",
+      "1",
+      "--messages",
+      "1",
+      "--workers",
+      "1",
+      "--payload",
+      "64",
+      "--pipeline",
+      "1",
+      "--ca",
+      "<test>/ca.pem",
+      "--pin",
+      "<test>/pin.json"
+    ],
+    "authenticated_close": true,
+    "binding_hash_sha256": "cb02a5fd7e62aacf9198f8e0f46b2a718efc6535afb5960a9f6110c59ae5f324",
+    "connections": 1,
+    "executed_jobs": 1,
+    "exit": 0,
+    "live_keys": 0,
+    "messages": 1,
+    "payload_bytes": 64,
+    "rejected_jobs": 0,
+    "role": "client",
+    "seconds": 0.20272189199999957,
+    "session_id_sha256": "2cb589f06b97c5f6f909b447e184737924b0bda9580f8fd11079453eb87a7e88",
+    "status": "passed",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4a1416c262e6d33f0450737291eff3fad9df9abc19951ca7f45d794b3a2d9ddc",
+    "transcript_hash_sha256": "01b31a4adad688a93df993fce41334fc4b531108cee3c7fc9fda056fdb570ca2"
+  },
+  "client_files_removed": true,
+  "client_source": {
+    "binary_sha256": "265c9dd1824673c5b8f948aca5fdd8ec88cc00fadeadd9dd6ec133569c97bafe",
+    "build": "rustup run 1.99.1 cargo build --release --locked -j 1 --manifest-path protocol_rust/Cargo.toml --target-dir ../target --bin spiral-lab",
+    "build_exit": 0,
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "cargo_lock_sha256": "d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428",
+    "commit": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+    "cryptography": "50.0.2",
+    "gcc": "13.3.0",
+    "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "python": "3.12.3",
+    "role": "wsl",
+    "runner_sha256": "050fbdb8e4d47e6337efe1d58000e0bf97cbfa6ab55e2819d5a472080432292a",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "source_sha256": "477e7ee0662fdda359a2927431e75b50fd52651ec7e490c8a809ab4ff3b9a920",
+    "ssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+    "system": {
+      "arch": "x86_64",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "os": "ubuntu",
+      "version": "24.04"
+    },
+    "tree": "0957078ad7cb9aab722ba2c862fa323b9185aa2c"
+  },
+  "controller_exit": 0,
+  "controller_wall_s": 2.3031198580000023,
+  "finished_utc": "2026-12-16T04:37:46.892404+00:00",
+  "original_keys_unlinked_before_restore": true,
+  "prebackup_acknowledged": true,
+  "provenance_unchanged": true,
+  "ready": {
+    "loopback_only": true,
+    "port": 39401,
+    "run_id": "5f69771e60d544afe81e48939eac51f2",
+    "stage": "restored_ready"
+  },
+  "run_id": "5f69771e60d544afe81e48939eac51f2",
+  "schema": "spiral-temporary-restore-echo/v1",
+  "scope": "wsl-oci",
+  "server": {
+    "admission_released": true,
+    "argv": [
+      "spiral-lab",
+      "server",
+      "--name",
+      "spiral-lab.example",
+      "--service",
+      "spiral-research",
+      "--port",
+      "39401",
+      "--connections",
+      "1",
+      "--messages",
+      "1",
+      "--workers",
+      "1",
+      "--cert",
+      "<test>/original/cert.pem",
+      "--key",
+      "<test>/restored/key.pem",
+      "--auth",
+      "<test>/restored/auth.bin"
+    ],
+    "auth_key_closed": true,
+    "authenticated_close": true,
+    "binding_hash_sha256": "cb02a5fd7e62aacf9198f8e0f46b2a718efc6535afb5960a9f6110c59ae5f324",
+    "connections": 1,
+    "executed_jobs": 2,
+    "exit": 0,
+    "live_keys": 0,
+    "messages": 1,
+    "rejected_jobs": 0,
+    "role": "server",
+    "seconds": 0.25027180183678865,
+    "session_id_sha256": "2cb589f06b97c5f6f909b447e184737924b0bda9580f8fd11079453eb87a7e88",
+    "status": "passed",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e32c1e014efdc32ccae2eafb6964f49e369605c87647bae0caab11d7cd1684de",
+    "transcript_hash_sha256": "01b31a4adad688a93df993fce41334fc4b531108cee3c7fc9fda056fdb570ca2"
+  },
+  "server_files_removed": true,
+  "server_source": {
+    "binary_sha256": "34e24152f6f28a87acc963f1f39e116ebc98e195027243ffab91f6c29e516969",
+    "build": "rustup run 1.99.1 cargo build --release --locked -j 1 --manifest-path protocol_rust/Cargo.toml --target-dir ../target --bin spiral-lab",
+    "build_exit": 0,
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "cargo_lock_sha256": "d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428",
+    "commit": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+    "cryptography": "50.0.2",
+    "gcc": "13.3.0",
+    "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "python": "3.12.3",
+    "role": "oci",
+    "runner_sha256": "050fbdb8e4d47e6337efe1d58000e0bf97cbfa6ab55e2819d5a472080432292a",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "source_sha256": "477e7ee0662fdda359a2927431e75b50fd52651ec7e490c8a809ab4ff3b9a920",
+    "ssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+    "system": {
+      "arch": "aarch64",
+      "kernel": "7.0.0-1013-oracle",
+      "os": "ubuntu",
+      "version": "24.04"
+    },
+    "tree": "0957078ad7cb9aab722ba2c862fa323b9185aa2c"
+  },
+  "server_wall_s": 0.7045807046815753,
+  "started_utc": "2026-12-16T04:37:44.589204+00:00",
+  "trust_before": {
+    "auth": "13731014c176ae5220af66aa6bd91ad836e0ff2fbcde06faa8f4a12eaa89cceb",
+    "ca_pem": "126472c4735a206cd42e727c84ded87bf7ebef69a88f8044cfb6679d0f7a6a56",
+    "cert_chain": "fd271c5211aefc1b1ceb3a1c5b371352b202934f9e3884816cc90151b743bbb9",
+    "leaf_der": "f6c63078ec9c3a6ebf7c9e3e7774c077876fe38ad60ea2c07b2f8658aa3d1d9a",
+    "pin_expiry": 1797399466,
+    "pin_json": "069e236927705fa8aae2d1fe2dd34d266f6306879bd454a7623f4a7d83578fc5",
+    "revoked": false,
+    "server_name": "spiral-lab.example",
+    "service": "spiral-research",
+    "tls": "a5be95d99a0c2f27edd6156b62d600751adda395650bfeda982ede49d51429c9"
+  },
+  "trust_used": {
+    "auth": "13731014c176ae5220af66aa6bd91ad836e0ff2fbcde06faa8f4a12eaa89cceb",
+    "ca_pem": "126472c4735a206cd42e727c84ded87bf7ebef69a88f8044cfb6679d0f7a6a56",
+    "cert_chain": "fd271c5211aefc1b1ceb3a1c5b371352b202934f9e3884816cc90151b743bbb9",
+    "leaf_der": "f6c63078ec9c3a6ebf7c9e3e7774c077876fe38ad60ea2c07b2f8658aa3d1d9a",
+    "pin_expiry": 1797399466,
+    "pin_json": "069e236927705fa8aae2d1fe2dd34d266f6306879bd454a7623f4a7d83578fc5",
+    "revoked": false,
+    "server_name": "spiral-lab.example",
+    "service": "spiral-research",
+    "tls": "a5be95d99a0c2f27edd6156b62d600751adda395650bfeda982ede49d51429c9"
+  }
+}
