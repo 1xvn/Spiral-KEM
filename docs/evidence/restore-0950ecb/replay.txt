@@ -1,0 +1,23 @@
+PASS wsl-oci 95715c74f9074192c7d416ff5183712bc9982a9dd1a4fe34d2fb2804214b7045
+candidate 0950ecb629a9da413b40e06450a16a626f4ead3c 188 selected files and lock matched
+admin 9/9, reconstructed stdout 7/7, auth-public digest pair matched
+verified echoes 1, bytes each way 64, authenticated CLOSE 2/2, live keys 0/0
+rejected scope cross-host scope required
+rejected prebackup_acknowledged incomplete lifecycle
+rejected trust_used.pin_json trust mismatch
+rejected trust_used.ca_pem trust mismatch
+rejected admin.5.public_key_sha256 operation order, path or fingerprint
+rejected admin.6.argv.-1 operation order, path or fingerprint
+rejected admin.1.stdout_sha256 tls-public output digest
+rejected admin.7.stdout_sha256 auth-public digests
+rejected admin incorrect operation count
+rejected ready.run_id listener
+rejected server.argv.17 server command
+rejected client.binding_hash_sha256 different session or binding
+rejected client.messages client metrics
+rejected server.authenticated_close server metrics
+rejected client.authenticated_close client metrics
+rejected server.live_keys server metrics
+rejected server.exit exit or output
+rejected controller_wall_s invalid budget or run
+negative controls rejected 18
