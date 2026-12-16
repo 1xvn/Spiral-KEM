@@ -78,6 +78,41 @@ python -B -m unittest discover -s protocol_rust/diagnostics -p test_libtest_memo
 python -B -m unittest discover -s protocol_rust/diagnostics -p test_thread_ownership.py -v
 ```
 
+### 공개 대조와 보존 ELF로 좁힌 수신 경고의 사용 지점
+
+**두 실행 파일 모두 TLS 인증 태그 16바이트를 비교한 결과에 따라 분기할 때 경고가 발생했다. 원인은 미확정이고 엄격 판정은 실패다.** [PR #70](https://github.com/1xvn/Spiral-KEM/pull/70)의 6회와 그 전의 [후보 기록](evidence/memory-0950ecb/summary.json)을 다시 읽었다. 새 TLS 연결이나 Memcheck 실행은 없었다. 아래 9건은 각 로그에서 선택한 문맥 하나씩이다. 독립 결함 수나 동적 발생 횟수를 뜻하지 않는다.
+
+| 원본과 행 | 실제 호출 경로와 읽기 단계 | 사용 지점과 출처 | 엄격 결과 |
+|---|---|---|---|
+| `success.log` 38–52 및 위 [6회](evidence/memory-0950ecb/versions/summary.json)의 Session 수신 행 | [수신 태스크](../protocol_rust/src/channel.rs#L302-L310) → [read_record](../protocol_rust/src/channel.rs#L490-L511) → [40바이트 헤더 대기](../protocol_rust/src/transport.rs#L525-L539) → ReadExact → ReadHalf → tokio-rustls poll_read → poll_fill_buf → rustls decrypt | `decrypt+0x189` 조건 분기, ring `eddsa_digest+0xa` 스택 할당 | 모두 Memcheck 99, 수집기 1 |
+| `tls-only-aes256.log` 35–47 및 `tls-only-default.log` 47–59 | [TLS 전용 서버](../protocol_rust/examples/tls_control.rs#L42-L55) → shutdown 후 EOF를 확인하는 1바이트 read → 서버 poll_read → poll_fill_buf → read_io → decrypt | 위와 같은 함수 상대 위치와 같은 스택 할당 위치 | 각각 99, 원래 묶음 수집기 1 |
+
+모두 같은 회차의 TLS 1.3·`TLS_AES_256_GCM_SHA384`를 확인했다. Spiral 원본 39행은 분기, 40–44행은 상위 호출자, 51–52행은 출처다. 강제 AES-256 대조는 각각 36행, 37–40행, 46–47행이다. 기본 대조의 **다른** decrypt 경고(7–17행)는 `fork_finish`에서 유래했다. 송신 writev, accept_profile, FrameIo 수신, 별도 Finished 거부도 이번 문맥에 합산하지 않았다.
+
+**두 읽기의 차이.** [보존 ELF 대조](evidence/memory-0950ecb/receive/verified.txt)에서 Spiral 호출자는 [HEADER = 40](../protocol_rust/src/wire.rs#L6)을 준비한 첫 read_exact 호출에 대응했다. 가변 길이 본문을 읽는 두 번째 호출과 위치가 다르다. TLS 전용 호출자는 120바이트 에코를 읽는 지점과 구별된다. 두 대조 모두 같은 위치에서 EOF를 기다렸다. 이 결과는 경고 시점에 앱이 대기한 읽기 작업을 식별한다. TLS가 한 번에 여러 레코드를 처리할 수 있어 해당 암호문이 DATA·CLOSE·TLS 경보 중 무엇인지는 이 기록만으로 확정할 수 없다.
+
+**의존성 대조.** [잠금 파일](../protocol_rust/Cargo.lock)의 체크섬과 일치하는 배포 소스에서 tokio-rustls 0.26.6 `common/mod.rs:100–116,191–199`의 read_io가 process_new_packets를 호출한다. rustls 0.23.46 `conn.rs:1054` → `record_layer.rs:83` → `crypto/ring/tls13.rs:235–255`의 decrypt는 ring 0.17.14의 open_in_place로 이어진다. ring `aead/algorithm.rs:101–103`은 계산 태그와 수신 태그를 대조하고 `bb/mod.rs:27–45`는 비교 결과가 0인지 검사한다. 최적화된 로그에 이 중간 함수가 모두 표시되지는 않는다. 두 ELF의 해당 분기 바로 앞에서 길이 16을 넘긴 호출의 재배치 대상이 ring의 `ring_core_0_17_14__CRYPTO_memcmp`이며 그 반환값을 검사함을 확인했다. Spiral 자체의 레코드 복호는 [읽기 완료 뒤](../protocol_rust/src/channel.rs#L509-L515)에 진행된다.
+
+**귀속 한계.** Memcheck가 보고한 정의 상태의 출처는 스택 공간을 할당한 곳이다. 이 정보는 할당에서 태그까지의 데이터 이동 내역을 제공하지 않는다. TLS 전용 대조에서도 동일한 사용 지점이 나타나므로 이 경고에 Spiral KEM이나 그 수신 버퍼가 반드시 필요하다는 설명은 맞지 않는다. Ed25519 결함, 실제 미초기화 값 사용, 비밀 노출 또는 도구 오탐 중 어느 것도 확정하지 않았다. [이전 별도 TLS 빌드의 상세 스택](../protocol_rust/evidence/memory_followup_20261107/local_tls/stock/aes256.log#L154-L197)도 [EOF 확인](../protocol_rust/evidence/memory_followup_20261107/local_tls/lab_source/main.rs#L26)과 같은 태그 비교를 가리킨다. [과거 GHASH 대조](../protocol_rust/MEMORY_FOLLOWUP.md#evidence-for-the-cause)는 도구 추적 한계 가설을 지지하지만 이 후보에서의 원인을 확정하지 못한다.
+
+**후속 대조 한 건의 설계만 기록한다.** 남은 질문은 같은 EOF 확인 호출에서 수신 태그가 이미 미정의로 표시되는지, 계산 태그 쪽에서 처음 그 표시가 관측되는지다. 별도 진단 빌드에서 동일한 잠금 버전과 Valgrind 3.24.0 옵션을 유지하고 [정상 TLS 전용 대조](../protocol_rust/memcheck.py#L117-L135)를 AES-256으로 고정해 루프백 1연결, 120바이트 에코 1건, 정상 shutdown, 75초 상한으로 제한한다. 태그 바이트를 기록하지 않고 같은 복호 호출의 입력 시점과 비교 직전 두 태그의 정의 상태만 구분해 기록한다. 수신 쪽이 처음부터 미정의면 입력 경로를, 수신 쪽만 끝까지 정의되고 계산 쪽이 미정의면 계산 경로를 우선 검토한다. 양쪽 모두 또는 어느 쪽도 표시되지 않거나 경고가 재현되지 않으면 판정 불가다. 이 대조도 실제 결함과 도구 오탐을 단독으로 판별하지 못한다. 정의 상태를 강제로 바꾸거나 경고를 억제하지 않는다.
+
+#### 재판독 범위와 명령
+
+[검산 자료](evidence/memory-0950ecb/receive/sites.json)의 각 행은 사용 지점 주소의 하위 12비트, 호출자와 사용 지점의 차이, 출처와 사용 지점의 차이다. 두 ELF에서 decrypt의 크기는 573바이트다. 4 KiB 정렬된 적재 기준에서 첫 값과 심볼 시작의 차이를 4096으로 나눈 나머지가 심볼 내부의 유일한 오프셋이다. 나머지 두 차이로 출처와 호출자를 대조한다. 이 빌드의 Memcheck 호출자 프레임은 5바이트 호출 다음 주소에서 1을 뺀 위치와 일치한다. [판독기](evidence/memory-0950ecb/receive/check.py)는 두 번째 읽기와 첫 번째 읽기를 구별한다.
+
+문서 체크아웃 루트에서 Bash와 Python 3.12로 아래를 실행한다. 공개 검산은 기존 요약, 로그 해시 연결과 상대 위치의 일관성을 검사한다. 원본 재판독에는 해시가 일치하는 ELF와 로그가 추가로 필요하다. 공개 자료에는 호스트 경로, 세션 값과 원시 로그를 포함하지 않았다.
+
+```bash
+set -euo pipefail
+ev=docs/evidence/memory-0950ecb/receive
+(cd "$ev" && sha256sum -c SHA256SUMS)
+python3 -I -B "$ev/check.py" | cmp - <(head -n -1 "$ev/verified.txt")
+python3 -I -B -m unittest discover -s "$ev" -p test_check.py -v
+```
+
+원본 보유 환경에서는 GNU binutils 2.44로 `python3 -I -B "$ev/check.py" --originals "$rel" "$loop" "$rounds" | cmp - "$ev/verified.txt"`도 실행했다. `rel`은 두 ELF가 있는 release 디렉터리, `loop`는 원래 loopback 디렉터리(상위에 loopback.exit), `rounds`는 run-1…run-6의 상위 디렉터리다. 공개·원본 대조 모두 종료 0, [판독 회귀 7건](evidence/memory-0950ecb/receive/controls.txt)과 위 명령으로 다시 실행한 [기존 회귀 11+7+7건](evidence/memory-0950ecb/receive/regressions.txt) 모두 통과했다. 판독 성공은 기존 진단의 엄격 실패를 유지한다.
+
 ## 키와 버퍼의 관측 범위
 
 | 경로 | 직접 확인한 범위 | 남은 한계 |
