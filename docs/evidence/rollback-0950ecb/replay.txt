@@ -1,0 +1,19 @@
+PASS old -> rejected new -> old, fresh session, 1 verified echo after rollback
+Rejected mode failure witness
+Rejected rejected.exit command
+Rejected rejected.proc_absent child
+Rejected rejected.report.kem.executed_jobs failure witness
+Rejected rejected.stderr_sha256 failure witness
+Rejected restart.server.start rollback order
+Rejected old.revoked approval
+Rejected restart.active active identity
+Rejected restart.trust active identity
+Rejected restart.client.pid child
+Rejected restart.client.binding_hash_sha256 session
+Rejected restart.client.messages endpoint
+Rejected restart.client.authenticated_close endpoint
+Rejected restart.server.authenticated_close endpoint
+Rejected restart.server.live_keys endpoint
+Rejected restart.server.admission_released return or payload
+Rejected cleaned cleanup or time
+Rejected elapsed cleanup or time

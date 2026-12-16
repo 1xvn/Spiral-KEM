@@ -1,0 +1,17 @@
+{
+  "candidate": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "recorded_elf_sha256": "0a3cad2e855986d68011c43643f03c4c376594dbc5c5e22d0e54082e66d4b38b",
+  "scenario": "new/auth.bin mode 0644 under private 0700, cold restart of approved old",
+  "trials": 1,
+  "server_order": ["old", "new", "old"],
+  "connections_per_phase": [1, 0, 1],
+  "messages_per_connection": 1,
+  "bytes_each_way": 64,
+  "workers_per_endpoint": 1,
+  "controller_s": 90,
+  "server_s": 20,
+  "listen_s": 5,
+  "client_s": 10,
+  "rejected_start_s": 5,
+  "kill_grace_s": 5
+}
