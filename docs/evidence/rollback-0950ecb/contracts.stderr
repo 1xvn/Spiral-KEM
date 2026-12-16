@@ -1,0 +1,18 @@
+test_accepts_complete_bound_echo_and_close_reports (test_cross_host_smoke.EndpointContracts.test_accepts_complete_bound_echo_and_close_reports) ... ok
+test_rejects_matching_nonhex_or_wrong_size_identifiers (test_cross_host_smoke.EndpointContracts.test_rejects_matching_nonhex_or_wrong_size_identifiers) ... ok
+test_rejects_mismatch_in_each_binding_field (test_cross_host_smoke.EndpointContracts.test_rejects_mismatch_in_each_binding_field) ... ok
+test_rejects_missing_release_or_unclosed_session (test_cross_host_smoke.EndpointContracts.test_rejects_missing_release_or_unclosed_session) ... ok
+test_rejects_wrong_messages_payload_or_live_keys (test_cross_host_smoke.EndpointContracts.test_rejects_wrong_messages_payload_or_live_keys) ... ok
+test_final_report_uses_final_json_and_rejects_empty_output (test_cross_host_smoke.ListenerAndOutputContracts.test_final_report_uses_final_json_and_rejects_empty_output) ... ok
+test_listener_requires_ssh_process_socket_ownership (test_cross_host_smoke.ListenerAndOutputContracts.test_listener_requires_ssh_process_socket_ownership) ... ok
+test_wrong_pin_keeps_metadata_and_changes_only_public_key (test_cross_host_smoke.ListenerAndOutputContracts.test_wrong_pin_keeps_metadata_and_changes_only_public_key) ... ok
+test_accepts_only_three_named_public_files (test_cross_host_smoke.PublicBundleContracts.test_accepts_only_three_named_public_files) ... ok
+test_existing_private_state_is_preserved_during_explicit_rotation (test_cross_host_smoke.PublicBundleContracts.test_existing_private_state_is_preserved_during_explicit_rotation) ... ok
+test_existing_private_state_is_unchanged_without_rotation_flag (test_cross_host_smoke.PublicBundleContracts.test_existing_private_state_is_unchanged_without_rotation_flag) ... ok
+test_rejects_private_or_traversal_members (test_cross_host_smoke.PublicBundleContracts.test_rejects_private_or_traversal_members) ... ok
+test_rejects_symlink_members (test_cross_host_smoke.PublicBundleContracts.test_rejects_symlink_members) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.018s
+
+OK

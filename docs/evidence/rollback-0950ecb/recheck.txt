@@ -1,0 +1,4 @@
+existing key_ops_tests 11 passed, source digests checked 197 json sha256 7ea25f88c4f2d5ca1f761b2766e9693aeaf2209c21a0d41794cff4850736fb64
+existing key_recovery_tests 20 passed, source digests checked 208 json sha256 cc3f0e1e8d84553e6e8f1227b44d6395191ce0f7d015ce27ea00234eaf50cd36
+Saved regression transcript matched including 13 endpoint and bundle checks
+Fresh offline contract checks matched all 13 tests, exit 0
