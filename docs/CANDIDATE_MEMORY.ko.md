@@ -95,7 +95,7 @@ python -B -m unittest discover -s protocol_rust/diagnostics -p test_thread_owner
 
 **귀속 한계.** Memcheck가 보고한 정의 상태의 출처는 스택 공간을 할당한 곳이다. 이 정보는 할당에서 태그까지의 데이터 이동 내역을 제공하지 않는다. TLS 전용 대조에서도 동일한 사용 지점이 나타나므로 이 경고에 Spiral KEM이나 그 수신 버퍼가 반드시 필요하다는 설명은 맞지 않는다. Ed25519 결함, 실제 미초기화 값 사용, 비밀 노출 또는 도구 오탐 중 어느 것도 확정하지 않았다. [이전 별도 TLS 빌드의 상세 스택](../protocol_rust/evidence/memory_followup_20261107/local_tls/stock/aes256.log#L154-L197)도 [EOF 확인](../protocol_rust/evidence/memory_followup_20261107/local_tls/lab_source/main.rs#L26)과 같은 태그 비교를 가리킨다. [과거 GHASH 대조](../protocol_rust/MEMORY_FOLLOWUP.md#evidence-for-the-cause)는 도구 추적 한계 가설을 지지하지만 이 후보에서의 원인을 확정하지 못한다.
 
-**후속 대조 한 건의 설계만 기록한다.** 남은 질문은 같은 EOF 확인 호출에서 수신 태그가 이미 미정의로 표시되는지, 계산 태그 쪽에서 처음 그 표시가 관측되는지다. 별도 진단 빌드에서 동일한 잠금 버전과 Valgrind 3.24.0 옵션을 유지하고 [정상 TLS 전용 대조](../protocol_rust/memcheck.py#L117-L135)를 AES-256으로 고정해 루프백 1연결, 120바이트 에코 1건, 정상 shutdown, 75초 상한으로 제한한다. 태그 바이트를 기록하지 않고 같은 복호 호출의 입력 시점과 비교 직전 두 태그의 정의 상태만 구분해 기록한다. 수신 쪽이 처음부터 미정의면 입력 경로를, 수신 쪽만 끝까지 정의되고 계산 쪽이 미정의면 계산 경로를 우선 검토한다. 양쪽 모두 또는 어느 쪽도 표시되지 않거나 경고가 재현되지 않으면 판정 불가다. 이 대조도 실제 결함과 도구 오탐을 단독으로 판별하지 못한다. 정의 상태를 강제로 바꾸거나 경고를 억제하지 않는다.
+**PR #74에서 정한 후속 대조의 판정 기준.** 남은 질문은 같은 EOF 확인 호출에서 수신 태그가 이미 미정의로 표시되는지, 계산 태그 쪽에서 처음 그 표시가 관측되는지다. 별도 진단 빌드에서 동일한 잠금 버전과 Valgrind 3.24.0 옵션을 유지하고 [정상 TLS 전용 대조](../protocol_rust/memcheck.py#L117-L135)를 AES-256으로 고정해 루프백 1연결, 120바이트 에코 1건, 정상 shutdown, 75초 상한으로 제한한다. 태그 바이트를 기록하지 않고 같은 복호 호출의 입력 시점과 비교 직전 두 태그의 정의 상태만 구분해 기록한다. 수신 쪽이 처음부터 미정의면 입력 경로를, 수신 쪽만 끝까지 정의되고 계산 쪽이 미정의면 계산 경로를 우선 검토한다. 양쪽 모두 또는 어느 쪽도 표시되지 않거나 경고가 재현되지 않으면 판정 불가다. 이 대조도 실제 결함과 도구 오탐을 단독으로 판별하지 못한다. 정의 상태를 강제로 바꾸거나 경고를 억제하지 않는다.
 
 #### 재판독 범위와 명령
 
@@ -112,6 +112,64 @@ python3 -I -B -m unittest discover -s "$ev" -p test_check.py -v
 ```
 
 원본 보유 환경에서는 GNU binutils 2.44로 `python3 -I -B "$ev/check.py" --originals "$rel" "$loop" "$rounds" | cmp - "$ev/verified.txt"`도 실행했다. `rel`은 두 ELF가 있는 release 디렉터리, `loop`는 원래 loopback 디렉터리(상위에 loopback.exit), `rounds`는 run-1…run-6의 상위 디렉터리다. 공개·원본 대조 모두 종료 0, [판독 회귀 7건](evidence/memory-0950ecb/receive/controls.txt)과 위 명령으로 다시 실행한 [기존 회귀 11+7+7건](evidence/memory-0950ecb/receive/regressions.txt) 모두 통과했다. 판독 성공은 기존 진단의 엄격 실패를 유지한다.
+
+### TLS 전용 진단 빌드에서 두 태그의 정의 상태 확인
+
+**최초 미정의 표시 위치는 판정 불가다. 엄격 메모리 검사는 실패다.** [PR #74](https://github.com/1xvn/Spiral-KEM/pull/74)의 기존 ELF 2개와 문맥 9개를 재판독했다. 당시 로그에는 두 비교 입력의 정의 상태가 없다. 2026-12-17에 [사전 계획](evidence/memory-0950ecb/tag-state/plan.txt)대로 [후보](https://github.com/1xvn/Spiral-KEM/commit/0950ecb629a9da413b40e06450a16a626f4ead3c)의 TLS 전용 예제를 별도로 계측했다. Debian 13 x86-64에서 루프백 1연결, TLS 1.3 `TLS_AES_256_GCM_SHA384`, 120바이트 에코 한 건 일치, 양쪽 TLS shutdown과 서버 EOF를 확인했다. 수집기 실행 시간은 2.641초였고 상한은 75초였다. 재시도는 없었다.
+
+| [원본에서 발췌한 행](evidence/memory-0950ecb/tag-state/observed.txt) | 수신 태그 | 계산 태그 | Memcheck 누적 오류 |
+|---|---|---|---:|
+| 35행 서버 shutdown 완료 | 관측 전 | 관측 전 | 2 |
+| 36행 EOF 대기 중 복호 호출 1, rustls가 ring에 넘기기 직전 | 정의됨 | 계산 전 | 2 |
+| 37행 같은 호출에서 ring이 두 태그를 비교하기 직전 | 정의됨 | 정의됨 | 2 |
+| 38–39행 비교 수락 뒤 EOF | 추가 관측 없음 | 추가 관측 없음 | 2 |
+
+[계측 코드](evidence/memory-0950ecb/tag-state/probe.c)는 16바이트 영역의 `VALGRIND_GET_VBITS` 결과가 성공이고 모든 유효성 비트가 0일 때만 `defined`를 기록한다. 태그 값이나 비트 마스크를 출력하지 않으며 정의 상태를 변경하지 않는다. 이 ELF의 `decrypt`에서 입력 관측 호출은 `0xe5bcb`, 비교 직전 관측은 `0xe5c64`다. 직후의 16바이트 `CRYPTO_memcmp` 호출(`0xe5c75`)은 계산 태그와 수신 태그를 이 순서로 받는다. 두 포인터가 관측한 주소와 같고, 반환값 분기(`0xe5c7d`)가 수락 기록(`0xe5cb6`)으로 이어지는 것을 확인했다.
+
+7·24·32–33행의 **송신** `writev` 경고만 남았다. Memcheck는 `eddsa_digest`의 스택 할당을 출처로 보고했다. 최종 65행은 오류 2건, 문맥 1개, 억제 0건이다. [수집 결과](evidence/memory-0950ecb/tag-state/result.json)의 Memcheck 종료는 99, 수집기 종료는 1이다. 서버는 정상 반환 직전까지 도달했고, 계측 밖에서의 서버 단독 종료 코드는 측정하지 않았다. 이 회차에는 대상 수신 분기 경고가 없었다. 계측에 따른 코드·스택 배치 변화와 회차별 차이를 분리할 수 없다. 기존 release 경고의 원인, 실제 초기화 결함 여부와 도구 오탐 여부는 계속 미확정이다.
+
+- 진단 `tls_control` SHA-256은 `9f85309422076599c97db766c836560d9ba8a0ecfd7b3c9e8dd389e83f16eee5`로 빌드 직후, 수집 시점, 종료 후 일치했다. 기존 [무계측 TLS 대조](evidence/memory-0950ecb/summary.json)의 ELF는 `e7c8fb35…`다.
+- 비공개 원본 `trial/tls-only-aes256.log` SHA-256은 `51f0a8dfa702e2eeaa630378a15bb222f8e82dba3d4f81d6ab343d7320ee91ca`다. 공개 발췌는 행 번호를 붙이고 PID와 실행 경로를 제거했다. 원본 로그·ELF·결과 JSON·종료 코드와 대조했다. 공개 파일만으로 비공개 원본 전체를 검증할 수는 없다.
+- 위의 메모리 회귀 11+7+7건과 기존 수신 판독 7건은 모두 종료 0이었다. 공개 자료의 무결성은 문서 체크아웃에서 `(cd docs/evidence/memory-0950ecb/tag-state && sha256sum -c SHA256SUMS)`로 확인한다.
+
+#### 별도 진단 빌드 재현
+
+문서 체크아웃에서 시작한다. Python 3.12와 후보의 `protocol_v01/requirements.txt`, GCC 14.2, Rust 1.99.1, Valgrind 3.24.0 헤더와 같은 버전의 실행기·Memcheck, glibc 2.41 디버그 심볼을 사용했다. 위와 같이 `pkg`와 `lib`를 절대 경로로 지정한다. 아래 명령은 새 연결 한 건을 실행하며 마지막에 수집기 종료 코드를 반환한다. [준비 스크립트](evidence/memory-0950ecb/tag-state/prepare.py)는 잠금 파일의 SHA-256을 확인하고 별도 경로에 푼 rustls 0.23.46과 ring 0.17.14 및 예제 사본에만 관측점을 넣는다. tokio-rustls는 0.26.6이다. 원래 수집기에는 `spiral-lab` 파일이 필요하며, 선택한 사례에서 실행하는 서버는 `tls_control` 하나다.
+
+```bash
+(
+set -euo pipefail
+umask 077
+ev="$PWD/docs/evidence/memory-0950ecb/tag-state"
+work=$(mktemp -d "$HOME/spiral-tag.XXXXXXXX")
+git worktree add --detach "$work/src" 0950ecb629a9da413b40e06450a16a626f4ead3c
+cd "$work/src"
+rustup run 1.99.1 cargo build --release --locked -j 2 \
+  --manifest-path protocol_rust/Cargo.toml --target-dir "$work/base" --bin spiral-lab --example tls_control
+python -I -B "$ev/prepare.py" "$work/lab"
+gcc -std=c11 -O2 -fPIC -Wall -Wextra -Werror -I"$pkg/usr/include" \
+  -c "$ev/probe.c" -o "$work/probe.o"
+rustup run 1.99.1 cargo rustc --config "$work/lab/probe.toml" --offline --locked \
+  --release -j 2 --manifest-path "$work/lab/protocol_rust/Cargo.toml" \
+  --target-dir "$work/target" --example tls_control -- -C "link-arg=$work/probe.o"
+bin="$work/target/release/examples/tls_control"
+sha256sum "$bin" "$pkg/usr/libexec/valgrind/memcheck-amd64-linux"
+rc=0
+VALGRIND_LIB="$pkg/usr/libexec/valgrind" timeout --signal=KILL 75s \
+  python -B protocol_rust/memcheck.py --case tls-only-aes256 --tls-control "$bin" \
+  --binary "$work/base/release/spiral-lab" --valgrind "$pkg/usr/bin/valgrind" \
+  --loader "$lib/ld-linux-x86-64.so.2" --library-path "$lib" --output "$work/trial" || rc=$?
+echo "$rc" | tee "$work/collector.exit"
+if [[ ! -s "$work/trial/tls-only-aes256.log" || ! -s "$work/trial/result.json" ]]; then
+  echo "Incomplete trial in $work" >&2
+  (( rc != 0 )) || rc=1
+  exit "$rc"
+fi
+sha256sum "$bin" "$work/trial/tls-only-aes256.log" "$work/trial/result.json"
+grep -E 'TLS_PROBE|ERROR SUMMARY' "$work/trial/tls-only-aes256.log"
+exit "$rc"
+)
+```
 
 ## 키와 버퍼의 관측 범위
 
