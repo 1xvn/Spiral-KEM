@@ -1,0 +1,12 @@
+One trial, no retries, one loopback client connection, one 120-byte echo with equality check,
+TLS 1.3 TLS_AES_256_GCM_SHA384, normal TLS shutdown then server read for EOF.
+75 s wall limit on the candidate memcheck.py collector. Test-only diagnostic ELF.
+Release sources 0950ecb629a9da413b40e06450a16a626f4ead3c, Rust 1.99.1 locked.
+Valgrind 3.24.0 as in #74 with the same dynamic loader and glibc and error settings.
+Only probe while the server awaits EOF. No tag data, no definedness writes or suppressions.
+Require an ordered successful readout in the same decrypt, with a new matching conditional
+diagnostic between the before-compare and accepted markers, and a complete final summary.
+Input undefined at entry and comparison with computed defined => received side.
+Input defined at entry and comparison with computed undefined => computed side.
+Otherwise (including no target warning or failed GET_VBITS) inconclusive.
+Report Memcheck and collector exit codes as observed. Preserve all historical failures.

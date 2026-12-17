@@ -1,0 +1,18 @@
+[
+  {
+    "case": "tls-only-aes256",
+    "binary_sha256": "9f85309422076599c97db766c836560d9ba8a0ecfd7b3c9e8dd389e83f16eee5",
+    "tls": {
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "protocol": "TLSv1.3"
+    },
+    "memcheck_log_path": "tls-only-aes256.log",
+    "memcheck_log_sha256": "51f0a8dfa702e2eeaa630378a15bb222f8e82dba3d4f81d6ab343d7320ee91ca",
+    "process_exit": 99,
+    "expected_exit": 0,
+    "memcheck_errors": 2,
+    "passed": false,
+    "report": null,
+    "stderr": ""
+  }
+]

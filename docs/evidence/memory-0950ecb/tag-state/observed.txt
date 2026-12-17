@@ -1,0 +1,11 @@
+3 Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
+7 Syscall param writev(vector[0]) points to uninitialised byte(s)
+24 by 0x48B809B: <rustls::common_state::CommonState>::send_appdata_encrypt
+32 Uninitialised value was created by a stack allocation
+33 at 0x489D72A: ring::ec::curve25519::ed25519::eddsa_digest
+35 TLS_PROBE shutdown_done errors=2
+36 TLS_PROBE entry call=1 received=defined errors=2
+37 TLS_PROBE compare call=1 received=defined computed=defined errors=2
+38 TLS_PROBE accepted call=1 errors=2
+39 TLS_PROBE eof errors=2
+65 ERROR SUMMARY: 2 errors from 1 contexts (suppressed: 0 from 0)
