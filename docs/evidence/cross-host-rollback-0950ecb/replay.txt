@@ -1,0 +1,54 @@
+Candidate 0950ecb629a9da413b40e06450a16a626f4ead3c matched clean checkout, 188 files and Cargo.lock
+Verified wsl-oci 61731187524b429008ada84ad54e86f1 old -> rejected new -> old
+oci 0950ecb629a9da413b40e06450a16a626f4ead3c ba27dc2de38a69b6dd2f369ca58b1d71a551e27f5eaad7fb29311197e6e2a78e
+wsl 0950ecb629a9da413b40e06450a16a626f4ead3c 2e93f48b449cfe4f644e64298ee4df2e568f8c6e4e8878560cb0c4d98806984a
+Old 685558281ad32d88df0782e8bdd7207627e746dd41818cffaf7f51c2bbbc2c48 c07ab7f40c631cfd0eda4adbb091777fb5b30b9c28e23238d5249eb27494462f
+New 0b052e47c9652d50aaff34b6c4309b0b318d919bc1f605c797a1cbd43cce9782 4cef423ec0a43c584611429f2a8b4a3155b5c264aae83785fe6270e2efc6a1c4
+One post-rollback echo, 64 bytes each way. Both authenticated CLOSE. No live keys.
+SHA256=2f2e0f4b51272f8b001ca628b63a9a0ab8dc068c442dfc09e150e7cd4d6e4258
+Receipt SHA-256 fc8d281a9f092ddf9fb3c8e22bb6f3c9104a8d12526b47492d652aa48a12b4d5
+UTC 2026-12-17T11:26:47.008939+00:00 2026-12-17T11:26:49.089522+00:00
+oci setup 136.003643 s, run 0.709262 s
+wsl setup 86.083854 s, run 2.080533 s
+OCI baseline server pid 526645 exit 0 elapsed 0.030436 s
+OCI baseline client pid 526649 exit 0 elapsed 0.012778 s
+OCI rejected generation pid 526655 exit 1 elapsed 0.004025 s
+OCI reactivated server pid 526660 exit 0 elapsed 0.259085 s
+WSL fresh client pid 2334 exit 0 elapsed 0.203142 s
+Failed PID absent at 3541685.182553245 before restart 3541685.182564765
+Host record digests match both readbacks. Controller exit 0.
+rejected scope wrong scope
+rejected worker.meta.commit host evidence
+rejected controller.elf_after host ELF
+rejected controller.forward_verified controller cleanup or forwarding
+rejected controller.worker_exit SSH or local worker status
+rejected controller.run_id run ID
+rejected controller.old.ca_pem trust mismatch
+rejected controller.used.pin_json trust mismatch
+rejected worker.acknowledged stage order
+rejected worker.old.revoked trust or expiry
+rejected worker.fault_mode generation or fault
+rejected worker.rejected.exit wrong startup exit
+rejected worker.rejected.proc_absent process or arguments
+rejected worker.rejected.report.kem.executed_jobs fault metrics
+rejected worker.pid_absent_at stage order
+rejected worker.active generation or fault
+rejected worker.active_trust.auth trust mismatch
+rejected worker.restart.owned_loopback endpoint metrics
+rejected worker.restart.exe_matches endpoint metrics
+rejected worker.restart.binding_hash_sha256 session pairing or freshness
+rejected controller.restart.payload_bytes endpoint metrics
+rejected controller.restart.messages endpoint metrics
+rejected controller.restart.authenticated_close endpoint metrics
+rejected worker.restart.authenticated_close endpoint metrics
+rejected worker.restart.admission_released endpoint metrics
+rejected worker.restart.auth_key_closed endpoint metrics
+rejected worker.restart.live_keys endpoint metrics
+rejected controller.finished host deadline
+rejected missing readback archive inventory
+rejected readback.json independent readback mismatch
+rejected controller.exit outer exit code
+rejected new.stderr startup stream
+rejected new.stdout startup stream
+rejected Spiral-rollback-wsl-oci-0950ecb.json.sha256 receipt digest
+Negative controls rejected 34
