@@ -27,7 +27,8 @@ Unless explicitly marked historical, the rows below refer to the source above. A
 | Local reconnect after interruption | After the planned interruption and process cleanup, a fresh loopback probe on Linux x86-64 verified one 16,384-byte echo and closed both sides with authenticated CLOSE. The probe exited 0 with active, pending and live keys all at 0. [Restart log](evidence/reconnect-0950ecb/probe.stdout.jsonl) · [Receipt](evidence/reconnect-0950ecb/receipt.json) | The restarted probe hosted both endpoints in one process and generated a fresh CA, leaf certificate, signing key and pin. Service restart with the original identity, independent endpoint restarts and session resumption remain unverified in this run. The interrupted run still failed its normal readback. [Interrupt archive](evidence/reconnect-0950ecb/interrupt.tar.gz) · [Readback](evidence/reconnect-0950ecb/replay.txt) |
 | Recovery | The functional job logged `rust-key-operations PASS` and `rust-key-recovery PASS`. The [pinned runner](https://github.com/1xvn/Spiral-KEM/blob/0950ecb629a9da413b40e06450a16a626f4ead3c/ci/validate.py#L170-L181) requires at least 11 and 20 cases, respectively. The [exit check](https://github.com/1xvn/Spiral-KEM/blob/0950ecb629a9da413b40e06450a16a626f4ead3c/ci/evidence.py#L43-L45) requires zero. | The receipt supplies report hashes. Individual recovery results and the hosted ELF digest were unavailable in that receipt. See the separate host drill below. |
 | Cross-host restored test identity | OCI AArch64 restored the disposable Ed25519 signing seed and TLS private key from encrypted backups to new paths. Both public fingerprints matched. The WSL2 x86-64 client retained its CA and pin from before backup and verified one 64-byte echo through an SSH loopback forward. Both endpoints completed authenticated CLOSE and exited 0 with zero live keys. [Receipt](evidence/restore-0950ecb/Spiral-restored-wsl-oci-0950ecb.json) · [Drill record](evidence/restore-0950ecb/README.md) | Identity continuity applies to this fixture from before backup through the restored connection. The host ELF digests are reported in the receipt. Independent rehashing requires the original executables. Separate custody and production recovery remain unverified. |
-| Local staging rollback | On Debian x86-64 the new test generation exited 1 with `Error: Input` before reporting a listener. After reaping it, the runner restarted the previous approved test generation. A fresh client retained the prior CA and pin, verified one 64-byte echo and completed authenticated CLOSE with the server. Both endpoints exited 0 with zero live keys. [Startup rejection](evidence/rollback-0950ecb/new.stdout) · [Receipt](evidence/rollback-0950ecb/receipt.json) | One cold rollback between two disposable key generations with the same release binary. Target-host rollback, changes of software version and restoration of service data remain unverified. [Drill record](evidence/rollback-0950ecb/README.md) |
+| Local staging rollback | On Debian x86-64 the new test generation exited 1 with `Error: Input` before reporting a listener. After reaping it, the runner restarted the previous approved test generation. A fresh client retained the prior CA and pin, verified one 64-byte echo and completed authenticated CLOSE with the server. Both endpoints exited 0 with zero live keys. [Startup rejection](evidence/rollback-0950ecb/new.stdout) · [Receipt](evidence/rollback-0950ecb/receipt.json) | One cold rollback between two disposable key generations with the same release binary. This run used one Debian host. The next row covers the two-host drill. [Drill record](evidence/rollback-0950ecb/README.md) |
+| Cross-host staging rollback | On OCI AArch64, the new test identity failed to start (exit 1). The runner confirmed the failed PID was gone before restarting the previous approved identity. WSL2 Ubuntu 24.04 x86-64 retained its CA and pin, verified one 64-byte echo and completed authenticated CLOSE on both endpoints. Both exited 0 with zero live keys. [Drill and limits](evidence/cross-host-rollback-0950ecb/README.md) · [Replay](evidence/cross-host-rollback-0950ecb/replay.txt) | One cold restart using the same OCI release binary. The archive includes the failed startup streams and both host readback digests. Successful endpoint logs and ELFs stayed on the hosts. Software rollback, service data recovery and production approval remain unverified. |
 
 ### Evidence commits added after publication
 
@@ -105,8 +106,8 @@ The [extended cryptographic checks](CRYPTO_EVIDENCE.ko.md#5-재현-범위) also 
 
 From the root of a clean documentation checkout, use Bash, Git and Python 3.12.
 This block checks the committed checksums and reproduces the saved offline outputs
-for the restart, restore and rollback. It uses the candidate source for the reconnect
-reader and for the restore source and lock-file check. The successful rollback endpoint
+for the restart, restore and both rollback drills. It checks the candidate source and lock file
+for the cross-host records and uses the candidate reconnect reader. Successful rollback endpoint
 streams and cross-host ELF files require separate access.
 
 ```bash
@@ -116,7 +117,7 @@ pin=0950ecb629a9da413b40e06450a16a626f4ead3c
 lab=$(mktemp -d)
 git worktree add --quiet --detach "$lab/src" "$pin"
 trap 'git worktree remove "$lab/src"; rmdir "$lab"' EXIT
-for suite in reconnect restore rollback; do
+for suite in reconnect restore rollback cross-host-rollback; do
   (cd "$ev/$suite-0950ecb" && sha256sum -c SHA256SUMS)
 done
 (
@@ -127,6 +128,7 @@ PYTHONPATH="$lab/src/protocol_rust/validation" \
   python3 -B "$ev/reconnect-0950ecb/replay.py" | cmp - "$ev/reconnect-0950ecb/replay.txt"
 python3 -I -B "$ev/restore-0950ecb/replay.py" "$lab/src" | cmp - "$ev/restore-0950ecb/replay.txt"
 python3 -I -B "$ev/rollback-0950ecb/replay.py" | cmp - "$ev/rollback-0950ecb/replay.txt"
+python3 -I -B "$ev/cross-host-rollback-0950ecb/replay.py" "$lab/src" | cmp - "$ev/cross-host-rollback-0950ecb/replay.txt"
 test -z "$(git -C "$lab/src" status --porcelain)"
 ```
 
