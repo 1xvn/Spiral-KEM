@@ -1,0 +1,76 @@
+old 2605059a9545741d0f1764966408c30dfa3a1048 matched clean checkout, 182 files and Cargo.lock
+new 0950ecb629a9da413b40e06450a16a626f4ead3c matched clean checkout, 188 files and Cargo.lock
+Verified wsl-oci de609026bc2ec4cb97f903d22b706f5f old -> rejected new -> old
+oci new 0950ecb629a9da413b40e06450a16a626f4ead3c new/target/release/spiral-lab 851846ea255c1c5e95b364387ce56e8eea9555adddd5c1ca6bf701890ec8cc5b
+oci old 2605059a9545741d0f1764966408c30dfa3a1048 old/target/release/spiral-lab 8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a
+wsl new 0950ecb629a9da413b40e06450a16a626f4ead3c new/target/release/spiral-lab e31cdf73c23d21413b85dec043f200e3df85d469cf3620c0898c5b0826ce1b40
+Running old ELF SHA256=8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a
+Old d0388063373f129a9cd26bcc452b946a77392721c7d8afda43c5a59d5cc28103 004f32cd23c27fc6d6b8fda5dc24386a33e7cab78c9366d6604d2e748878bfe0
+New e5af6002a894df861b730c5b9e0bdf9d30c6581535517d9cce4e33ceb6152c3b 0333a5d8e1c78014f4214c9a1a169b808ed19a399adb1046879cd81375f16032
+One post-rollback echo, 64 bytes each way. Both authenticated CLOSE. No live keys.
+SHA256=73e08ee76a8312a52c4f16fe853309f8a8ae3b4e878f8edd31ddc79d125817a3
+Receipt SHA-256 e4c45f17cd4041b750ee7838da25e0d7f09eb2897ed72d4059b0fc38ed9cdec1
+UTC 2026-12-19T09:50:20.585141+00:00 2026-12-19T09:50:23.151661+00:00
+oci run 1.019534 s
+new new/target/release/spiral-lab 851846ea255c1c5e95b364387ce56e8eea9555adddd5c1ca6bf701890ec8cc5b setup 136.417000 s build exit 0 contracts 13 exit 0
+old old/target/release/spiral-lab 8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a setup 129.510618 s build exit 0 contracts 13 exit 0
+wsl run 2.566460 s
+new new/target/release/spiral-lab e31cdf73c23d21413b85dec043f200e3df85d469cf3620c0898c5b0826ce1b40 setup 109.561930 s build exit 0 contracts 13 exit 0
+OCI baseline server pid 547670 exit 0 elapsed 0.054780 s
+  old/target/release/spiral-lab 8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a auth d0388063373f129a9cd26bcc452b946a77392721c7d8afda43c5a59d5cc28103 TLS 004f32cd23c27fc6d6b8fda5dc24386a33e7cab78c9366d6604d2e748878bfe0
+  live ELF 8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a
+OCI baseline client pid 547674 exit 0 elapsed 0.022210 s
+  new/target/release/spiral-lab 851846ea255c1c5e95b364387ce56e8eea9555adddd5c1ca6bf701890ec8cc5b auth d0388063373f129a9cd26bcc452b946a77392721c7d8afda43c5a59d5cc28103 TLS 004f32cd23c27fc6d6b8fda5dc24386a33e7cab78c9366d6604d2e748878bfe0
+OCI rejected generation pid 547680 exit 1 elapsed 0.016811 s
+  new/target/release/spiral-lab 851846ea255c1c5e95b364387ce56e8eea9555adddd5c1ca6bf701890ec8cc5b auth e5af6002a894df861b730c5b9e0bdf9d30c6581535517d9cce4e33ceb6152c3b TLS 0333a5d8e1c78014f4214c9a1a169b808ed19a399adb1046879cd81375f16032
+OCI reactivated server pid 547685 exit 0 elapsed 0.436434 s
+  old/target/release/spiral-lab 8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a auth d0388063373f129a9cd26bcc452b946a77392721c7d8afda43c5a59d5cc28103 TLS 004f32cd23c27fc6d6b8fda5dc24386a33e7cab78c9366d6604d2e748878bfe0
+  live ELF 8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a
+WSL fresh client pid 3460 exit 0 elapsed 0.199794 s
+  new/target/release/spiral-lab e31cdf73c23d21413b85dec043f200e3df85d469cf3620c0898c5b0826ce1b40 auth d0388063373f129a9cd26bcc452b946a77392721c7d8afda43c5a59d5cc28103 TLS 004f32cd23c27fc6d6b8fda5dc24386a33e7cab78c9366d6604d2e748878bfe0
+Failed PID absent at 3708698.463627122 before restart 3708698.463638482
+Host record digests match both readbacks. Controller exit 0.
+rejected scope wrong scope
+rejected worker.meta.builds.new.commit unexpected build
+rejected worker.meta.builds.new.binary_sha256 identical server ELFs
+rejected controller.elf_after.new ELF changed
+rejected worker.elf_after.old ELF changed
+rejected worker.before.server.proc_sha256 endpoint metrics
+rejected worker.before.client.executable.path executable, source or identity mismatch
+rejected worker.rejected.executable.source executable, source or identity mismatch
+rejected worker.rejected.executable.auth executable, source or identity mismatch
+rejected worker.restart.executable.tls executable, source or identity mismatch
+rejected worker.restart.proc_sha256 endpoint metrics
+rejected controller.restart.executable.sha256 executable, source or identity mismatch
+rejected controller.forward_verified controller cleanup or forwarding
+rejected controller.worker_exit SSH or local worker status
+rejected controller.run_id run ID
+rejected controller.old.ca_pem trust mismatch
+rejected controller.used.pin_json trust mismatch
+rejected worker.acknowledged stage order
+rejected worker.old.revoked trust or expiry
+rejected worker.fault_mode generation or fault
+rejected worker.rejected.exit wrong startup exit
+rejected worker.rejected.proc_absent process or arguments
+rejected worker.rejected.report.kem.executed_jobs fault metrics
+rejected worker.pid_absent_at stage order
+rejected worker.active generation or fault
+rejected worker.active_trust.auth trust mismatch
+rejected worker.restart.owned_loopback endpoint metrics
+rejected worker.restart.exe_matches endpoint metrics
+rejected worker.restart.binding_hash_sha256 session pairing or freshness
+rejected controller.restart.payload_bytes endpoint metrics
+rejected controller.restart.messages endpoint metrics
+rejected controller.restart.authenticated_close endpoint metrics
+rejected worker.restart.authenticated_close endpoint metrics
+rejected worker.restart.admission_released endpoint metrics
+rejected worker.restart.auth_key_closed endpoint metrics
+rejected worker.restart.live_keys endpoint metrics
+rejected controller.finished host deadline
+rejected missing readback archive inventory
+rejected readback.json independent readback mismatch
+rejected controller.exit outer exit code
+rejected new.stderr startup stream
+rejected new.stdout startup stream
+rejected Spiral-dual-rollback-wsl-oci.json.sha256 receipt digest
+Negative controls rejected 43
