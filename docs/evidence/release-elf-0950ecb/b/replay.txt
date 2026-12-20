@@ -1,0 +1,2 @@
+Candidate 0950ecb629a9da413b40e06450a16a626f4ead3c with 197 operations and 208 recovery source files
+Local capture verified c39bea7c8844bc66f84e14c58ed88e0d4d9c017b26c9c6e9c9f64636fce4f3af

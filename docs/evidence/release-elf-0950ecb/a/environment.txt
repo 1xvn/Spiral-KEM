@@ -1,0 +1,12 @@
+0950ecb629a9da413b40e06450a16a626f4ead3c
+0957078ad7cb9aab722ba2c862fa323b9185aa2c
+dc857320b82620cc20a0c357faf650589b1f10f84eb89b08df9e051165e694e9  spiral-lab
+d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428  protocol_rust/Cargo.lock
+90ef6023bb5f26977b11acee4b661b5492adc0db6260a4cc564bfeff28b8a2f1  protocol_rust/key_ops_tests.py
+ed97bd93833668debb16d212d78b82e85decf55efad0b0d7e549f353e69bc9e1  protocol_rust/key_recovery_tests.py
+ae1a9c122fe603d05794d28336b6c17ca6859f7a3d17bc2ac3e9b326c32fe091  protocol_rust/recovery_publication_drill.py
+Linux 6.18.64 x86_64
+Python 3.12.14
+strace -- version 6.13
+filesystem=overlayfs
+euid=1000
