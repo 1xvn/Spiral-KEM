@@ -1,0 +1,415 @@
+{
+  "cached": {
+    "new": {
+      "auth": "77428490e9c0e76fd69806de6bd08c0af766240555c525bde71224ad18164189",
+      "ca_pem": "b0ffd5c53c2a49aadb7ddc71295b096b1f921d36897de1744a027bf10faacb85",
+      "cert_chain": "91adada202f03e2fe0140a0f45c92430d4fb99e7aff93ad7ee49a78a42a42054",
+      "leaf_der": "f9fa5c756b14350efa20f09630ae72dc70ffc1c3f96e62811fb6e0a72a2dbe81",
+      "pin_expiry": 1797755661,
+      "pin_json": "d08633ab4ecc123fd01de4a9a59e294e6741a2dcc3cb3029542f4ff5f4d8d7ff",
+      "revoked": false,
+      "server_name": "spiral-lab.example",
+      "service": "spiral-research",
+      "tls": "73bc5d728cfa483a26cc128e53dccac56388e07ad746bcd11a24fad243003b19"
+    },
+    "old": {
+      "auth": "6ea162e01e4eccfefec9b865eea6c68b1dcd3b65740c0f222709b8007acba4a9",
+      "ca_pem": "4d863eb2df4a8b8ac07d0bd183035031f302467755adfa0dc356066a315f212c",
+      "cert_chain": "e47cb240e802ce99913f029f4b0ef7dd985e74002c7d3d7549715e895f334250",
+      "leaf_der": "52b135e7ab27838f32f16ceb709b2958be49efbf678e5f53c6bf01e4b58c83aa",
+      "pin_expiry": 1797755661,
+      "pin_json": "e14ad5225b577ecf97898f579f0c41da5ff8c9713bb2a5ca0d5d86e902642e5e",
+      "revoked": false,
+      "server_name": "spiral-lab.example",
+      "service": "spiral-research",
+      "tls": "7dc13b645c1f4f4a1ec948fda94d3478d541961b38dbe6e1eef38c5d5719cafe"
+    }
+  },
+  "cleaned": true,
+  "clients": {
+    "new": {
+      "argv": [
+        "spiral-lab",
+        "client",
+        "--name",
+        "spiral-lab.example",
+        "--service",
+        "spiral-research",
+        "--port",
+        "43994",
+        "--connections",
+        "1",
+        "--messages",
+        "1",
+        "--workers",
+        "1",
+        "--payload",
+        "64",
+        "--pipeline",
+        "1",
+        "--ca",
+        "<test>/new/ca.pem",
+        "--pin",
+        "<test>/new/pin.json"
+      ],
+      "authenticated_close": true,
+      "binding_hash_sha256": "fa640ec633917d63c1c5f5dd892c281fd3dfbc99cf6f23e47aa7cc1dc2cf531f",
+      "connections": 1,
+      "executable": {
+        "auth": "77428490e9c0e76fd69806de6bd08c0af766240555c525bde71224ad18164189",
+        "method": "fd-exec-v1",
+        "path": "new/target/release/spiral-lab",
+        "sha256": "e31cdf73c23d21413b85dec043f200e3df85d469cf3620c0898c5b0826ce1b40",
+        "source": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+        "tls": "73bc5d728cfa483a26cc128e53dccac56388e07ad746bcd11a24fad243003b19"
+      },
+      "executed_jobs": 1,
+      "exit": 0,
+      "live_keys": 0,
+      "messages": 1,
+      "payload_bytes": 64,
+      "pid": 1993,
+      "proc_absent": true,
+      "reaped": 1283.66859063,
+      "rejected_jobs": 0,
+      "role": "client",
+      "session_id_sha256": "fcbeab7bb1dc15089fedd17783c5f30fe6fed71131d762d6760335d181757b4c",
+      "start": 1283.477160097,
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4974488877598a23b18bf584523d39a8b067d18f8cc5fdb9a40cdef05add40ef",
+      "transcript_hash_sha256": "dbdd7074f9f18aa3c7562ac48422917b8a6a1622565ecb06247e41ac90212046"
+    },
+    "old": {
+      "argv": [
+        "spiral-lab",
+        "client",
+        "--name",
+        "spiral-lab.example",
+        "--service",
+        "spiral-research",
+        "--port",
+        "43994",
+        "--connections",
+        "1",
+        "--messages",
+        "1",
+        "--workers",
+        "1",
+        "--payload",
+        "64",
+        "--pipeline",
+        "1",
+        "--ca",
+        "<test>/old/ca.pem",
+        "--pin",
+        "<test>/old/pin.json"
+      ],
+      "authenticated_close": true,
+      "binding_hash_sha256": "7105604e9d20f6bf92754efeff255c0093e3bbcfca1c8b2b33b4e194bf95bf97",
+      "connections": 1,
+      "executable": {
+        "auth": "6ea162e01e4eccfefec9b865eea6c68b1dcd3b65740c0f222709b8007acba4a9",
+        "method": "fd-exec-v1",
+        "path": "new/target/release/spiral-lab",
+        "sha256": "e31cdf73c23d21413b85dec043f200e3df85d469cf3620c0898c5b0826ce1b40",
+        "source": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+        "tls": "7dc13b645c1f4f4a1ec948fda94d3478d541961b38dbe6e1eef38c5d5719cafe"
+      },
+      "executed_jobs": 1,
+      "exit": 0,
+      "live_keys": 0,
+      "messages": 1,
+      "payload_bytes": 64,
+      "pid": 1998,
+      "proc_absent": true,
+      "reaped": 1283.952205573,
+      "rejected_jobs": 0,
+      "role": "client",
+      "session_id_sha256": "762acdb554e361708d08ec9d93e691321d5a1f4c8af17db586f6ba92d32cb591",
+      "start": 1283.763437171,
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7de7945adb50638582a48265618c6f09cb7561fa0317fb106b18abd91d5566be",
+      "transcript_hash_sha256": "99577668eb0891be50131eac55e07564a3821136ef27fc91a667a38f2c4e9418"
+    }
+  },
+  "finished": 1284.233079112,
+  "finished_utc": "2026-12-20T07:34:21.907299+00:00",
+  "forward_verified": true,
+  "limits": {
+    "bytes_each_way": 64,
+    "client_s": 40,
+    "connections_per_build": 1,
+    "echoes_per_connection": 1,
+    "fixture_lifetime_s": 3600,
+    "order": [
+      "new",
+      "old"
+    ],
+    "readiness_s": 5,
+    "remote_s": 120,
+    "server_s": 60,
+    "total_s": 150,
+    "trials": 1,
+    "workers": 1
+  },
+  "meta": {
+    "builds": {
+      "new": {
+        "binary_sha256": "e31cdf73c23d21413b85dec043f200e3df85d469cf3620c0898c5b0826ce1b40",
+        "cargo_lock_sha256": "d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428",
+        "commit": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+        "files": 188,
+        "path": "new/target/release/spiral-lab",
+        "source_sha256": "477e7ee0662fdda359a2927431e75b50fd52651ec7e490c8a809ab4ff3b9a920",
+        "tree": "0957078ad7cb9aab722ba2c862fa323b9185aa2c"
+      }
+    },
+    "helpers": {
+      "builds.py": "41933ba144a385ca778e47898616aba6f6fb23419bf14568b76b9b78c9cb238f",
+      "evidence.py": "415735bbfdf757e43a63fc95b05c233e77bec789740eb4f24d7123ef6492386f",
+      "limits.json": "27b0d8b4d141344fec711ceb173cb53146f6a68d8aca61fdebe8f5e0b3c0ea50",
+      "rollback.py": "97c694b224e237649c9cdc083c766c69ce885f99fa0ea28213ff838022ce48ae"
+    },
+    "role": "wsl",
+    "runner": "01fb5198338b187b4b2c9b05e2ed7dcd12371076743a2f8a49d189a08c668c0d",
+    "system": {
+      "arch": "x86_64",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "os": "ubuntu",
+      "version": "24.04"
+    }
+  },
+  "port": 43994,
+  "readback": "5bbc523a7317f7af1675452a885908a68daa531df318a8cba338a34fbed8e772",
+  "run_id": "7958df6d4856e4a9ee66e6062e981a51",
+  "schema": "spiral-post-traffic/v1",
+  "scope": "wsl-oci",
+  "ssh_exit": 0,
+  "ssh_gone": true,
+  "started": 1281.472463131,
+  "started_utc": "2026-12-20T07:34:19.522446+00:00",
+  "stored": 1283.427781786,
+  "used": {
+    "new": {
+      "auth": "77428490e9c0e76fd69806de6bd08c0af766240555c525bde71224ad18164189",
+      "ca_pem": "b0ffd5c53c2a49aadb7ddc71295b096b1f921d36897de1744a027bf10faacb85",
+      "cert_chain": "91adada202f03e2fe0140a0f45c92430d4fb99e7aff93ad7ee49a78a42a42054",
+      "leaf_der": "f9fa5c756b14350efa20f09630ae72dc70ffc1c3f96e62811fb6e0a72a2dbe81",
+      "pin_expiry": 1797755661,
+      "pin_json": "d08633ab4ecc123fd01de4a9a59e294e6741a2dcc3cb3029542f4ff5f4d8d7ff",
+      "revoked": false,
+      "server_name": "spiral-lab.example",
+      "service": "spiral-research",
+      "tls": "73bc5d728cfa483a26cc128e53dccac56388e07ad746bcd11a24fad243003b19"
+    },
+    "old": {
+      "auth": "6ea162e01e4eccfefec9b865eea6c68b1dcd3b65740c0f222709b8007acba4a9",
+      "ca_pem": "4d863eb2df4a8b8ac07d0bd183035031f302467755adfa0dc356066a315f212c",
+      "cert_chain": "e47cb240e802ce99913f029f4b0ef7dd985e74002c7d3d7549715e895f334250",
+      "leaf_der": "52b135e7ab27838f32f16ceb709b2958be49efbf678e5f53c6bf01e4b58c83aa",
+      "pin_expiry": 1797755661,
+      "pin_json": "e14ad5225b577ecf97898f579f0c41da5ff8c9713bb2a5ca0d5d86e902642e5e",
+      "revoked": false,
+      "server_name": "spiral-lab.example",
+      "service": "spiral-research",
+      "tls": "7dc13b645c1f4f4a1ec948fda94d3478d541961b38dbe6e1eef38c5d5719cafe"
+    }
+  },
+  "worker": {
+    "acknowledged": 3786936.370175755,
+    "approved": {
+      "new": {
+        "auth": "77428490e9c0e76fd69806de6bd08c0af766240555c525bde71224ad18164189",
+        "ca_pem": "b0ffd5c53c2a49aadb7ddc71295b096b1f921d36897de1744a027bf10faacb85",
+        "cert_chain": "91adada202f03e2fe0140a0f45c92430d4fb99e7aff93ad7ee49a78a42a42054",
+        "leaf_der": "f9fa5c756b14350efa20f09630ae72dc70ffc1c3f96e62811fb6e0a72a2dbe81",
+        "pin_expiry": 1797755661,
+        "pin_json": "d08633ab4ecc123fd01de4a9a59e294e6741a2dcc3cb3029542f4ff5f4d8d7ff",
+        "revoked": false,
+        "server_name": "spiral-lab.example",
+        "service": "spiral-research",
+        "tls": "73bc5d728cfa483a26cc128e53dccac56388e07ad746bcd11a24fad243003b19"
+      },
+      "old": {
+        "auth": "6ea162e01e4eccfefec9b865eea6c68b1dcd3b65740c0f222709b8007acba4a9",
+        "ca_pem": "4d863eb2df4a8b8ac07d0bd183035031f302467755adfa0dc356066a315f212c",
+        "cert_chain": "e47cb240e802ce99913f029f4b0ef7dd985e74002c7d3d7549715e895f334250",
+        "leaf_der": "52b135e7ab27838f32f16ceb709b2958be49efbf678e5f53c6bf01e4b58c83aa",
+        "pin_expiry": 1797755661,
+        "pin_json": "e14ad5225b577ecf97898f579f0c41da5ff8c9713bb2a5ca0d5d86e902642e5e",
+        "revoked": false,
+        "server_name": "spiral-lab.example",
+        "service": "spiral-research",
+        "tls": "7dc13b645c1f4f4a1ec948fda94d3478d541961b38dbe6e1eef38c5d5719cafe"
+      }
+    },
+    "cleaned": true,
+    "finished": 3786937.078121981,
+    "gone": {
+      "new": 3786936.639385138,
+      "old": 3786936.939883272
+    },
+    "meta": {
+      "builds": {
+        "new": {
+          "binary_sha256": "851846ea255c1c5e95b364387ce56e8eea9555adddd5c1ca6bf701890ec8cc5b",
+          "cargo_lock_sha256": "d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428",
+          "commit": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+          "files": 188,
+          "path": "new/target/release/spiral-lab",
+          "source_sha256": "477e7ee0662fdda359a2927431e75b50fd52651ec7e490c8a809ab4ff3b9a920",
+          "tree": "0957078ad7cb9aab722ba2c862fa323b9185aa2c"
+        },
+        "old": {
+          "binary_sha256": "8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a",
+          "cargo_lock_sha256": "e3e37d684e40ae9b1a977cba14de249d5856442ae29e707259c4e6232b8b8436",
+          "commit": "2605059a9545741d0f1764966408c30dfa3a1048",
+          "files": 182,
+          "path": "old/target/release/spiral-lab",
+          "source_sha256": "e81ba0a061f8d4249e4ce7ddc288a278b38124d245d62334510e59841817a588",
+          "tree": "c8cfa5e8921b3ece921efb14d213cb16dd20e5fc"
+        }
+      },
+      "helpers": {
+        "builds.py": "41933ba144a385ca778e47898616aba6f6fb23419bf14568b76b9b78c9cb238f",
+        "evidence.py": "415735bbfdf757e43a63fc95b05c233e77bec789740eb4f24d7123ef6492386f",
+        "limits.json": "27b0d8b4d141344fec711ceb173cb53146f6a68d8aca61fdebe8f5e0b3c0ea50",
+        "rollback.py": "97c694b224e237649c9cdc083c766c69ce885f99fa0ea28213ff838022ce48ae"
+      },
+      "role": "oci",
+      "runner": "01fb5198338b187b4b2c9b05e2ed7dcd12371076743a2f8a49d189a08c668c0d",
+      "system": {
+        "arch": "aarch64",
+        "kernel": "7.0.0-1013-oracle",
+        "os": "ubuntu",
+        "version": "24.04"
+      }
+    },
+    "readback": "2c9427b436240fb9de730b5e1e8e3c6baa3f9562302632e29acc3fc66540a69b",
+    "servers": {
+      "new": {
+        "admission_released": true,
+        "argv": [
+          "spiral-lab",
+          "server",
+          "--name",
+          "spiral-lab.example",
+          "--service",
+          "spiral-research",
+          "--port",
+          "39401",
+          "--connections",
+          "1",
+          "--messages",
+          "1",
+          "--workers",
+          "1",
+          "--cert",
+          "<test>/new/cert.pem",
+          "--key",
+          "<test>/new/key.pem",
+          "--auth",
+          "<test>/new/auth.bin"
+        ],
+        "auth_key_closed": true,
+        "authenticated_close": true,
+        "binding_hash_sha256": "fa640ec633917d63c1c5f5dd892c281fd3dfbc99cf6f23e47aa7cc1dc2cf531f",
+        "connections": 1,
+        "exe_matches": true,
+        "executable": {
+          "auth": "77428490e9c0e76fd69806de6bd08c0af766240555c525bde71224ad18164189",
+          "method": "fd-exec-v1",
+          "path": "new/target/release/spiral-lab",
+          "sha256": "851846ea255c1c5e95b364387ce56e8eea9555adddd5c1ca6bf701890ec8cc5b",
+          "source": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+          "tls": "73bc5d728cfa483a26cc128e53dccac56388e07ad746bcd11a24fad243003b19"
+        },
+        "executed_jobs": 2,
+        "exit": 0,
+        "live_keys": 0,
+        "messages": 1,
+        "owned_loopback": true,
+        "pid": 557405,
+        "proc_absent": true,
+        "proc_sha256": "851846ea255c1c5e95b364387ce56e8eea9555adddd5c1ca6bf701890ec8cc5b",
+        "ready": {
+          "listening": 39401,
+          "loopback_only": true
+        },
+        "ready_at": 3786936.383101778,
+        "reaped": 3786936.634094352,
+        "rejected_jobs": 0,
+        "role": "server",
+        "session_id_sha256": "fcbeab7bb1dc15089fedd17783c5f30fe6fed71131d762d6760335d181757b4c",
+        "start": 3786936.371534802,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "d7e44e0a3e868575fc6880795d80300c5518b8d0b854c1011a0e288f87355db3",
+        "transcript_hash_sha256": "dbdd7074f9f18aa3c7562ac48422917b8a6a1622565ecb06247e41ac90212046"
+      },
+      "old": {
+        "admission_released": true,
+        "argv": [
+          "spiral-lab",
+          "server",
+          "--name",
+          "spiral-lab.example",
+          "--service",
+          "spiral-research",
+          "--port",
+          "39401",
+          "--connections",
+          "1",
+          "--messages",
+          "1",
+          "--workers",
+          "1",
+          "--cert",
+          "<test>/old/cert.pem",
+          "--key",
+          "<test>/old/key.pem",
+          "--auth",
+          "<test>/old/auth.bin"
+        ],
+        "auth_key_closed": true,
+        "authenticated_close": true,
+        "binding_hash_sha256": "7105604e9d20f6bf92754efeff255c0093e3bbcfca1c8b2b33b4e194bf95bf97",
+        "connections": 1,
+        "exe_matches": true,
+        "executable": {
+          "auth": "6ea162e01e4eccfefec9b865eea6c68b1dcd3b65740c0f222709b8007acba4a9",
+          "method": "fd-exec-v1",
+          "path": "old/target/release/spiral-lab",
+          "sha256": "8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a",
+          "source": "2605059a9545741d0f1764966408c30dfa3a1048",
+          "tls": "7dc13b645c1f4f4a1ec948fda94d3478d541961b38dbe6e1eef38c5d5719cafe"
+        },
+        "executed_jobs": 2,
+        "exit": 0,
+        "live_keys": 0,
+        "messages": 1,
+        "owned_loopback": true,
+        "pid": 557410,
+        "proc_absent": true,
+        "proc_sha256": "8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a",
+        "ready": {
+          "listening": 39401,
+          "loopback_only": true
+        },
+        "ready_at": 3786936.688607296,
+        "reaped": 3786936.935059449,
+        "rejected_jobs": 0,
+        "role": "server",
+        "session_id_sha256": "762acdb554e361708d08ec9d93e691321d5a1f4c8af17db586f6ba92d32cb591",
+        "start": 3786936.676270317,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "9417ae4e52cdee30ee0ce3b5c4e66feb5fe0e7b9616b04d3f21c0a53ae32c70f",
+        "transcript_hash_sha256": "99577668eb0891be50131eac55e07564a3821136ef27fc91a667a38f2c4e9418"
+      }
+    },
+    "started": 3786935.96220294
+  }
+}

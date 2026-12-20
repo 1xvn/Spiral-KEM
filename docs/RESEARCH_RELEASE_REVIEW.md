@@ -29,7 +29,8 @@ Unless explicitly marked historical, the rows below refer to the source above. A
 | Cross-host restored test identity | OCI AArch64 restored the disposable Ed25519 signing seed and TLS private key from encrypted backups to new paths. Both public fingerprints matched. The WSL2 x86-64 client retained its CA and pin from before backup and verified one 64-byte echo through an SSH loopback forward. Both endpoints completed authenticated CLOSE and exited 0 with zero live keys. [Receipt](evidence/restore-0950ecb/Spiral-restored-wsl-oci-0950ecb.json) · [Drill record](evidence/restore-0950ecb/README.md) | Identity continuity applies to this fixture from before backup through the restored connection. The host ELF digests are reported in the receipt. Independent rehashing requires the original executables. Separate custody and production recovery remain unverified. |
 | Local staging rollback | On Debian x86-64 the new test generation exited 1 with `Error: Input` before reporting a listener. After reaping it, the runner restarted the previous approved test generation. A fresh client retained the prior CA and pin, verified one 64-byte echo and completed authenticated CLOSE with the server. Both endpoints exited 0 with zero live keys. [Startup rejection](evidence/rollback-0950ecb/new.stdout) · [Receipt](evidence/rollback-0950ecb/receipt.json) | One cold rollback between two disposable key generations with the same release binary. This run used one Debian host. The next row covers the two-host drill. [Drill record](evidence/rollback-0950ecb/README.md) |
 | Cross-host staging rollback | On OCI AArch64, the new test identity failed to start (exit 1). The runner confirmed the failed PID was gone before restarting the previous approved identity. WSL2 Ubuntu 24.04 x86-64 retained its CA and pin, verified one 64-byte echo and completed authenticated CLOSE on both endpoints. Both exited 0 with zero live keys. [Drill and limits](evidence/cross-host-rollback-0950ecb/README.md) · [Replay](evidence/cross-host-rollback-0950ecb/replay.txt) | One cold restart using the same OCI release binary. The archive includes the failed startup streams and both host readback digests. Successful endpoint logs and ELFs stayed on the hosts. |
-| Cross-host rollback between releases | OCI ran historical `2605059` before and after a planned startup rejection of `0950ecb` (exit 1). Both live server ELF hashes matched the earlier build. A fresh `0950ecb` WSL client retained its CA and pin, authenticated the restarted server, verified one 64-byte echo and completed authenticated CLOSE. Both endpoints exited 0 with zero live keys. [Builds and timeline](evidence/dual-release-rollback/README.md) · [Replay](evidence/dual-release-rollback/replay.txt) | One cold restart with disposable identities. The baseline client ran on OCI. The new server never reported readiness. Rollback after traffic on the new build, service data recovery and production use remain unverified. |
+| Cross-host rollback between releases | OCI ran historical `2605059` before and after a planned startup rejection of `0950ecb` (exit 1). Both live server ELF hashes matched the earlier build. A fresh `0950ecb` WSL client retained its CA and pin, authenticated the restarted server, verified one 64-byte echo and completed authenticated CLOSE. Both endpoints exited 0 with zero live keys. [Builds and timeline](evidence/dual-release-rollback/README.md) · [Replay](evidence/dual-release-rollback/replay.txt) | One cold restart with disposable identities. The baseline client ran on OCI. The new server never reported readiness. This drill stopped at startup rejection before returning to the earlier server. |
+| Cross-host rollback after traffic | In a separate trial, WSL verified one 64-byte echo and authenticated CLOSE on OCI `0950ecb`. After the new server exited and its listener was gone, a fresh WSL client used the previously cached CA and pin for historical `2605059` and verified the same exchange. All four processes exited 0 with zero live KEM keys. [Builds and sequence](evidence/post-traffic-rollback/README.md) · [Receipt](evidence/post-traffic-rollback/submitted/receipt.json) · [Replay](evidence/post-traffic-rollback/replay.txt) | One planned cold transition with disposable test identities. The recorded ELF hashes match the preceding drill. Service continuity, data recovery and production use remain unverified. |
 
 ### Evidence commits added after publication
 
@@ -107,7 +108,7 @@ The [extended cryptographic checks](CRYPTO_EVIDENCE.ko.md#5-재현-범위) also 
 
 From the root of a clean documentation checkout, use Bash, Git and Python 3.12.
 This block checks the committed checksums and reproduces the saved offline outputs
-for the restart, restore and three rollback drills. The two-build replay checks both
+for the restart, restore and four rollback drills. The two-build replay checks both
 source revisions and lock files. The reconnect replay uses the candidate reader.
 Successful rollback endpoint streams and cross-host ELF files require separate access.
 
@@ -121,6 +122,7 @@ trap 'git worktree remove "$lab/src"; rmdir "$lab"' EXIT
 git worktree add --quiet --detach "$lab/old" 2605059a9545741d0f1764966408c30dfa3a1048
 trap 'git worktree remove "$lab/old"; git worktree remove "$lab/src"; rmdir "$lab"' EXIT
 (cd "$ev/dual-release-rollback" && sha256sum -c SHA256SUMS)
+(cd "$ev/post-traffic-rollback" && sha256sum -c SHA256SUMS && cd submitted && sha256sum -c SHA256SUMS)
 for suite in reconnect restore rollback cross-host-rollback; do
   (cd "$ev/$suite-0950ecb" && sha256sum -c SHA256SUMS)
 done
@@ -134,6 +136,7 @@ python3 -I -B "$ev/restore-0950ecb/replay.py" "$lab/src" | cmp - "$ev/restore-09
 python3 -I -B "$ev/rollback-0950ecb/replay.py" | cmp - "$ev/rollback-0950ecb/replay.txt"
 python3 -I -B "$ev/cross-host-rollback-0950ecb/replay.py" "$lab/src" | cmp - "$ev/cross-host-rollback-0950ecb/replay.txt"
 python3 -I -B "$ev/dual-release-rollback/replay.py" "$lab/old" "$lab/src" | cmp - "$ev/dual-release-rollback/replay.txt"
+python3 -I -B "$ev/post-traffic-rollback/replay.py" | cmp - "$ev/post-traffic-rollback/replay.txt"
 test -z "$(git -C "$lab/old" status --porcelain)"
 test -z "$(git -C "$lab/src" status --porcelain)"
 ```

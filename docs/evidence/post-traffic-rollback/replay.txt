@@ -1,0 +1,33 @@
+Matched receipt 31bb31e28f25ecc1977725512dfc4424638d54798a78c5c86f55a7ae396997ac controller and SSH exits 0
+Run 7958df6d4856e4a9ee66e6062e981a51 2026-12-20T07:34:19.522446+00:00 2026-12-20T07:34:21.907299+00:00
+oci elapsed 1.115919 s 2c9427b436240fb9de730b5e1e8e3c6baa3f9562302632e29acc3fc66540a69b
+wsl elapsed 2.760616 s 5bbc523a7317f7af1675452a885908a68daa531df318a8cba338a34fbed8e772
+new auth 77428490e9c0e76fd69806de6bd08c0af766240555c525bde71224ad18164189 TLS 73bc5d728cfa483a26cc128e53dccac56388e07ad746bcd11a24fad243003b19
+server 557405 0950ecb629a9da413b40e06450a16a626f4ead3c new/target/release/spiral-lab 851846ea255c1c5e95b364387ce56e8eea9555adddd5c1ca6bf701890ec8cc5b exit 0 elapsed 0.262560 s
+client 1993 0950ecb629a9da413b40e06450a16a626f4ead3c new/target/release/spiral-lab e31cdf73c23d21413b85dec043f200e3df85d469cf3620c0898c5b0826ce1b40 exit 0 elapsed 0.191431 s
+Verified one 64-byte echo, paired CLOSE, zero live keys. Listener gone at 3786936.639385138
+old auth 6ea162e01e4eccfefec9b865eea6c68b1dcd3b65740c0f222709b8007acba4a9 TLS 7dc13b645c1f4f4a1ec948fda94d3478d541961b38dbe6e1eef38c5d5719cafe
+server 557410 2605059a9545741d0f1764966408c30dfa3a1048 old/target/release/spiral-lab 8b88e8b0fd6b4d6fa267c31550bdce2ba0cff3a77a7e8739329cd6ade2e7155a exit 0 elapsed 0.258789 s
+client 1998 0950ecb629a9da413b40e06450a16a626f4ead3c new/target/release/spiral-lab e31cdf73c23d21413b85dec043f200e3df85d469cf3620c0898c5b0826ce1b40 exit 0 elapsed 0.188768 s
+Verified one 64-byte echo, paired CLOSE, zero live keys. Listener gone at 3786936.939883272
+Rejected worker.servers.new.exit - server results
+Rejected worker.servers.new.proc_absent - server results
+Rejected worker.servers.old.proc_sha256 - server results
+Rejected worker.servers.new.admission_released - server results
+Rejected worker.servers.old.auth_key_closed - server results
+Rejected worker.servers.old.live_keys - server results
+Rejected clients.new.payload_bytes - client results
+Rejected clients.old.messages - client results
+Rejected clients.new.authenticated_close - client results
+Rejected worker.servers.old.authenticated_close - server results
+Rejected clients.new.transcript_hash_sha256 - unpaired session
+Rejected used.old.auth - trust used
+Rejected worker.gone.new - server sequence
+Rejected stored - client sequence
+Rejected finished - elapsed time
+Rejected ssh_exit - SSH exit
+Rejected forward_verified - forward or cleanup
+Rejected worker.cleaned - forward or cleanup
+Rejected clients.old - incomplete phases
+Rejected readback - readback
+Rejected controls 20
