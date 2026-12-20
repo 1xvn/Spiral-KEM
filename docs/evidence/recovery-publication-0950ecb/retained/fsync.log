@@ -1,0 +1,2 @@
+fsync(8</tmp/spiral-publication.jQ6RVAl6/fixtures/spiral-key-ops-xewe5rtt/uncertain/.spiral-key-8b540d74bcdfda9205be899a1c366635.tmp>) = 0
+fsync(6</tmp/spiral-publication.jQ6RVAl6/fixtures/spiral-key-ops-xewe5rtt/uncertain>) = -1 EIO (Input/output error) (INJECTED)
