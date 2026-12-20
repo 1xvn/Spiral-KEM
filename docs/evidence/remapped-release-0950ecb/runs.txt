@@ -1,0 +1,149 @@
+a build exit 0 wall ns 66470471170 suites capture exit 0 wall ns 6938772529
+  ELF sha256 5b5d94d2dd1e90042bb45fd9a0413c37f4b85bd972fb44b322cb70454a5b58bf
+  raw stdout sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 stderr sha256 d1bbee10c1916ae9146051534ca5145af228b8a5219b155e39482b562fa767af
+  raw execve sha256 08100b540c8e45cecf447b04534cbf7468e942d9df41bb542ddd2add847138cc
+  compiler stderr excerpt
+    Compiling digest v0.11.3 (<lab>/src-a/third_party/rustcrypto/digest)
+    Compiling curve25519-dalek v5.0.0 (<lab>/src-a/third_party/rustcrypto/curve25519-dalek)
+    Compiling spiral-protocol v0.3.0 (<lab>/src-a/protocol_rust)
+    Compiling hmac v0.13.0 (<lab>/src-a/third_party/rustcrypto/hmac)
+    Compiling hkdf v0.13.0 (<lab>/src-a/third_party/rustcrypto/hkdf)
+    Compiling ed25519-dalek v3.0.0 (<lab>/src-a/third_party/rustcrypto/ed25519-dalek)
+    Finished `release` profile [optimized] target(s) in 1m 06s
+  rustc -C values
+    curve25519_dalek metadata=963f6a9f04b142fd extra-filename=-9184e48cdc3a3f77
+    digest metadata=a795330282710081 extra-filename=-8130320d22324970
+    digest metadata=fa828fb608bd94b3 extra-filename=-28223d60ce092f75
+    ed25519_dalek metadata=8bc24737151a89e8 extra-filename=-a3eb51658d144308
+    hkdf metadata=85b7b64735fc1c73 extra-filename=-1b7e14b3b9f5019c
+    hmac metadata=07e72d96a444d49d extra-filename=-363593b31104a390
+    sha2 metadata=7e992749c17cddab extra-filename=-4f4ba9e0adb5b9eb
+    sha2 metadata=98d7285a8fcb59ea extra-filename=-7ad5af09094d85b4
+    spiral_lab metadata=71eeafdf1cea16a3 extra-filename=-6db83cd0376a760b
+    spiral_protocol metadata=ad22592082e230b4 extra-filename=-8770e9eb3024f3eb
+  __rustc::__rust_alloc object 29 of 92 spiral_lab-6db83cd0376a760b.egi73q6qg84wtrj4gl99jgw7j.rcgu.o d188476345b0336cc80ebe08eac20ba1a47488508e4ef13b5b3ae3b6a3a43594
+  ordered object digests sha256 e1314c97a75183a097f0df04472adfb15aa7e576c776325df641bbe8ea08d91a
+  SHA256SUMS for tests 1e9b41477fe2e81e99c09435567ea98c74fec9ef8833c910c8f26eeed1a179d7
+  restore exit 1 (injected EIO)
+key_ops_tests.py 120 0 <same ELF> <same ELF>
+key_recovery_tests.py 180 0 <same ELF> <same ELF>
+recovery_publication_drill.py 60 0 <same ELF> <same ELF>
+Candidate 0950ecb629a9da413b40e06450a16a626f4ead3c with 197 operations and 208 recovery source files
+Local capture verified 5b5d94d2dd1e90042bb45fd9a0413c37f4b85bd972fb44b322cb70454a5b58bf
+
+b build exit 0 wall ns 62295079162 suites capture exit 0 wall ns 7709851670
+  ELF sha256 1328f76e70f848481e2fa6adc7323eeb0eaa7d7f7739c3c5ea9ab896052f6204
+  raw stdout sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 stderr sha256 5d0076167e4e33a80d24524a1d7d14c9f2a788037000867508cdf69842707fcf
+  raw execve sha256 aa6b69551686faa3924f86cf39022a318e68f99629ae6ab1c04cf4c9a2f3b6aa
+  compiler stderr excerpt
+    Compiling digest v0.11.3 (<lab>/src-b/third_party/rustcrypto/digest)
+    Compiling curve25519-dalek v5.0.0 (<lab>/src-b/third_party/rustcrypto/curve25519-dalek)
+    Compiling spiral-protocol v0.3.0 (<lab>/src-b/protocol_rust)
+    Compiling hmac v0.13.0 (<lab>/src-b/third_party/rustcrypto/hmac)
+    Compiling hkdf v0.13.0 (<lab>/src-b/third_party/rustcrypto/hkdf)
+    Compiling ed25519-dalek v3.0.0 (<lab>/src-b/third_party/rustcrypto/ed25519-dalek)
+    Finished `release` profile [optimized] target(s) in 1m 02s
+  rustc -C values
+    curve25519_dalek metadata=ad376c0852acd1aa extra-filename=-f03df390a97e91f0
+    digest metadata=a108c17d3075e826 extra-filename=-ac37264810dd44db
+    digest metadata=a795330282710081 extra-filename=-8130320d22324970
+    ed25519_dalek metadata=bdabe7d177e25585 extra-filename=-99424f2d93e42818
+    hkdf metadata=b4232fa2b852bf5c extra-filename=-4c8cfa8c7fb2b05c
+    hmac metadata=cb178a98be69103e extra-filename=-7cd7c533b7381db2
+    sha2 metadata=935f3b8133047eb4 extra-filename=-d71332b516d6097d
+    sha2 metadata=98d7285a8fcb59ea extra-filename=-7ad5af09094d85b4
+    spiral_lab metadata=503df8fcc9e77cc4 extra-filename=-4104f666b2678442
+    spiral_protocol metadata=5d2618ff966632f9 extra-filename=-cb5a2142cee3934e
+  __rustc::__rust_alloc object 1 of 92 spiral_lab-4104f666b2678442.9vzeejh9bbc2h56qd5aginykr.rcgu.o 2378edb426e2068a3ade464eea6c4ab222ce3f6ac00b2e241e36e51c19be12ae
+  ordered object digests sha256 0463a005ad50abb1e2f4259776dad2b2b3df848750114f68885cbab2d56517df
+  SHA256SUMS for tests d7c5152f7ca9d67fc0cb714e3fe8d9a143c6396133becb2373b5fa013a79af0b
+  restore exit 1 (injected EIO)
+key_ops_tests.py 120 0 <same ELF> <same ELF>
+key_recovery_tests.py 180 0 <same ELF> <same ELF>
+recovery_publication_drill.py 60 0 <same ELF> <same ELF>
+Candidate 0950ecb629a9da413b40e06450a16a626f4ead3c with 197 operations and 208 recovery source files
+Local capture verified 1328f76e70f848481e2fa6adc7323eeb0eaa7d7f7739c3c5ea9ab896052f6204
+
+b2 build exit 0 wall ns 75620455914 suites capture exit 0 wall ns 3807627299
+  ELF sha256 5b5d94d2dd1e90042bb45fd9a0413c37f4b85bd972fb44b322cb70454a5b58bf
+  raw stdout sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 stderr sha256 afed979047ba08802629d650a6896febcd2b7e54355bac5b3e8a1e572d42c8c1
+  raw execve sha256 942f68a78baaa2c77d04fb7873cbe1a66f4e64b8d6363e21021beed1a6fa0e9a
+  compiler stderr excerpt
+    Compiling digest v0.11.3 (<lab>/src-a/third_party/rustcrypto/digest)
+    Compiling curve25519-dalek v5.0.0 (<lab>/src-a/third_party/rustcrypto/curve25519-dalek)
+    Compiling spiral-protocol v0.3.0 (<lab>/src-b/protocol_rust)
+    Compiling hmac v0.13.0 (<lab>/src-a/third_party/rustcrypto/hmac)
+    Compiling hkdf v0.13.0 (<lab>/src-a/third_party/rustcrypto/hkdf)
+    Compiling ed25519-dalek v3.0.0 (<lab>/src-a/third_party/rustcrypto/ed25519-dalek)
+    Finished `release` profile [optimized] target(s) in 1m 15s
+  rustc -C values
+    curve25519_dalek metadata=963f6a9f04b142fd extra-filename=-9184e48cdc3a3f77
+    digest metadata=a795330282710081 extra-filename=-8130320d22324970
+    digest metadata=fa828fb608bd94b3 extra-filename=-28223d60ce092f75
+    ed25519_dalek metadata=8bc24737151a89e8 extra-filename=-a3eb51658d144308
+    hkdf metadata=85b7b64735fc1c73 extra-filename=-1b7e14b3b9f5019c
+    hmac metadata=07e72d96a444d49d extra-filename=-363593b31104a390
+    sha2 metadata=7e992749c17cddab extra-filename=-4f4ba9e0adb5b9eb
+    sha2 metadata=98d7285a8fcb59ea extra-filename=-7ad5af09094d85b4
+    spiral_lab metadata=71eeafdf1cea16a3 extra-filename=-6db83cd0376a760b
+    spiral_protocol metadata=ad22592082e230b4 extra-filename=-8770e9eb3024f3eb
+  __rustc::__rust_alloc object 29 of 92 spiral_lab-6db83cd0376a760b.egi73q6qg84wtrj4gl99jgw7j.rcgu.o d188476345b0336cc80ebe08eac20ba1a47488508e4ef13b5b3ae3b6a3a43594
+  ordered object digests sha256 e1314c97a75183a097f0df04472adfb15aa7e576c776325df641bbe8ea08d91a
+  SHA256SUMS for tests 57f24234ac0dedf31068f368948afcb86d2e50ee698d1517a553a69fa8557ff3
+  restore exit 1 (injected EIO)
+key_ops_tests.py 120 0 <same ELF> <same ELF>
+key_recovery_tests.py 180 0 <same ELF> <same ELF>
+recovery_publication_drill.py 60 0 <same ELF> <same ELF>
+Candidate 0950ecb629a9da413b40e06450a16a626f4ead3c with 197 operations and 208 recovery source files
+Local capture verified 5b5d94d2dd1e90042bb45fd9a0413c37f4b85bd972fb44b322cb70454a5b58bf
+
+c build exit 0 wall ns 74778653333 suites capture exit 0 wall ns 3803483694
+  ELF sha256 5b5d94d2dd1e90042bb45fd9a0413c37f4b85bd972fb44b322cb70454a5b58bf
+  raw stdout sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 stderr sha256 5081f673a85f1eec434c26dc83f1bfb4af0f826e02233776a4f8361120d8bb23
+  raw execve sha256 b49771acb82c291b0d22742bc33a9d5286c6321b7ef3c6425195253240b54479
+  compiler stderr excerpt
+    Compiling digest v0.11.3 (<lab>/src-a/third_party/rustcrypto/digest)
+    Compiling curve25519-dalek v5.0.0 (<lab>/src-a/third_party/rustcrypto/curve25519-dalek)
+    Compiling spiral-protocol v0.3.0 (<lab>/third-checkout/protocol_rust)
+    Compiling hmac v0.13.0 (<lab>/src-a/third_party/rustcrypto/hmac)
+    Compiling hkdf v0.13.0 (<lab>/src-a/third_party/rustcrypto/hkdf)
+    Compiling ed25519-dalek v3.0.0 (<lab>/src-a/third_party/rustcrypto/ed25519-dalek)
+    Finished `release` profile [optimized] target(s) in 1m 14s
+  rustc -C values
+    curve25519_dalek metadata=963f6a9f04b142fd extra-filename=-9184e48cdc3a3f77
+    digest metadata=a795330282710081 extra-filename=-8130320d22324970
+    digest metadata=fa828fb608bd94b3 extra-filename=-28223d60ce092f75
+    ed25519_dalek metadata=8bc24737151a89e8 extra-filename=-a3eb51658d144308
+    hkdf metadata=85b7b64735fc1c73 extra-filename=-1b7e14b3b9f5019c
+    hmac metadata=07e72d96a444d49d extra-filename=-363593b31104a390
+    sha2 metadata=7e992749c17cddab extra-filename=-4f4ba9e0adb5b9eb
+    sha2 metadata=98d7285a8fcb59ea extra-filename=-7ad5af09094d85b4
+    spiral_lab metadata=71eeafdf1cea16a3 extra-filename=-6db83cd0376a760b
+    spiral_protocol metadata=ad22592082e230b4 extra-filename=-8770e9eb3024f3eb
+  __rustc::__rust_alloc object 29 of 92 spiral_lab-6db83cd0376a760b.egi73q6qg84wtrj4gl99jgw7j.rcgu.o d188476345b0336cc80ebe08eac20ba1a47488508e4ef13b5b3ae3b6a3a43594
+  ordered object digests sha256 e1314c97a75183a097f0df04472adfb15aa7e576c776325df641bbe8ea08d91a
+  SHA256SUMS for tests 76f2d875779fe658dc79a52d0069acd683ed619b77705ac10a337680d6d4de14
+  restore exit 1 (injected EIO)
+key_ops_tests.py 120 0 <same ELF> <same ELF>
+key_recovery_tests.py 180 0 <same ELF> <same ELF>
+recovery_publication_drill.py 60 0 <same ELF> <same ELF>
+Candidate 0950ecb629a9da413b40e06450a16a626f4ead3c with 197 operations and 208 recovery source files
+Local capture verified 5b5d94d2dd1e90042bb45fd9a0413c37f4b85bd972fb44b322cb70454a5b58bf
+
+Link-only controls
+a replay exit 0 0.091712 s 3605456 5b5d94d2dd1e90042bb45fd9a0413c37f4b85bd972fb44b322cb70454a5b58bf
+  ELF 3605456 5b5d94d2dd1e90042bb45fd9a0413c37f4b85bd972fb44b322cb70454a5b58bf build ID d51186a99a6c6b480017c18a91232e15efabd359
+  .text VA 0xb6a00 offset 0xb5a00 size 2180456 sha256 26c5ecc653c33e1038bd611efcc6ccf5d9a6ed0967b0361e52b43cf2316e7f9f
+  __rustc::__rust_alloc 0xd23d0 sized t/T 3347
+b replay exit 0 0.101835 s 3605376 1328f76e70f848481e2fa6adc7323eeb0eaa7d7f7739c3c5ea9ab896052f6204
+  ELF 3605376 1328f76e70f848481e2fa6adc7323eeb0eaa7d7f7739c3c5ea9ab896052f6204 build ID 2d7a259bb23e8e317464d234af56a16e0fb9219e
+  .text VA 0xb6a00 offset 0xb5a00 size 2180392 sha256 0bec40c6bd1d92416360aa315f3dba3170ccd47499acafb15c1b4dbe4219bebc
+  __rustc::__rust_alloc 0xb6af0 sized t/T 3347
+a moved exit 0 0.081322 s 3605392 021e648b723dbc565357b83ecac16a02ebb5afc534fb2356aff6a484987ed9b7
+  ELF 3605392 021e648b723dbc565357b83ecac16a02ebb5afc534fb2356aff6a484987ed9b7 build ID b5b4303e207bd55f8c41f7f8fd7bd56cf4a1dcf1
+  .text VA 0xb6a00 offset 0xb5a00 size 2180392 sha256 7230e66cf1a6f1bad5e5a4bc6db2c37148e5e5c78f5317dff9306b8927b7fd75
+  __rustc::__rust_alloc 0xb6af0 sized t/T 3347
+b moved exit 0 0.084388 s 3605440 86477ddb191b2a018f4b634897033ab7eb775ad9ee7d1c573dc9dc6ce2e551f2
+  ELF 3605440 86477ddb191b2a018f4b634897033ab7eb775ad9ee7d1c573dc9dc6ce2e551f2 build ID 76fd21bf285896d9864f0b1d163d1ba87d6f1cd2
+  .text VA 0xb6a00 offset 0xb5a00 size 2180456 sha256 e1dd43312dbf5f051ca803c91649a0f0deac86fe5ecec8100edcd8f2d98f8199
+  __rustc::__rust_alloc 0xd23d0 sized t/T 3347
