@@ -1,0 +1,4 @@
+directory_sync_eio: restore failed; auth present, TLS absent; no-replace retry rejected
+retired_auth: rejected under the approved generation fingerprint
+fresh_generation: both roles restored; echo and authenticated close verified
+revoked_pin: connection rejected before client KEM; no fallback attempted

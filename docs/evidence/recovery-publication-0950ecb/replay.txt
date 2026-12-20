@@ -1,0 +1,12 @@
+Candidate 0950ecb629a9da413b40e06450a16a626f4ead3c with 197 operations and 208 recovery source files
+Retained 9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8
+Rebuilt  316c1642b3b928a3862d281f883d25e2829fdfb2101ba4a447f3d3bfdbd97d03
+Each passed 11 operations, 20 recovery and 1 publication test. Suite exits 0/0/0.
+Both traces show file sync 0 then injected parent EIO. Restore exit 1.
+Both drills report no replacement, retired key rejection, fresh echo and CLOSE, revoked pin rejection.
+Rejected fsync.log - file and parent fsync sequence
+Rejected restore.exit - injected restore result
+Rejected drill.stdout - drill stages
+Rejected drill.stderr - missing terminal unittest success
+Rejected runs.txt - script, budget, exit or ELF drift
+Rejected recovery.stderr - unittest rows or count differ from expected suite

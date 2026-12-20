@@ -1,0 +1,49 @@
+Local Linux recovery publication, UTC 2026-12-20
+The checkout root in each compiler log and ELF string list is shown as <src>.
+Compiler stderr digests cover the original unmodified local logs.
+Candidate: 0950ecb629a9da413b40e06450a16a626f4ead3c
+Rebuild host: PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+cc (Debian 14.2.0-19) 14.2.0
+ldd (Debian GLIBC 2.41-12+deb13u4) 2.41
+OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+Python 3.12.14
+strace -- version 6.13
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+cargo 1.99.1 (5f94df478 2026-08-27)
+
+retained
+rustup run 1.99.1 cargo build --release --locked -j 2 --manifest-path protocol_rust/Cargo.toml --target-dir protocol_rust/target --bin spiral-lab --example tls_control
+Build exit 0
+Finished `release` profile [optimized] target(s) in 1m 39s
+Build stdout bytes 0
+Build stderr SHA-256 280c513c082699f3022964fd5f3efd716a8834046f2485cdf73b3e75211effde
+ELF bytes 3605440
+ELF SHA-256 9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8
+Capture exit 0
+Capture environment and final manifest mtimes (UTC): 2026-12-20T08:34:03.271605+00:00 2026-12-20T08:34:06.532525+00:00
+
+rebuilt
+timeout -k 5s 600s rustup run 1.99.1 cargo build --release --locked -j 2 --manifest-path protocol_rust/Cargo.toml --target-dir protocol_rust/target --bin spiral-lab --example tls_control
+Build exit 0
+Finished `release` profile [optimized] target(s) in 53.45s
+Build stdout bytes 0
+Build stderr SHA-256 7ebfed4d4b94c3f02d8194e3e73cb84e305ca69e16924b05ae8f712d3c3d109c
+ELF bytes 3605392
+ELF SHA-256 316c1642b3b928a3862d281f883d25e2829fdfb2101ba4a447f3d3bfdbd97d03
+Capture exit 0
+Capture environment and final manifest mtimes (UTC): 2026-12-20T08:36:23.223378+00:00 2026-12-20T08:36:26.625880+00:00
+
+The two build directories differed. Five strings in each executable included its own absolute root.
+<src>/protocol_rust/../native_research/spiral_native.c
+<src>/third_party/rustcrypto/curve25519-dalek/src/edwards.rs
+<src>/third_party/rustcrypto/curve25519-dalek/src/window.rs
+<src>/third_party/rustcrypto/hkdf/src/lib.rs
+<src>/third_party/rustcrypto/hkdf/src/secret_bytes.rs
+Matching sorted Cargo compilation lines after replacing checkout paths: 101
+Comparison of build inputs and strings only. The complete reason for the ELF differences is undetermined.
