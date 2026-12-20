@@ -1,0 +1,58 @@
+2026-12-20 UTC
+Linux 6.18.64 x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+cargo 1.99.1 (5f94df478 2026-08-27)
+cc (Debian 14.2.0-19) 14.2.0
+ldd (Debian GLIBC 2.41-12+deb13u4) 2.41
+GNU readelf (GNU Binutils for Debian) 2.44
+OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+Python 3.12.14
+strace -- version 6.13
+LC_ALL=C TZ=UTC CARGO_NET_OFFLINE=true
+RUSTFLAGS CARGO_ENCODED_RUSTFLAGS CFLAGS RUSTC_WRAPPER unset
+  timeout -k 5s 600s rustup run 1.99.1 cargo build --release --locked -j 2 --manifest-path protocol_rust/Cargo.toml --target-dir protocol_rust/target --bin spiral-lab --example tls_control
+src-a
+0950ecb629a9da413b40e06450a16a626f4ead3c
+0957078ad7cb9aab722ba2c862fa323b9185aa2c
+d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428  src-a/protocol_rust/Cargo.lock
+build exit 0 capture exit 0
+Original compiler streams before path substitution
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  a.out
+fe41d70cc3ca749edcd4eb57162ca5ea9e462a06f2967df6c689bada8e6b7b01  a.err
+dc857320b82620cc20a0c357faf650589b1f10f84eb89b08df9e051165e694e9  protocol_rust/target/release/spiral-lab
+
+String dump of section '.comment':
+  [     0]  GCC: (Debian 14.2.0-19) 14.2.0
+  [    20]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)
+  [    4c]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)
+
+C preprocessing check
+    sp_key *key = CRYPTO_zalloc(sizeof *key, "<lab>/src-a/protocol_rust/../native_research/spiral_native.c", 282);
+        CRYPTO_clear_free(key, sizeof *key, "<lab>/src-a/protocol_rust/../native_research/spiral_native.c", 298);
+        CRYPTO_clear_free(*key, sizeof **key, "<lab>/src-a/protocol_rust/../native_research/spiral_native.c", 375);
+src-b
+0950ecb629a9da413b40e06450a16a626f4ead3c
+0957078ad7cb9aab722ba2c862fa323b9185aa2c
+d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428  src-b/protocol_rust/Cargo.lock
+build exit 0 capture exit 0
+Original compiler streams before path substitution
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  b.out
+ca0f1fc6cf518be61a9922076d9178e9e5c8a7b8525e148ca9bd6ebe4f40d4d4  b.err
+c39bea7c8844bc66f84e14c58ed88e0d4d9c017b26c9c6e9c9f64636fce4f3af  protocol_rust/target/release/spiral-lab
+
+String dump of section '.comment':
+  [     0]  GCC: (Debian 14.2.0-19) 14.2.0
+  [    20]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)
+  [    4c]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)
+
+C preprocessing check
+    sp_key *key = CRYPTO_zalloc(sizeof *key, "<lab>/src-b/protocol_rust/../native_research/spiral_native.c", 282);
+        CRYPTO_clear_free(key, sizeof *key, "<lab>/src-b/protocol_rust/../native_research/spiral_native.c", 298);
+        CRYPTO_clear_free(*key, sizeof **key, "<lab>/src-b/protocol_rust/../native_research/spiral_native.c", 375);

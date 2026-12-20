@@ -1,0 +1,67 @@
+source 0950ecb629a9da413b40e06450a16a626f4ead3c lock d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428
+A bytes 3605392 sha256 dc857320b82620cc20a0c357faf650589b1f10f84eb89b08df9e051165e694e9
+  build ID 20f8f9e6fc7527355ef164437c08c742dc1c8c33 root bytes 37
+  .text 0xb5a00 2180392 3358965196b71ef5b6844d0d2b069d38cf28ae75150841e9553d77c7db36d57e
+  .rodata 0x16000 365221 1ec46fed3b229a1db924a3b1f3bd7fea7b6cc7884a68790560ef8e5e91754f9b
+  .comment 0x2d7f50 170 5ece503562c529a499cc335eff620610990592f8c4fc46e65c31dcd6f335b56d
+  .rodata 0x18e4b <src>/third_party/rustcrypto/curve25519-dalek/src/window.rs
+  .rodata 0x19451 <src>/third_party/rustcrypto/curve25519-dalek/src/edwards.rs
+  .rodata 0x199de <src>/third_party/rustcrypto/hkdf/src/secret_bytes.rs
+  .rodata 0x1cb7e <src>/third_party/rustcrypto/hkdf/src/lib.rs
+  .rodata 0x42540 <src>/protocol_rust/../native_research/spiral_native.c
+  sized t/T symbols 3347 covered bytes 2155892 uncovered 24500 uncovered 0xcc 23205
+B bytes 3605456 sha256 c39bea7c8844bc66f84e14c58ed88e0d4d9c017b26c9c6e9c9f64636fce4f3af
+  build ID 66c6d0d74d643f56247c11d308c93aaab66d0043 root bytes 37
+  .text 0xb5a00 2180456 0711b38c874e8f8f4a1fe01248950131d0d05ad2f5192656ba5e7d91293c72d5
+  .rodata 0x16000 365221 a548cb1098a228740bad6b1dc040da84e876828095fd45e295cbd14bb05baf50
+  .comment 0x2d7f90 170 5ece503562c529a499cc335eff620610990592f8c4fc46e65c31dcd6f335b56d
+  .rodata 0x16345 <src>/third_party/rustcrypto/curve25519-dalek/src/edwards.rs
+  .rodata 0x16864 <src>/third_party/rustcrypto/hkdf/src/secret_bytes.rs
+  .rodata 0x194a8 <src>/third_party/rustcrypto/curve25519-dalek/src/window.rs
+  .rodata 0x1cb7e <src>/third_party/rustcrypto/hkdf/src/lib.rs
+  .rodata 0x42540 <src>/protocol_rust/../native_research/spiral_native.c
+  sized t/T symbols 3347 covered bytes 2155892 uncovered 24564 uncovered 0xcc 23269
+retained bytes 3605440 sha256 9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8
+  build ID 0de23ecb39f759ccdcb29c0aa9edd7f8a188cdc2 root bytes 37
+  .text 0xb5a00 2180456 439ddef191a181dea4b10426b2bc4efae7ca31f5641e038ca3135a39bc3e6c39
+  .rodata 0x16000 365221 f91812bb27681606a85148312395596ea739d8488ad3c271cc69932b49e426f8
+  .comment 0x2d7f90 170 5ece503562c529a499cc335eff620610990592f8c4fc46e65c31dcd6f335b56d
+  .rodata 0x1752e <src>/third_party/rustcrypto/hkdf/src/secret_bytes.rs
+  .rodata 0x183bb <src>/third_party/rustcrypto/curve25519-dalek/src/edwards.rs
+  .rodata 0x18d22 <src>/third_party/rustcrypto/hkdf/src/lib.rs
+  .rodata 0x1bba1 <src>/third_party/rustcrypto/curve25519-dalek/src/window.rs
+  .rodata 0x42540 <src>/protocol_rust/../native_research/spiral_native.c
+  sized t/T symbols 3347 covered bytes 2155892 uncovered 24564 uncovered 0xcc 23269
+previous bytes 3605392 sha256 316c1642b3b928a3862d281f883d25e2829fdfb2101ba4a447f3d3bfdbd97d03
+  build ID 2b35680829fb178d3430a1cc4c2b6625b77e868f root bytes 49
+  .text 0xb5a00 2180392 2a66b0dd413fb048444dde87c0f67ba5bbab007f14c3d096d2e8fec0b235da1b
+  .rodata 0x16000 365221 5803672ea2e2e523330f4e9ca44050cb7109eede45234068c651c3b356e30bf9
+  .comment 0x2d7f50 170 5ece503562c529a499cc335eff620610990592f8c4fc46e65c31dcd6f335b56d
+  .rodata 0x193f5 <src>/third_party/rustcrypto/curve25519-dalek/src/edwards.rs
+  .rodata 0x19f07 <src>/third_party/rustcrypto/hkdf/src/secret_bytes.rs
+  .rodata 0x1a616 <src>/third_party/rustcrypto/hkdf/src/lib.rs
+  .rodata 0x1cd1e <src>/third_party/rustcrypto/curve25519-dalek/src/window.rs
+  .rodata 0x42540 <src>/protocol_rust/../native_research/spiral_native.c
+  sized t/T symbols 3347 covered bytes 2155892 uncovered 24500 uncovered 0xcc 23205
+A native object 5e622bab1d746d3bb1997c0665dcfddba0d9254b9e98ecc0e262d2a4c771dcb7 bytes 18896 path offsets 0xdb8 0x42540
+B native object 6697211cdf3be4b233d56d4e71e6bed2250d7288d786952f9fbf86ee913638c6 bytes 18896 path offsets 0xdb8 0x42540
+native differing bytes 1 first file offsets ['0xddc']
+C objects equal after replacing that one path in memory True
+A vs B
+identical False different section contents .note.gnu.build-id, .dynsym, .dynstr, .rela.dyn, .rela.plt, .rodata, .eh_frame_hdr, .eh_frame, .text, .dynamic, .got.plt, .symtab, .strtab
+same sized t/T symbol multiset True same order False
+A vs retained
+identical False different section contents .note.gnu.build-id, .rela.dyn, .rela.plt, .rodata, .eh_frame_hdr, .eh_frame, .text, .dynamic, .got.plt, .symtab, .strtab
+same sized t/T symbol multiset False same order False
+B vs retained
+identical False different section contents .note.gnu.build-id, .dynsym, .dynstr, .rela.dyn, .rela.plt, .rodata, .eh_frame_hdr, .eh_frame, .text, .symtab, .strtab
+same sized t/T symbol multiset False same order False
+A vs previous
+identical False different section contents .note.gnu.build-id, .dynsym, .gnu.version, .dynstr, .rela.dyn, .rela.plt, .rodata, .gcc_except_table, .eh_frame_hdr, .eh_frame, .text, .data.rel.ro, .symtab, .strtab
+same sized t/T symbol multiset True same order False
+B vs previous
+identical False different section contents .note.gnu.build-id, .dynsym, .gnu.version, .dynstr, .rela.dyn, .rela.plt, .rodata, .gcc_except_table, .eh_frame_hdr, .eh_frame, .text, .data.rel.ro, .dynamic, .got.plt, .symtab, .strtab
+same sized t/T symbol multiset True same order False
+retained vs previous
+identical False different section contents .note.gnu.build-id, .dynsym, .gnu.version, .dynstr, .rela.dyn, .rela.plt, .rodata, .gcc_except_table, .eh_frame_hdr, .eh_frame, .text, .data.rel.ro, .dynamic, .got.plt, .symtab, .strtab
+same sized t/T symbol multiset False same order False
