@@ -1,0 +1,9 @@
+test_file_sync_before_publication (__main__.FileSync.test_file_sync_before_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.071s
+
+OK
+ELF 9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8
+temporary file fsync EIO, restore exit 1, directory empty
+retry without injection in same directory, approved fingerprint verified
