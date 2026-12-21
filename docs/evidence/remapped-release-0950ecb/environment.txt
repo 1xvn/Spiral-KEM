@@ -1,0 +1,42 @@
+Linux 6.18.64 x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+cargo 1.99.1 (5f94df478 2026-08-27)
+cc (Debian 14.2.0-19) 14.2.0
+ldd (Debian GLIBC 2.41-12+deb13u4) 2.41
+GNU readelf (GNU Binutils for Debian) 2.44
+OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+Python 3.12.14
+strace -- version 6.13
+LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145) (compatible with GNU linkers)
+
+SHA-256 at inspection
+a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f  /usr/bin/cc
+b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853  <sysroot>/bin/rustc
+a670e02cfa39ac2e53f77a2d911ca1fc9e2c479b0603ec956625be1daf24e3af  <sysroot>/bin/cargo
+9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214  <sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld
+
+Source commit, tree and lock
+0950ecb629a9da413b40e06450a16a626f4ead3c
+0957078ad7cb9aab722ba2c862fa323b9185aa2c
+d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428  protocol_rust/Cargo.lock
+
+Common environment and optional shared path overrides ($lab is the private parent)
+export LC_ALL=C TZ=UTC CARGO_NET_OFFLINE=true
+export RUSTFLAGS="--remap-path-prefix=$lab/src-a=/spiral-src --remap-path-prefix=$lab/src-b=/spiral-src --remap-path-prefix=$lab/third-checkout=/spiral-src"
+export CFLAGS="-fmacro-prefix-map=$lab/src-a=/spiral-src -fmacro-prefix-map=$lab/src-b=/spiral-src -fmacro-prefix-map=$lab/third-checkout=/spiral-src"
+shared=()
+for crate in digest hmac hkdf ed25519-dalek curve25519-dalek; do
+    shared+=(--config "patch.crates-io.$crate.path=\"$lab/src-a/third_party/rustcrypto/$crate\"")
+done
+
+String dump of section '.comment':
+  [     0]  GCC: (Debian 14.2.0-19) 14.2.0
+  [    20]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)
+  [    4c]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)
