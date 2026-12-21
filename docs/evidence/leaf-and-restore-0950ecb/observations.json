@@ -1,0 +1,121 @@
+[
+  {
+    "name": "ed25519",
+    "leaf": "ed25519",
+    "peer_certificate_sha256": "629343c545d33fd6c8dbead20a16c768023547309eed8a79f20b7d2957224ad5",
+    "tls": {
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "protocol": "TLSv1.3"
+    },
+    "binary_sha256": "e7c8fb3577c7e92f998b3d616ed4f9d45cfc1b30b29a17066dc091f741b040c0",
+    "result_sha256": "074189c70aed8c927a89493b5d955a9ea10080132e6b802169453bdfd8f13ec2",
+    "log_sha256": "c7a9b4a1007095bd8956a909754d571968db88e75cf5244b9f81ba2dc3ed890c",
+    "errors": 3,
+    "contexts": 2,
+    "tool_exit": 99,
+    "passed": false,
+    "collector_exit": 1,
+    "elapsed_ns": 1513206945,
+    "lines": [
+      35,
+      47
+    ],
+    "use_mod_4096": 2745,
+    "caller_delta": 405831,
+    "stack": [
+      "Conditional jump or move depends on uninitialised value(s)",
+      "<rustls::crypto::ring::tls13::Tls13MessageDecrypter as rustls::crypto::cipher::MessageDecrypter>::decrypt",
+      "<tokio_rustls::common::Stream<tokio::net::tcp::stream::TcpStream, rustls::server::server_conn::connection::ServerConnection>>::read_io",
+      "<tokio_rustls::server::TlsStream<tokio::net::tcp::stream::TcpStream> as tokio::io::async_buf_read::AsyncBufRead>::poll_fill_buf",
+      "<tokio_rustls::server::TlsStream<tokio::net::tcp::stream::TcpStream> as tokio::io::async_read::AsyncRead>::poll_read",
+      "tls_control::main::{closure#0}",
+      "tls_control::main",
+      "std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::boxed::Box<dyn core::error::Error>>, core::result::Result<(), alloc::boxed::Box<dyn core::error::Error>>>",
+      "std::rt::lang_start::<core::result::Result<(), alloc::boxed::Box<dyn core::error::Error>>>::{closure#0}",
+      "std::rt::lang_start_internal",
+      "main",
+      "Uninitialised value was created by a stack allocation",
+      "ring::ec::curve25519::ed25519::eddsa_digest"
+    ]
+  },
+  {
+    "name": "rsa2048",
+    "leaf": "rsa2048",
+    "peer_certificate_sha256": "ee6604049c5e615dfb0fef2e7a833c63ff4946e4da00fc8e0f1217434a118767",
+    "tls": {
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "protocol": "TLSv1.3"
+    },
+    "binary_sha256": "e7c8fb3577c7e92f998b3d616ed4f9d45cfc1b30b29a17066dc091f741b040c0",
+    "result_sha256": "4feaf28486ebbcbb8a16454bb316a5bb5c142d83b3e1745587fa7ba88135cad3",
+    "log_sha256": "db4c8470734331a659c3a7c1e34bc81075ffee008f6986cfdd60b49866ee0af2",
+    "errors": 5,
+    "contexts": 3,
+    "tool_exit": 99,
+    "passed": false,
+    "collector_exit": 1,
+    "elapsed_ns": 1562775597,
+    "lines": [
+      19,
+      31
+    ],
+    "use_mod_4096": 2745,
+    "caller_delta": 420105,
+    "stack": [
+      "Conditional jump or move depends on uninitialised value(s)",
+      "<rustls::crypto::ring::tls13::Tls13MessageDecrypter as rustls::crypto::cipher::MessageDecrypter>::decrypt",
+      "<tokio_rustls::common::Stream<tokio::net::tcp::stream::TcpStream, rustls::server::server_conn::connection::ServerConnection>>::read_io",
+      "<tokio_rustls::server::TlsStream<tokio::net::tcp::stream::TcpStream> as tokio::io::async_buf_read::AsyncBufRead>::poll_fill_buf",
+      "<tokio_rustls::server::TlsStream<tokio::net::tcp::stream::TcpStream> as tokio::io::async_read::AsyncRead>::poll_read",
+      "tls_control::main::{closure#0}",
+      "tls_control::main",
+      "std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::boxed::Box<dyn core::error::Error>>, core::result::Result<(), alloc::boxed::Box<dyn core::error::Error>>>",
+      "std::rt::lang_start::<core::result::Result<(), alloc::boxed::Box<dyn core::error::Error>>>::{closure#0}",
+      "std::rt::lang_start_internal",
+      "main",
+      "Uninitialised value was created by a stack allocation",
+      "ring::rsa::padding::mgf1"
+    ]
+  },
+  {
+    "name": "spiral",
+    "leaf": "rsa2048",
+    "peer_certificate_sha256": "1e58d237eb51ba7b0126c7a5ec28b3ddf1c82a2bc998565d284bd7795c49d0fe",
+    "tls": {
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "protocol": "TLSv1.3"
+    },
+    "binary_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+    "result_sha256": "2d81292f1738a3e0151e769332c02d63aad2f62b92c812acf0082b636e5f8c34",
+    "log_sha256": "0a353893f2a87bef23d50f130d2ec8a97c8b20f18dd9c5b56bf21b87183429cd",
+    "errors": 5,
+    "contexts": 3,
+    "tool_exit": 99,
+    "passed": false,
+    "collector_exit": 1,
+    "elapsed_ns": 3226213218,
+    "lines": [
+      54,
+      68
+    ],
+    "use_mod_4096": 2713,
+    "caller_delta": 600550,
+    "stack": [
+      "Conditional jump or move depends on uninitialised value(s)",
+      "<rustls::crypto::ring::tls13::Tls13MessageDecrypter as rustls::crypto::cipher::MessageDecrypter>::decrypt",
+      "<tokio_rustls::server::TlsStream<tokio::net::tcp::stream::TcpStream> as tokio::io::async_buf_read::AsyncBufRead>::poll_fill_buf",
+      "<tokio_rustls::TlsStream<tokio::net::tcp::stream::TcpStream> as tokio::io::async_read::AsyncRead>::poll_read",
+      "<tokio::io::split::ReadHalf<tokio_rustls::TlsStream<tokio::net::tcp::stream::TcpStream>> as tokio::io::async_read::AsyncRead>::poll_read",
+      "<tokio::io::util::read_exact::ReadExact<tokio::io::split::ReadHalf<tokio_rustls::TlsStream<tokio::net::tcp::stream::TcpStream>>> as core::future::future::Future>::poll",
+      "<spiral_protocol::channel::Session>::start::{closure#1}",
+      "tokio::runtime::task::raw::poll::<<spiral_protocol::channel::Session>::start::{closure#1}, alloc::sync::Arc<tokio::runtime::scheduler::multi_thread::handle::Handle>>",
+      "<tokio::runtime::scheduler::multi_thread::worker::Context>::run_task",
+      "tokio::runtime::task::raw::poll::<tokio::runtime::blocking::task::BlockingTask<<tokio::runtime::scheduler::multi_thread::worker::Launch>::launch::{closure#0}>, tokio::runtime::blocking::schedule::BlockingSchedule>",
+      "std::sys::backtrace::__rust_begin_short_backtrace::<<tokio::runtime::blocking::pool::Spawner>::spawn_thread::{closure#0}, ()>",
+      "<std::thread::lifecycle::spawn_unchecked<<tokio::runtime::blocking::pool::Spawner>::spawn_thread::{closure#0}, ()>::{closure#1} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}",
+      "<std::sys::thread::unix::Thread>::new::thread_start",
+      "Uninitialised value was created by a stack allocation",
+      "ring::rsa::padding::mgf1"
+    ]
+  }
+]
