@@ -1,0 +1,25 @@
+candidate 0950ecb629a9da413b40e06450a16a626f4ead3c writer 9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8 restorer 312b0bb341c17f935788d0aeb6d539ca9e0800922834144b2b80c7da2133d0fd
+recovery-keygen exit 0
+auth-backup exit 0
+tls-backup exit 0
+auth-restore exit 0
+tls-restore exit 1 trace SHA-256 caf6d6b6104916b3b0696ec11705c20723b1f20ed74250a9cafa3ae6ab4c01e3
+fsync(8<INACTIVE/TEMP>) = 0
+renameat2(6<INACTIVE>, "TEMP", 6<INACTIVE>, "key.pem", RENAME_NOREPLACE) = -1 EIO (Input/output error) (INJECTED)
+unlinkat(6<INACTIVE>, "TEMP", 0) = 0
+inactive directory contains only the unchanged approved auth file
+auth-restore exit 0
+auth public fingerprint matched 6e55da94282d4210be85c41ac1eef74975f5b656384f7a4e8531c1012a13c592
+tls-restore exit 0
+tls public fingerprint matched 4620035fbd3b4085f6c5686ae8101060f5677dd611d92422f99026433861e898
+live server ELF 312b0bb341c17f935788d0aeb6d539ca9e0800922834144b2b80c7da2133d0fd
+client exit 0
+server exit 0
+one 64-byte echo, authenticated CLOSE both endpoints, live_keys 0/0, auth_key_closed and admission_released, ELF digests unchanged
+test_second_publication (__main__.Pair.test_second_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.103s
+
+OK
+test process exit 0
