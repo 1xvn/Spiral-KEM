@@ -1,0 +1,75 @@
+build
+a ELF 2df068e6eb41f89784b91b4aa8784682a63da581b2a431b973f3943a1b0be650 bytes 3605376 build ID cd730d73249cc73498acd7fd1bd5c89ac241bd4c .text bytes 2180392
+  native f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 build ns 69282295323 capture ns 6983353820
+  build, capture, replay exits 0 0 0. Injected parent EIO restore exit 1.
+  stderr 2d491ad0fd0e261328c3575defdadf5866ef7888caa427450eb5afaa5a1896e4 execve 6bcf256d2be07571f31156e26fc8eee1e197a83800aa1cfb12ba49b0bc26a697
+Compiling curve25519-dalek v5.0.0 (<lab>/src-a/third_party/rustcrypto/curve25519-dalek)
+Compiling digest v0.11.3 (<lab>/src-a/third_party/rustcrypto/digest)
+Compiling ed25519-dalek v3.0.0 (<lab>/src-a/third_party/rustcrypto/ed25519-dalek)
+Compiling hkdf v0.13.0 (<lab>/src-a/third_party/rustcrypto/hkdf)
+Compiling hmac v0.13.0 (<lab>/src-a/third_party/rustcrypto/hmac)
+b ELF 537723e25bfcd231666c2ade054753de07d364252f13dd4c098419b34b2cdcb9 bytes 3604832 build ID 365f5f3e41b46a18b936e56fc4980800238102c0 .text bytes 2180392
+  native f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 build ns 130768607612 capture ns 8885878831
+  build, capture, replay exits 0 0 0. Injected parent EIO restore exit 1.
+  stderr fe696e4520f33596994371fe4e614ec7472eac4324b0b89e1002717e7e6452e9 execve 9135cb4e91229a73821e331c5bcb0bb416eb2318ba45e1a0b9e1ce862f48871d
+Compiling curve25519-dalek v5.0.0 (<lab>/src-b/third_party/rustcrypto/curve25519-dalek)
+Compiling digest v0.11.3 (<lab>/src-b/third_party/rustcrypto/digest)
+Compiling ed25519-dalek v3.0.0 (<lab>/src-b/third_party/rustcrypto/ed25519-dalek)
+Compiling hkdf v0.13.0 (<lab>/src-b/third_party/rustcrypto/hkdf)
+Compiling hmac v0.13.0 (<lab>/src-b/third_party/rustcrypto/hmac)
+b2 ELF 2df068e6eb41f89784b91b4aa8784682a63da581b2a431b973f3943a1b0be650 bytes 3605376 build ID cd730d73249cc73498acd7fd1bd5c89ac241bd4c .text bytes 2180392
+  native f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 build ns 187028127967 capture ns 7126709005
+  build, capture, replay exits 0 0 0. Injected parent EIO restore exit 1.
+  stderr 868639dc6111714f48dffc90b6554038dba40a52e7e3b463f16709c4486dee52 execve 343a8e08ef41adfd765de2ee3d8a3b2bee94fac1fb79b2447e87d19220461a0e
+Compiling curve25519-dalek v5.0.0 (<lab>/src-a/third_party/rustcrypto/curve25519-dalek)
+Compiling digest v0.11.3 (<lab>/src-a/third_party/rustcrypto/digest)
+Compiling ed25519-dalek v3.0.0 (<lab>/src-a/third_party/rustcrypto/ed25519-dalek)
+Compiling hkdf v0.13.0 (<lab>/src-a/third_party/rustcrypto/hkdf)
+Compiling hmac v0.13.0 (<lab>/src-a/third_party/rustcrypto/hmac)
+c ELF 2df068e6eb41f89784b91b4aa8784682a63da581b2a431b973f3943a1b0be650 bytes 3605376 build ID cd730d73249cc73498acd7fd1bd5c89ac241bd4c .text bytes 2180392
+  native f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 build ns 232702449206 capture ns 6543508327
+  build, capture, replay exits 0 0 0. Injected parent EIO restore exit 1.
+  stderr f989decac180319133db95283a5bee2636f9f6689a674cafb38ce6ca1439dd50 execve c98aac4432d85c8f977689ad860715e49f7948b6b759e57731d6674ccd76ac1a
+Compiling curve25519-dalek v5.0.0 (<lab>/src-a/third_party/rustcrypto/curve25519-dalek)
+Compiling digest v0.11.3 (<lab>/src-a/third_party/rustcrypto/digest)
+Compiling ed25519-dalek v3.0.0 (<lab>/src-a/third_party/rustcrypto/ed25519-dalek)
+Compiling hkdf v0.13.0 (<lab>/src-a/third_party/rustcrypto/hkdf)
+Compiling hmac v0.13.0 (<lab>/src-a/third_party/rustcrypto/hmac)
+independent
+a ELF dda34d04f3110b6875580a2bf249356601a9cc33ac3bda000b71b6356c301705 bytes 3605408 build ID a37a0f646b10886bd2bf7db5470f8828d09fd6cb .text bytes 2180392
+  native f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 build ns 147498399229 capture ns 8303394403
+  build, capture, replay exits 0 0 0. Injected parent EIO restore exit 1.
+  stderr acbcf380ff60f90544cdc880ce705277ee99c07ba0b9effcdec9571686612a1e execve 901880d47e00a9870555cfab21e5e4d4830b90b2990257a8a81595db08b5371b
+Compiling curve25519-dalek v5.0.0 (<lab>/src-a/protocol_rust/target/patches/curve25519-dalek)
+Compiling digest v0.11.3 (<lab>/src-a/protocol_rust/target/patches/digest)
+Compiling ed25519-dalek v3.0.0 (<lab>/src-a/protocol_rust/target/patches/ed25519-dalek)
+Compiling hkdf v0.13.0 (<lab>/src-a/protocol_rust/target/patches/hkdf)
+Compiling hmac v0.13.0 (<lab>/src-a/protocol_rust/target/patches/hmac)
+c ELF dda34d04f3110b6875580a2bf249356601a9cc33ac3bda000b71b6356c301705 bytes 3605408 build ID a37a0f646b10886bd2bf7db5470f8828d09fd6cb .text bytes 2180392
+  native f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 build ns 233450158546 capture ns 19907480871
+  build, capture, replay exits 0 0 0. Injected parent EIO restore exit 1.
+  stderr 3c210d595cead46555af2c97077190af889555dc4a30bcd549ce1ee08bfa5a0e execve 15a13f47e763e412e0bf42c085677a2ec4aba29473d3d33da10331a3891f5c70
+Compiling curve25519-dalek v5.0.0 (<lab>/third-checkout/protocol_rust/target/patches/curve25519-dalek)
+Compiling digest v0.11.3 (<lab>/third-checkout/protocol_rust/target/patches/digest)
+Compiling ed25519-dalek v3.0.0 (<lab>/third-checkout/protocol_rust/target/patches/ed25519-dalek)
+Compiling hkdf v0.13.0 (<lab>/third-checkout/protocol_rust/target/patches/hkdf)
+Compiling hmac v0.13.0 (<lab>/third-checkout/protocol_rust/target/patches/hmac)
+final
+a ELF 312b0bb341c17f935788d0aeb6d539ca9e0800922834144b2b80c7da2133d0fd bytes 3605408 build ID a5b41282bebcfcf5026d0ba2ec9c3cba09bff6d7 .text bytes 2180392
+  native f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 build ns 260479849860 capture ns 7675802094
+  build, capture, replay exits 0 0 0. Injected parent EIO restore exit 1.
+  stderr 325e5f9b500eb2196868122e448d5227c0030f7c576df32867f59366cc0abb27 execve cc719413cdf04f817d38dec69dd7625c1a1db2eecd0d730352a1a05928630edd
+Compiling curve25519-dalek v5.0.0 (<lab>/src-a/protocol_rust/target/patches/curve25519-dalek)
+Compiling digest v0.11.3 (<lab>/src-a/protocol_rust/target/patches/digest)
+Compiling ed25519-dalek v3.0.0 (<lab>/src-a/protocol_rust/target/patches/ed25519-dalek)
+Compiling hkdf v0.13.0 (<lab>/src-a/protocol_rust/target/patches/hkdf)
+Compiling hmac v0.13.0 (<lab>/src-a/protocol_rust/target/patches/hmac)
+c ELF 312b0bb341c17f935788d0aeb6d539ca9e0800922834144b2b80c7da2133d0fd bytes 3605408 build ID a5b41282bebcfcf5026d0ba2ec9c3cba09bff6d7 .text bytes 2180392
+  native f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 build ns 80491924894 capture ns 3943039106
+  build, capture, replay exits 0 0 0. Injected parent EIO restore exit 1.
+  stderr 3c830a6da896d342e027650d4b994855f94c6b815027166567ce064b9a9c999e execve 0de0a9a7424567d930db524f834de78f13b7944619a37a8cd41968440424f15c
+Compiling curve25519-dalek v5.0.0 (<lab>/third-checkout/protocol_rust/target/patches/curve25519-dalek)
+Compiling digest v0.11.3 (<lab>/third-checkout/protocol_rust/target/patches/digest)
+Compiling ed25519-dalek v3.0.0 (<lab>/third-checkout/protocol_rust/target/patches/ed25519-dalek)
+Compiling hkdf v0.13.0 (<lab>/third-checkout/protocol_rust/target/patches/hkdf)
+Compiling hmac v0.13.0 (<lab>/third-checkout/protocol_rust/target/patches/hmac)

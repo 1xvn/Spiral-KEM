@@ -1,0 +1,41 @@
+a source 0950ecb629a9da413b40e06450a16a626f4ead3c lock d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428 root bytes 32
+  linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214 argc 152 spiral_lab objects 92 argv sha256 805326f4939e68b759f1979fff6b42004c7611f672a86b68529343d9cd32a3f1
+  ELF 3605376 2df068e6eb41f89784b91b4aa8784682a63da581b2a431b973f3943a1b0be650 build ID cd730d73249cc73498acd7fd1bd5c89ac241bd4c
+  .text VA 0xb6a00 offset 0xb5a00 size 2180392 sha256 6aa3bcc0e23861500138a10cebb3efa5a03b868a164090af82539c4873e2575b
+  __rustc::__rust_alloc 0xb6af0 sized t/T 3347
+  native 18872 f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 checkout occurrences 0
+  mapped /spiral-src/protocol_rust/../native_research/spiral_native.c /spiral-src/third_party/rustcrypto/curve25519-dalek/src/edwards.rs /spiral-src/third_party/rustcrypto/curve25519-dalek/src/window.rs /spiral-src/third_party/rustcrypto/hkdf/src/lib.rs /spiral-src/third_party/rustcrypto/hkdf/src/secret_bytes.rs
+b source 0950ecb629a9da413b40e06450a16a626f4ead3c lock d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428 root bytes 32
+  linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214 argc 152 spiral_lab objects 92 argv sha256 8ada8b6d79f9e6ed8ee2ec7e7c731d622d7a2bb5f30d712ad272fcfe8e1a2c74
+  ELF 3604832 537723e25bfcd231666c2ade054753de07d364252f13dd4c098419b34b2cdcb9 build ID 365f5f3e41b46a18b936e56fc4980800238102c0
+  .text VA 0xb6a00 offset 0xb5a00 size 2180392 sha256 ba19936607ad9ab29757c21c52443bd0d9c33f907ee964a3ef10538672ffc6b2
+  __rustc::__rust_alloc 0xb6af0 sized t/T 3347
+  native 18872 f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 checkout occurrences 0
+  vs a: C equal True ELF equal False argv equal False
+  changed section bytes .data.rel.ro, .eh_frame, .eh_frame_hdr, .gcc_except_table, .note.gnu.build-id, .rela.dyn, .rodata, .strtab, .symtab, .text
+  symbol multiset equal False order equal False
+  generated 39 equal True rlibs 99 same name and bytes 92
+  equal rlib content hashes counting duplicates 92
+  different rlibs libcurve25519_dalek-6b1057ed4dfb370b.rlib libdigest-31cc8d38d94bffb0.rlib libed25519_dalek-21ee265c9b4cf405.rlib libhkdf-39a4259978b57afa.rlib libhmac-f63d24ea0ae40474.rlib libsha2-b1a853ae1a71c700.rlib libspiral_protocol-f1e1e8390dda346b.rlib
+b2 source 0950ecb629a9da413b40e06450a16a626f4ead3c lock d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428 root bytes 32
+  linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214 argc 152 spiral_lab objects 92 argv sha256 805326f4939e68b759f1979fff6b42004c7611f672a86b68529343d9cd32a3f1
+  ELF 3605376 2df068e6eb41f89784b91b4aa8784682a63da581b2a431b973f3943a1b0be650 build ID cd730d73249cc73498acd7fd1bd5c89ac241bd4c
+  .text VA 0xb6a00 offset 0xb5a00 size 2180392 sha256 6aa3bcc0e23861500138a10cebb3efa5a03b868a164090af82539c4873e2575b
+  __rustc::__rust_alloc 0xb6af0 sized t/T 3347
+  native 18872 f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 checkout occurrences 0
+  vs a: C equal True ELF equal True argv equal True
+  changed section bytes none
+  symbol multiset equal True order equal True
+  generated 39 equal True rlibs 99 same name and bytes 99
+  equal rlib content hashes counting duplicates 99
+c source 0950ecb629a9da413b40e06450a16a626f4ead3c lock d696e7f0adeac76f839eee9aaece66f18139876fd6b20374b600b89665b84428 root bytes 41
+  linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214 argc 152 spiral_lab objects 92 argv sha256 805326f4939e68b759f1979fff6b42004c7611f672a86b68529343d9cd32a3f1
+  ELF 3605376 2df068e6eb41f89784b91b4aa8784682a63da581b2a431b973f3943a1b0be650 build ID cd730d73249cc73498acd7fd1bd5c89ac241bd4c
+  .text VA 0xb6a00 offset 0xb5a00 size 2180392 sha256 6aa3bcc0e23861500138a10cebb3efa5a03b868a164090af82539c4873e2575b
+  __rustc::__rust_alloc 0xb6af0 sized t/T 3347
+  native 18872 f4689a1f27273c71693c71d174ab857a48134fd6ee8781d2aaa1e8455732e526 checkout occurrences 0
+  vs a: C equal True ELF equal True argv equal True
+  changed section bytes none
+  symbol multiset equal True order equal True
+  generated 39 equal True rlibs 99 same name and bytes 99
+  equal rlib content hashes counting duplicates 99

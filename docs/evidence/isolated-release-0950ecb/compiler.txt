@@ -1,0 +1,51 @@
+build a 2df068e6eb41f89784b91b4aa8784682a63da581b2a431b973f3943a1b0be650 linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214
+checkout occurrences 0 relative patch paths 0
+  curve25519_dalek metadata=38ab2cf5ab54ec50 <lab>/src-a/third_party/rustcrypto/curve25519-dalek/src/lib.rs
+  digest metadata=e43d1279015ac0d3 <lab>/src-a/third_party/rustcrypto/digest/src/lib.rs
+  ed25519_dalek metadata=1b0b032966b17d6c <lab>/src-a/third_party/rustcrypto/ed25519-dalek/src/lib.rs
+  hkdf metadata=7fab50e0030e61c8 <lab>/src-a/third_party/rustcrypto/hkdf/src/lib.rs
+  hmac metadata=8d8f1af50908e5aa <lab>/src-a/third_party/rustcrypto/hmac/src/lib.rs
+  spiral_lab metadata=957ad7751124d6cc src/main.rs
+build c 2df068e6eb41f89784b91b4aa8784682a63da581b2a431b973f3943a1b0be650 linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214
+checkout occurrences 0 relative patch paths 0
+  curve25519_dalek metadata=38ab2cf5ab54ec50 <lab>/src-a/third_party/rustcrypto/curve25519-dalek/src/lib.rs
+  digest metadata=e43d1279015ac0d3 <lab>/src-a/third_party/rustcrypto/digest/src/lib.rs
+  ed25519_dalek metadata=1b0b032966b17d6c <lab>/src-a/third_party/rustcrypto/ed25519-dalek/src/lib.rs
+  hkdf metadata=7fab50e0030e61c8 <lab>/src-a/third_party/rustcrypto/hkdf/src/lib.rs
+  hmac metadata=8d8f1af50908e5aa <lab>/src-a/third_party/rustcrypto/hmac/src/lib.rs
+  spiral_lab metadata=957ad7751124d6cc src/main.rs
+byte equality True
+independent a dda34d04f3110b6875580a2bf249356601a9cc33ac3bda000b71b6356c301705 linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214
+checkout occurrences 0 relative patch paths 4
+  curve25519_dalek metadata=c35e353ad2430243 target/patches/curve25519-dalek/src/lib.rs
+  digest metadata=8f7bfd1679e56bd5 target/patches/digest/src/lib.rs
+  ed25519_dalek metadata=b22c6a8f1797f0db target/patches/ed25519-dalek/src/lib.rs
+  hkdf metadata=9c8629f8f331b005 target/patches/hkdf/src/lib.rs
+  hmac metadata=65c58e3529d19c80 target/patches/hmac/src/lib.rs
+  spiral_lab metadata=c643f361559cbc43 src/main.rs
+independent c dda34d04f3110b6875580a2bf249356601a9cc33ac3bda000b71b6356c301705 linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214
+checkout occurrences 0 relative patch paths 4
+  curve25519_dalek metadata=c35e353ad2430243 target/patches/curve25519-dalek/src/lib.rs
+  digest metadata=8f7bfd1679e56bd5 target/patches/digest/src/lib.rs
+  ed25519_dalek metadata=b22c6a8f1797f0db target/patches/ed25519-dalek/src/lib.rs
+  hkdf metadata=9c8629f8f331b005 target/patches/hkdf/src/lib.rs
+  hmac metadata=65c58e3529d19c80 target/patches/hmac/src/lib.rs
+  spiral_lab metadata=c643f361559cbc43 src/main.rs
+byte equality True
+final a 312b0bb341c17f935788d0aeb6d539ca9e0800922834144b2b80c7da2133d0fd linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214
+checkout occurrences 0 relative patch paths 4
+  curve25519_dalek metadata=c35e353ad2430243 target/patches/curve25519-dalek/src/lib.rs
+  digest metadata=8f7bfd1679e56bd5 target/patches/digest/src/lib.rs
+  ed25519_dalek metadata=b22c6a8f1797f0db target/patches/ed25519-dalek/src/lib.rs
+  hkdf metadata=9c8629f8f331b005 target/patches/hkdf/src/lib.rs
+  hmac metadata=65c58e3529d19c80 target/patches/hmac/src/lib.rs
+  spiral_lab metadata=c643f361559cbc43 src/main.rs
+final c 312b0bb341c17f935788d0aeb6d539ca9e0800922834144b2b80c7da2133d0fd linker 9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214
+checkout occurrences 0 relative patch paths 4
+  curve25519_dalek metadata=c35e353ad2430243 target/patches/curve25519-dalek/src/lib.rs
+  digest metadata=8f7bfd1679e56bd5 target/patches/digest/src/lib.rs
+  ed25519_dalek metadata=b22c6a8f1797f0db target/patches/ed25519-dalek/src/lib.rs
+  hkdf metadata=9c8629f8f331b005 target/patches/hkdf/src/lib.rs
+  hmac metadata=65c58e3529d19c80 target/patches/hmac/src/lib.rs
+  spiral_lab metadata=c643f361559cbc43 src/main.rs
+byte equality True
