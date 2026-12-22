@@ -66,7 +66,9 @@ The nine fuzz targets each requested and executed 2,000 units with engine exit 0
 
 ## How to reproduce the public subset
 
-Start in a clean checkout containing this document and the candidate Git object. Tested on Debian 13 x86-64 with Bash, Python 3.12.14, GCC 14.2, make and OpenSSL 3.5.7 development headers. The block exited 0. It creates a disposable worktree, retains logs in the printed temporary directory and checks the [fixture outputs](evidence/research-candidate-0950ecb/SHA256SUMS), [release files](evidence/release-0950ecb/SHA256SUMS), [load archives](evidence/load-0950ecb/SHA256SUMS) and [performance records](evidence/performance-0950ecb/SHA256SUMS). It replays saved load and performance data offline. It does not rerun CI, the hosts or Memcheck.
+Use a clean documentation checkout with the candidate Git object. The tag alone predates this guide. The [release ZIP and checksum](https://github.com/1xvn/Spiral-KEM/releases/tag/research-0950ecb) cover nine selected records. In a separate download directory, run `sha256sum -c Spiral-KEM-research-0950ecb-evidence.zip.sha256`, extract the ZIP into an empty directory and run `sha256sum -c SHA256SUMS` there. Return to the documentation checkout for the full replay below.
+
+Tested on Debian 13 x86-64 with Bash, Git, Python 3.12.14 with venv and pip, GCC 14.2, make and OpenSSL 3.5.7 development headers. The native tests import `cryptography` via `protocol_v01.handshake`. The block installs the [candidate's pinned dependencies](https://github.com/1xvn/Spiral-KEM/blob/0950ecb629a9da413b40e06450a16a626f4ead3c/protocol_v01/requirements.txt) in a temporary environment. Allow package downloads or supply a local wheelhouse. It creates a disposable worktree, retains logs in the printed temporary directory and checks the [fixture outputs](evidence/research-candidate-0950ecb/SHA256SUMS), [release files](evidence/release-0950ecb/SHA256SUMS), [load archives](evidence/load-0950ecb/SHA256SUMS) and [performance records](evidence/performance-0950ecb/SHA256SUMS). It replays saved load and performance data offline. It does not rerun CI, the hosts or Memcheck.
 
 ```bash
 set -euo pipefail
@@ -90,6 +92,10 @@ done
   python3 -B code/dgh_rrt/check_quotient_shake256.py --emit "$lab/vector" > "$lab/dgh.json"
   cmp "$lab/dgh.json" code/dgh_rrt/evidence/quotient_shake256/check.json
   cmp "$lab/vector/ciphertext.bin" code/dgh_rrt/evidence/quotient_shake256/ciphertext.bin
+  python3 -m venv "$lab/venv"
+  export PATH="$lab/venv/bin:$PATH"
+  python3 -m pip install -r protocol_v01/requirements.txt
+  python3 -m pip check
   make -C native_research check PYTHON=python3 > "$lab/native.out" 2> "$lab/native.err"
   grep '^{"fixture":' "$lab/native.out" > "$lab/skw1.jsonl"
   cmp "$lab/skw1.jsonl" "$ev/release-0950ecb/skw1.jsonl"
