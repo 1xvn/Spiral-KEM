@@ -1,0 +1,117 @@
+{
+  "candidate": "0950ecb629a9da413b40e06450a16a626f4ead3c",
+  "elf_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+  "exits": [
+    [
+      "recovery-keygen",
+      0
+    ],
+    [
+      "auth-backup",
+      0
+    ],
+    [
+      "tls-backup",
+      0
+    ],
+    [
+      "auth-restore",
+      0
+    ],
+    [
+      "auth-restore",
+      0
+    ],
+    [
+      "auth-restore",
+      0
+    ],
+    [
+      "tls-restore",
+      0
+    ],
+    [
+      "client",
+      0
+    ],
+    [
+      "server",
+      0
+    ]
+  ],
+  "interruptions": [
+    {
+      "stop": "rename",
+      "injection": "renameat2:signal=SIGKILL:when=1",
+      "returncode": -9,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "trace_sha256": "368293cd99cfc4804ce12f28f4cc95cd2e70ca19aefbd77164b671121e401631",
+      "events": [
+        "file fsync = 0",
+        "NOREPLACE = ?",
+        "SIGKILL"
+      ],
+      "entries": [
+        "auth.bin",
+        "TEMP"
+      ],
+      "private_files": true,
+      "auth_unchanged": true,
+      "fingerprints": {
+        "auth": "a5e193fa3a779339accc06daf826f8956d011ce64da6ca3242f5ff73b3dfa047",
+        "tls": "24a259ba41db848c11fcff28ba60384fd30fe7f82877bfcaea86f64cebd5cf6a"
+      },
+      "activated": false
+    },
+    {
+      "stop": "parent",
+      "injection": "fsync:signal=SIGKILL:when=2",
+      "returncode": -9,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "trace_sha256": "462fd0f21c605e651a4e68d821ed522cd51d085d5bf5b4959c6ead600d0136db",
+      "events": [
+        "file fsync = 0",
+        "NOREPLACE = 0",
+        "parent fsync = ?",
+        "SIGKILL"
+      ],
+      "entries": [
+        "auth.bin",
+        "key.pem"
+      ],
+      "private_files": true,
+      "auth_unchanged": true,
+      "fingerprints": {
+        "auth": "a5e193fa3a779339accc06daf826f8956d011ce64da6ca3242f5ff73b3dfa047",
+        "tls": "24a259ba41db848c11fcff28ba60384fd30fe7f82877bfcaea86f64cebd5cf6a"
+      },
+      "activated": false
+    }
+  ],
+  "approved": {
+    "auth": "a5e193fa3a779339accc06daf826f8956d011ce64da6ca3242f5ff73b3dfa047",
+    "tls": "24a259ba41db848c11fcff28ba60384fd30fe7f82877bfcaea86f64cebd5cf6a"
+  },
+  "fresh": {
+    "fingerprints": {
+      "auth": "a5e193fa3a779339accc06daf826f8956d011ce64da6ca3242f5ff73b3dfa047",
+      "tls": "24a259ba41db848c11fcff28ba60384fd30fe7f82877bfcaea86f64cebd5cf6a"
+    },
+    "server_elf_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+    "echo_bytes": 64,
+    "authenticated_close": [
+      true,
+      true
+    ],
+    "live_keys": [
+      0,
+      0
+    ],
+    "admission_released": true,
+    "auth_key_closed": true
+  },
+  "final_elf_sha256": "9f7cad836a5010cd4f20a3b776db194821de526672d9874d04050b07381998d8",
+  "temporary_tree_removed": true
+}
