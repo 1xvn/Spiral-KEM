@@ -57,12 +57,16 @@ def extract(folder, row):
 
 
 def check(rows):
-    require(len(rows) == 4, "incomplete set")
+    check_series(rows, CASES)
+
+
+def check_series(rows, cases):
+    require(len(rows) == len(cases) == 4, "incomplete set")
     for key in ("elf", "leaf", "log_sha256", "stdout_sha256"):
         require(all(re.fullmatch("[0-9a-f]{64}", row[key]) for row in rows), key)
         if key != "stdout_sha256":
             require(len({r[key] for r in rows}) == (4 if key == "log_sha256" else 1), key)
-    for row, (name, errors, expected, contexts) in zip(rows, CASES):
+    for row, (name, errors, expected, contexts) in zip(rows, cases):
         require(row["run"] == name and row["writes"] == [146, 1232, 120, 57], "fixture")
         require(row["negotiated"] == ["TLSv1.3", "TLS_AES_256_GCM_SHA384"], "TLS")
         require(row["stats"] == dict(errors=errors, contexts=len(contexts),
