@@ -251,3 +251,5 @@ rustup run nightly-2026-11-07 cargo test -j 2 --manifest-path protocol_rust/Carg
   --locked --target-dir "$out/asan-target" --target x86_64-unknown-linux-gnu --lib \
   -- "${filters[@]}" --test-threads=1 --nocapture
 ```
+
+[후속 TLS 송신 레코드 길이 대조](evidence/tls-record-lengths-0950ecb/README.md)에서는 같은 진단 ELF를 사용한 별도 네 연결에서 클라이언트 쓰기 16건마다 TLS 레코드 헤더가 하나씩 관측됐다. 두 경로의 헤더 길이 필드는 163·1,249·137·74바이트로 같았다. 서버의 읽기 대기 순서는 달랐고 네 회차 모두 Memcheck 종료 99, 수집기 종료 1이었다. 이 관측으로 서버의 수신 시점이나 경고 원인을 확정할 수 없다.
