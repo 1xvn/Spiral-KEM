@@ -65,7 +65,9 @@ def associate(events):
         elif item == "decrypt_incoming":
             require(active is not None and active[3] == line - 2, "decrypt stack")
             stack_seen = True
-        elif item == "eddsa_digest" and active is not None:
+        elif item in ("eddsa_digest", "fork_finish") and active is not None:
+            expected = "fork_finish" if phase == "PHASE TLS" else "eddsa_digest"
+            require(item == expected and not origin_seen, "unexpected record origin")
             require(stack_seen, "origin before decrypt stack")
             origin_seen = True
         elif item == "RECORD ok":
