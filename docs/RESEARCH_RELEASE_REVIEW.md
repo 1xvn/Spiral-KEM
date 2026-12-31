@@ -154,6 +154,56 @@ test -z "$(git -C "$lab/old" status --porcelain)"
 test -z "$(git -C "$lab/src" status --porcelain)"
 ```
 
+### Compare the recovery builds and diagnostic series offline
+
+Use the documentation checkout containing [the comparison reader](evidence/linked-replay-0950ecb/linked.py).
+The original tag and preview ZIP predate these observations. The following block
+uses Bash, GNU coreutils and Python 3.12 with site packages disabled. It reads
+published records only. It requires no keys, network, builds or new TLS sessions.
+
+```bash
+set -euo pipefail
+ev="$PWD/docs/evidence"
+for suite in memory-0950ecb/receive isolated-release-0950ecb leaf-and-restore-0950ecb \
+  restore-interruption-0950ecb matched-tls-0950ecb tls-record-lengths-0950ecb \
+  tls-receive-records-0950ecb tls-shutdown-polls-0950ecb; do
+  (cd "$ev/$suite" && sha256sum --strict -c SHA256SUMS)
+done
+python3 -I -S -B "$ev/leaf-and-restore-0950ecb/replay.py" | cmp - <(head -n 3 "$ev/leaf-and-restore-0950ecb/readback.txt")
+python3 -I -S -B "$ev/restore-interruption-0950ecb/readback.py"
+python3 -I -S -B "$ev/linked-replay-0950ecb/linked.py"
+python3 -I -S -B "$ev/linked-replay-0950ecb/test_linked.py" -v
+```
+
+The [backup writer](evidence/leaf-and-restore-0950ecb/restore.txt) and the
+[interruption drill](evidence/restore-interruption-0950ecb/observation.json)
+identify the retained release (`9f7cad83…`). The restorer and live server
+in the backup trial match both [final independent builds](evidence/isolated-release-0950ecb/builds.txt)
+(`312b0bb3…`). These checks compare recorded digests. They cannot rehash
+unpublished executables or establish durability after a power loss.
+
+The four series below used two instrumented executables. Each series ran
+TLS only, Spiral, Spiral and TLS only in that order. The readers check the
+four individual reports before comparing identities across them. The 16 log
+digests are distinct. Each series used a different leaf certificate digest.
+
+| Series | Diagnostic ELF prefix | TLS acceptance | Application decrypt | writev |
+|---|---|---:|---:|---:|
+| [Matched reads](evidence/matched-tls-0950ecb/README.md) | `a0053585` | 1 | 2 | 4 |
+| [Client record lengths](evidence/tls-record-lengths-0950ecb/README.md) | `a0053585` | 0 | 2 | 4 |
+| [Server read polls](evidence/tls-receive-records-0950ecb/README.md) | `2c6d9464` | 0 | 2 | 4 |
+| [Deferred shutdown](evidence/tls-shutdown-polls-0950ecb/README.md) | `2c6d9464` | 1 | 2 | 4 |
+
+Counts are printed Memcheck contexts. All eight Spiral sessions printed an
+application decrypt context. None of the eight TLS-only sessions did. In the
+last series the server processed encrypted lengths 74 and 19 on separate
+reads, and both application warnings preceded client shutdown. This rules
+out a shared poll as a prerequisite for those observations. Scheduling,
+credentials and instrumentation varied. These counts do not measure an
+incidence rate or identify a cause. **Strict diagnostics failed** with 16
+Memcheck exits of 99. A successful replay preserves that verdict. The
+diagnostic builds do not establish behavior of the uninstrumented release.
+
 ## Requests for independent reviewers
 
 | Reviewer | Evidence needed before widening the claim |
