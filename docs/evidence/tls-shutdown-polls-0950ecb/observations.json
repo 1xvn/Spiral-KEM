@@ -1,0 +1,1086 @@
+{
+  "headers_sha256": "e91cb0ab9042298f12faa168799290586b0fdc452d0f8c341102a8ea79b5f3fb",
+  "lengths": [
+    [
+      [
+        163
+      ],
+      [
+        1249
+      ],
+      [
+        137
+      ],
+      [
+        74
+      ]
+    ],
+    [
+      [
+        163
+      ],
+      [
+        1249
+      ],
+      [
+        137
+      ],
+      [
+        74
+      ]
+    ],
+    [
+      [
+        163
+      ],
+      [
+        1249
+      ],
+      [
+        137
+      ],
+      [
+        74
+      ]
+    ],
+    [
+      [
+        163
+      ],
+      [
+        1249
+      ],
+      [
+        137
+      ],
+      [
+        74
+      ]
+    ]
+  ],
+  "rows": [
+    {
+      "run": "1-tls",
+      "elf": "2c6d946449f3a8447d665edd2e4b15c922c3ef8c5f786ebd75294457ba77c1a7",
+      "leaf": "44b9b132abe3ee999cdfa1e19d1836df1b8653614f0e2f3ac2aeb6e56d5c81f1",
+      "negotiated": [
+        "TLSv1.3",
+        "TLS_AES_256_GCM_SHA384"
+      ],
+      "writes": [
+        146,
+        1232,
+        120,
+        57
+      ],
+      "memcheck": 99,
+      "elapsed_ns": 1866564278,
+      "stats": {
+        "errors": 4,
+        "contexts": 1,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "log_sha256": "1532dc0770e2a902282e23c7fe85190e4dfd3f0f8939b5fb7dff62c0d6882b7b",
+      "stdout_sha256": "01db859b668689a0882db763c388ca47ca983029e5498c590cb2206871c7694c",
+      "events": [
+        [
+          6,
+          "PHASE TLS"
+        ],
+        [
+          7,
+          "RECORD begin 69"
+        ],
+        [
+          8,
+          "RECORD ok"
+        ],
+        [
+          9,
+          "RECORD begin 163"
+        ],
+        [
+          10,
+          "RECORD ok"
+        ],
+        [
+          11,
+          "PHASE setup"
+        ],
+        [
+          12,
+          "READ begin 40"
+        ],
+        [
+          13,
+          "READ end 40"
+        ],
+        [
+          14,
+          "READ begin 106"
+        ],
+        [
+          15,
+          "READ end 106"
+        ],
+        [
+          16,
+          "READ begin 40"
+        ],
+        [
+          17,
+          "READ pending"
+        ],
+        [
+          18,
+          "READ begin 40"
+        ],
+        [
+          19,
+          "RECORD begin 1249"
+        ],
+        [
+          20,
+          "RECORD ok"
+        ],
+        [
+          21,
+          "READ end 40"
+        ],
+        [
+          22,
+          "READ begin 1192"
+        ],
+        [
+          23,
+          "READ end 1192"
+        ],
+        [
+          25,
+          "Syscall param writev(vector[0]) points to uninitialised byte(s)"
+        ],
+        [
+          29,
+          "writev (writev.c:26)"
+        ],
+        [
+          31,
+          "SyncWriteAdapter"
+        ],
+        [
+          51,
+          "Uninitialised value was created by a stack allocation"
+        ],
+        [
+          52,
+          "eddsa_digest"
+        ],
+        [
+          54,
+          "READ begin 40"
+        ],
+        [
+          55,
+          "READ pending"
+        ],
+        [
+          56,
+          "READ begin 40"
+        ],
+        [
+          57,
+          "RECORD begin 137"
+        ],
+        [
+          58,
+          "RECORD ok"
+        ],
+        [
+          59,
+          "READ end 40"
+        ],
+        [
+          60,
+          "READ begin 80"
+        ],
+        [
+          61,
+          "READ end 80"
+        ],
+        [
+          62,
+          "READ begin 40"
+        ],
+        [
+          63,
+          "READ pending"
+        ],
+        [
+          64,
+          "READ begin 40"
+        ],
+        [
+          65,
+          "RECORD begin 74"
+        ],
+        [
+          66,
+          "RECORD ok"
+        ],
+        [
+          67,
+          "READ end 40"
+        ],
+        [
+          68,
+          "READ begin 17"
+        ],
+        [
+          69,
+          "READ end 17"
+        ],
+        [
+          70,
+          "READ begin 1"
+        ],
+        [
+          71,
+          "READ pending"
+        ],
+        [
+          72,
+          "READ begin 1"
+        ],
+        [
+          73,
+          "RECORD begin 19"
+        ],
+        [
+          74,
+          "RECORD ok"
+        ],
+        [
+          75,
+          "READ end 0"
+        ],
+        [
+          76,
+          "PHASE joined"
+        ],
+        [
+          103,
+          "ERROR SUMMARY: 4 errors from 1 contexts (suppressed: 0 from 0)"
+        ]
+      ]
+    },
+    {
+      "run": "2-spiral",
+      "elf": "2c6d946449f3a8447d665edd2e4b15c922c3ef8c5f786ebd75294457ba77c1a7",
+      "leaf": "44b9b132abe3ee999cdfa1e19d1836df1b8653614f0e2f3ac2aeb6e56d5c81f1",
+      "negotiated": [
+        "TLSv1.3",
+        "TLS_AES_256_GCM_SHA384"
+      ],
+      "writes": [
+        146,
+        1232,
+        120,
+        57
+      ],
+      "memcheck": 99,
+      "elapsed_ns": 2922596239,
+      "stats": {
+        "errors": 4,
+        "contexts": 2,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "log_sha256": "72e3b70a36f135f278fd432c65e6c1e58bf34f24822ee47d753259ceab794477",
+      "stdout_sha256": "79065b5ece63806d759bb40e0673833c26050d44845682e9b687e4f586eaa74a",
+      "events": [
+        [
+          6,
+          "PHASE TLS"
+        ],
+        [
+          7,
+          "RECORD begin 69"
+        ],
+        [
+          8,
+          "RECORD ok"
+        ],
+        [
+          9,
+          "RECORD begin 163"
+        ],
+        [
+          10,
+          "RECORD ok"
+        ],
+        [
+          11,
+          "PHASE setup"
+        ],
+        [
+          12,
+          "READ begin 40"
+        ],
+        [
+          13,
+          "READ end 40"
+        ],
+        [
+          14,
+          "READ begin 106"
+        ],
+        [
+          15,
+          "READ end 106"
+        ],
+        [
+          16,
+          "READ begin 40"
+        ],
+        [
+          17,
+          "READ pending"
+        ],
+        [
+          18,
+          "READ begin 40"
+        ],
+        [
+          19,
+          "RECORD begin 1249"
+        ],
+        [
+          20,
+          "RECORD ok"
+        ],
+        [
+          21,
+          "READ end 40"
+        ],
+        [
+          22,
+          "READ begin 1192"
+        ],
+        [
+          23,
+          "READ end 1192"
+        ],
+        [
+          24,
+          "READ begin 40"
+        ],
+        [
+          25,
+          "READ pending"
+        ],
+        [
+          26,
+          "READ begin 40"
+        ],
+        [
+          27,
+          "RECORD begin 137"
+        ],
+        [
+          28,
+          "RECORD ok"
+        ],
+        [
+          29,
+          "READ end 40"
+        ],
+        [
+          30,
+          "READ begin 80"
+        ],
+        [
+          31,
+          "READ end 80"
+        ],
+        [
+          32,
+          "READ begin 40"
+        ],
+        [
+          33,
+          "READ pending"
+        ],
+        [
+          35,
+          "Syscall param writev(vector[0]) points to uninitialised byte(s)"
+        ],
+        [
+          39,
+          "writev (writev.c:26)"
+        ],
+        [
+          41,
+          "SyncWriteAdapter"
+        ],
+        [
+          45,
+          "channel::Session"
+        ],
+        [
+          46,
+          "channel::Session"
+        ],
+        [
+          56,
+          "channel::Session"
+        ],
+        [
+          57,
+          "channel::Session"
+        ],
+        [
+          61,
+          "Uninitialised value was created by a stack allocation"
+        ],
+        [
+          62,
+          "eddsa_digest"
+        ],
+        [
+          64,
+          "READ begin 40"
+        ],
+        [
+          65,
+          "RECORD begin 74"
+        ],
+        [
+          67,
+          "Conditional jump or move depends on uninitialised value(s)"
+        ],
+        [
+          68,
+          "Tls13MessageDecrypter"
+        ],
+        [
+          69,
+          "decrypt_incoming"
+        ],
+        [
+          70,
+          "poll_fill_buf"
+        ],
+        [
+          72,
+          "ReadProbe"
+        ],
+        [
+          73,
+          "ReadExact"
+        ],
+        [
+          74,
+          "channel::Session"
+        ],
+        [
+          75,
+          "channel::Session"
+        ],
+        [
+          80,
+          "Uninitialised value was created by a stack allocation"
+        ],
+        [
+          81,
+          "eddsa_digest"
+        ],
+        [
+          83,
+          "RECORD ok"
+        ],
+        [
+          84,
+          "READ end 40"
+        ],
+        [
+          85,
+          "READ begin 17"
+        ],
+        [
+          86,
+          "READ end 17"
+        ],
+        [
+          87,
+          "READ begin 1"
+        ],
+        [
+          88,
+          "READ pending"
+        ],
+        [
+          89,
+          "READ begin 1"
+        ],
+        [
+          90,
+          "RECORD begin 19"
+        ],
+        [
+          91,
+          "RECORD ok"
+        ],
+        [
+          92,
+          "READ end 0"
+        ],
+        [
+          93,
+          "PHASE joined"
+        ],
+        [
+          120,
+          "ERROR SUMMARY: 4 errors from 2 contexts (suppressed: 0 from 0)"
+        ]
+      ]
+    },
+    {
+      "run": "3-spiral",
+      "elf": "2c6d946449f3a8447d665edd2e4b15c922c3ef8c5f786ebd75294457ba77c1a7",
+      "leaf": "44b9b132abe3ee999cdfa1e19d1836df1b8653614f0e2f3ac2aeb6e56d5c81f1",
+      "negotiated": [
+        "TLSv1.3",
+        "TLS_AES_256_GCM_SHA384"
+      ],
+      "writes": [
+        146,
+        1232,
+        120,
+        57
+      ],
+      "memcheck": 99,
+      "elapsed_ns": 3261426485,
+      "stats": {
+        "errors": 7,
+        "contexts": 3,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "log_sha256": "612b37553019d4f46b6b00db3a176721acb499597b71625afb33cb3d71cf8078",
+      "stdout_sha256": "2e046e14a84ad03b6ffff68604e7c924978d2eeb29569a6f90e11e1d737cb9af",
+      "events": [
+        [
+          6,
+          "PHASE TLS"
+        ],
+        [
+          7,
+          "RECORD begin 69"
+        ],
+        [
+          9,
+          "Conditional jump or move depends on uninitialised value(s)"
+        ],
+        [
+          10,
+          "Tls13MessageDecrypter"
+        ],
+        [
+          11,
+          "decrypt_incoming"
+        ],
+        [
+          21,
+          "Uninitialised value was created by a stack allocation"
+        ],
+        [
+          22,
+          "fork_finish"
+        ],
+        [
+          24,
+          "RECORD ok"
+        ],
+        [
+          25,
+          "RECORD begin 163"
+        ],
+        [
+          26,
+          "RECORD ok"
+        ],
+        [
+          27,
+          "PHASE setup"
+        ],
+        [
+          28,
+          "READ begin 40"
+        ],
+        [
+          29,
+          "READ end 40"
+        ],
+        [
+          30,
+          "READ begin 106"
+        ],
+        [
+          31,
+          "READ end 106"
+        ],
+        [
+          32,
+          "READ begin 40"
+        ],
+        [
+          33,
+          "READ pending"
+        ],
+        [
+          34,
+          "READ begin 40"
+        ],
+        [
+          35,
+          "RECORD begin 1249"
+        ],
+        [
+          36,
+          "RECORD ok"
+        ],
+        [
+          37,
+          "READ end 40"
+        ],
+        [
+          38,
+          "READ begin 1192"
+        ],
+        [
+          39,
+          "READ end 1192"
+        ],
+        [
+          40,
+          "READ begin 40"
+        ],
+        [
+          41,
+          "RECORD begin 137"
+        ],
+        [
+          43,
+          "Conditional jump or move depends on uninitialised value(s)"
+        ],
+        [
+          44,
+          "Tls13MessageDecrypter"
+        ],
+        [
+          45,
+          "decrypt_incoming"
+        ],
+        [
+          46,
+          "poll_fill_buf"
+        ],
+        [
+          48,
+          "ReadProbe"
+        ],
+        [
+          49,
+          "ReadExact"
+        ],
+        [
+          50,
+          "channel::Session"
+        ],
+        [
+          51,
+          "channel::Session"
+        ],
+        [
+          56,
+          "Uninitialised value was created by a stack allocation"
+        ],
+        [
+          57,
+          "eddsa_digest"
+        ],
+        [
+          59,
+          "RECORD ok"
+        ],
+        [
+          60,
+          "READ end 40"
+        ],
+        [
+          61,
+          "READ begin 80"
+        ],
+        [
+          62,
+          "READ end 80"
+        ],
+        [
+          63,
+          "READ begin 40"
+        ],
+        [
+          64,
+          "READ pending"
+        ],
+        [
+          65,
+          "Syscall param writev(vector[0]) points to uninitialised byte(s)"
+        ],
+        [
+          69,
+          "writev (writev.c:26)"
+        ],
+        [
+          71,
+          "SyncWriteAdapter"
+        ],
+        [
+          75,
+          "channel::Session"
+        ],
+        [
+          76,
+          "channel::Session"
+        ],
+        [
+          86,
+          "channel::Session"
+        ],
+        [
+          87,
+          "channel::Session"
+        ],
+        [
+          91,
+          "Uninitialised value was created by a stack allocation"
+        ],
+        [
+          92,
+          "eddsa_digest"
+        ],
+        [
+          94,
+          "READ begin 40"
+        ],
+        [
+          95,
+          "RECORD begin 74"
+        ],
+        [
+          96,
+          "RECORD ok"
+        ],
+        [
+          97,
+          "READ end 40"
+        ],
+        [
+          98,
+          "READ begin 17"
+        ],
+        [
+          99,
+          "READ end 17"
+        ],
+        [
+          100,
+          "READ begin 1"
+        ],
+        [
+          101,
+          "READ pending"
+        ],
+        [
+          102,
+          "READ begin 1"
+        ],
+        [
+          103,
+          "RECORD begin 19"
+        ],
+        [
+          104,
+          "RECORD ok"
+        ],
+        [
+          105,
+          "READ end 0"
+        ],
+        [
+          106,
+          "PHASE joined"
+        ],
+        [
+          133,
+          "ERROR SUMMARY: 7 errors from 3 contexts (suppressed: 0 from 0)"
+        ]
+      ]
+    },
+    {
+      "run": "4-tls",
+      "elf": "2c6d946449f3a8447d665edd2e4b15c922c3ef8c5f786ebd75294457ba77c1a7",
+      "leaf": "44b9b132abe3ee999cdfa1e19d1836df1b8653614f0e2f3ac2aeb6e56d5c81f1",
+      "negotiated": [
+        "TLSv1.3",
+        "TLS_AES_256_GCM_SHA384"
+      ],
+      "writes": [
+        146,
+        1232,
+        120,
+        57
+      ],
+      "memcheck": 99,
+      "elapsed_ns": 2181443181,
+      "stats": {
+        "errors": 4,
+        "contexts": 1,
+        "suppressed_errors": 0,
+        "suppressed_contexts": 0
+      },
+      "log_sha256": "9301adc1cd5793e68ff77a758ed6081c702652483f1683ba1e65f6070f93d43d",
+      "stdout_sha256": "c74b9b2091ed5b94021f767289be5fbaf78897baa7fc78d4234aff00f9a31f36",
+      "events": [
+        [
+          6,
+          "PHASE TLS"
+        ],
+        [
+          7,
+          "RECORD begin 69"
+        ],
+        [
+          8,
+          "RECORD ok"
+        ],
+        [
+          9,
+          "RECORD begin 163"
+        ],
+        [
+          10,
+          "RECORD ok"
+        ],
+        [
+          11,
+          "PHASE setup"
+        ],
+        [
+          12,
+          "READ begin 40"
+        ],
+        [
+          13,
+          "READ end 40"
+        ],
+        [
+          14,
+          "READ begin 106"
+        ],
+        [
+          15,
+          "READ end 106"
+        ],
+        [
+          16,
+          "READ begin 40"
+        ],
+        [
+          17,
+          "READ pending"
+        ],
+        [
+          18,
+          "READ begin 40"
+        ],
+        [
+          19,
+          "RECORD begin 1249"
+        ],
+        [
+          20,
+          "RECORD ok"
+        ],
+        [
+          21,
+          "READ end 40"
+        ],
+        [
+          22,
+          "READ begin 1192"
+        ],
+        [
+          23,
+          "READ end 1192"
+        ],
+        [
+          25,
+          "Syscall param writev(vector[0]) points to uninitialised byte(s)"
+        ],
+        [
+          29,
+          "writev (writev.c:26)"
+        ],
+        [
+          31,
+          "SyncWriteAdapter"
+        ],
+        [
+          51,
+          "Uninitialised value was created by a stack allocation"
+        ],
+        [
+          52,
+          "eddsa_digest"
+        ],
+        [
+          54,
+          "READ begin 40"
+        ],
+        [
+          55,
+          "READ pending"
+        ],
+        [
+          56,
+          "READ begin 40"
+        ],
+        [
+          57,
+          "RECORD begin 137"
+        ],
+        [
+          58,
+          "RECORD ok"
+        ],
+        [
+          59,
+          "READ end 40"
+        ],
+        [
+          60,
+          "READ begin 80"
+        ],
+        [
+          61,
+          "READ end 80"
+        ],
+        [
+          62,
+          "READ begin 40"
+        ],
+        [
+          63,
+          "READ pending"
+        ],
+        [
+          64,
+          "READ begin 40"
+        ],
+        [
+          65,
+          "RECORD begin 74"
+        ],
+        [
+          66,
+          "RECORD ok"
+        ],
+        [
+          67,
+          "READ end 40"
+        ],
+        [
+          68,
+          "READ begin 17"
+        ],
+        [
+          69,
+          "READ end 17"
+        ],
+        [
+          70,
+          "READ begin 1"
+        ],
+        [
+          71,
+          "READ pending"
+        ],
+        [
+          72,
+          "READ begin 1"
+        ],
+        [
+          73,
+          "RECORD begin 19"
+        ],
+        [
+          74,
+          "RECORD ok"
+        ],
+        [
+          75,
+          "READ end 0"
+        ],
+        [
+          76,
+          "PHASE joined"
+        ],
+        [
+          103,
+          "ERROR SUMMARY: 4 errors from 1 contexts (suppressed: 0 from 0)"
+        ]
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "run": "1-tls",
+      "wait_ns": 5183318,
+      "prefix_bytes": 6117,
+      "prefix_sha256": "f98964cc0752bcf50044c986de1e28b9354d2d770a58a1f87e465df8d325e242",
+      "lengths": [
+        19
+      ]
+    },
+    {
+      "run": "2-spiral",
+      "wait_ns": 24254057,
+      "prefix_bytes": 9606,
+      "prefix_sha256": "69fb4a4b115b56c8ae11110ef3df13f01fa578c59eeb83de373ba61953d39fee",
+      "lengths": [
+        19
+      ]
+    },
+    {
+      "run": "3-spiral",
+      "wait_ns": 32595809,
+      "prefix_bytes": 12159,
+      "prefix_sha256": "293c13c90e3155bf9b9f49448c26543bc2825a9be5fd5b328deec94ce82f0d8f",
+      "lengths": [
+        19
+      ]
+    },
+    {
+      "run": "4-tls",
+      "wait_ns": 13270927,
+      "prefix_bytes": 6117,
+      "prefix_sha256": "a09d0efddfc20d9aeb8130a2ea33d40c1b4f066a79858af047cac6b42cdc638b",
+      "lengths": [
+        19
+      ]
+    }
+  ],
+  "gates_sha256": "6373b814fdcce7728dff51aec00bc3b4d908c46a0b994518bdf0bd9891bf78a2"
+}
