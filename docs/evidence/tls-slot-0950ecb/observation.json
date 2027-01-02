@@ -1,0 +1,45 @@
+{
+  "elf": "2c6d946449f3a8447d665edd2e4b15c922c3ef8c5f786ebd75294457ba77c1a7",
+  "interposer": "f26b2abad615d712a2f398b361988374fe18c72d0e95bcecf714829078e2dd44",
+  "observer": "d7bf92eb6232ab3685b8781c3882d2c11edbd0dcff4faa4de13e99ca54ed359b",
+  "log": "a4405054b510609c2bb809d51ddb51abd5b8efae26efb7f78c447c0b61a1e429",
+  "sites": "5a619bfa49c896e0d926140c4a070db7463322037f54be377852bf584e2096da",
+  "store_pc": "0xe3bd2",
+  "after_pc": "0xe3bd6",
+  "post_store": [
+    78,
+    16,
+    16
+  ],
+  "returned": [
+    78,
+    16,
+    16
+  ],
+  "copy": [
+    78,
+    16,
+    16
+  ],
+  "iovec": [
+    0,
+    94
+  ],
+  "writev": [
+    78,
+    16,
+    16
+  ],
+  "lines": [
+    28,
+    30,
+    57
+  ],
+  "errors": 4,
+  "contexts": 1,
+  "exits": {
+    "debugger": 0,
+    "memcheck": 99,
+    "collector": 1
+  }
+}

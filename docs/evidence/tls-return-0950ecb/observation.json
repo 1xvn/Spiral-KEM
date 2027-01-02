@@ -1,0 +1,38 @@
+{
+  "elf": "2c6d946449f3a8447d665edd2e4b15c922c3ef8c5f786ebd75294457ba77c1a7",
+  "probe": "f26b2abad615d712a2f398b361988374fe18c72d0e95bcecf714829078e2dd44",
+  "observer_sha256": "1ca311ea513b47e648fe28ea959a7db90f141b6c5c5d27b4a43b4bad2fbe07b2",
+  "log_sha256": "c38f9765cb1d3717d12426a008f0167be1372c5c3f8a08e27a4b267074422d25",
+  "sites_sha256": "2572b94a2160f3c99247d761eef7de7219aa7941ef92c33685578eef7c736edc",
+  "return": [
+    78,
+    16,
+    16
+  ],
+  "copy": [
+    78,
+    16,
+    16
+  ],
+  "iovec": [
+    0,
+    94
+  ],
+  "writev": [
+    78,
+    16,
+    16
+  ],
+  "lines": [
+    28,
+    30,
+    57
+  ],
+  "errors": 4,
+  "contexts": 1,
+  "exits": {
+    "debugger": 0,
+    "memcheck": 99,
+    "collector": 1
+  }
+}
